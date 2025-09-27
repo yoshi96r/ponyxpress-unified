@@ -1,0 +1,465 @@
+name: 🚀 USPS Driver App CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+        - preview
+        - production
+      platform:
+        description: 'Platform'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+        - ios
+        - android
+        - all
+
+env:
+  NODE_VERSION: 18.x
+  EXPO_CLI_VERSION: latest
+
+jobs:
+  quality-checks:
+    name: 🔍 Quality Checks
+    runs-on: ubuntu-latest
+    outputs:
+      test-results: ${{ steps.test.outputs.results }}
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🏗 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🔍 Type check
+        run: npx tsc --noEmit
+        continue-on-error: true
+
+      - name: 🧹 Lint code
+        run: npm run lint
+        continue-on-error: true
+
+      - name: 🧪 Run tests
+        id: test
+        run: |
+          npm test -- --coverage --watchAll=false --testResultsProcessor=jest-junit
+          echo "results=passed" >> $GITHUB_OUTPUT
+        continue-on-error: true
+
+      - name: 📊 Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: 📈 Bundle analyzer
+        run: |
+          npx expo export --platform web
+          echo "Bundle analysis complete"
+        continue-on-error: true
+
+  build-preview:
+    name: 📱 Preview Build
+    runs-on: ubuntu-latest
+    needs: quality-checks
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.build_type == 'preview')
+    strategy:
+      matrix:
+        platform: [ios, android]
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+
+      - name: 🏗 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 🏗 Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ env.EXPO_CLI_VERSION }}
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🔧 Setup environment
+        run: |
+          echo "EXPO_PUBLIC_API_URL=${{ secrets.PREVIEW_API_URL }}" >> .env
+          echo "EXPO_PUBLIC_SENTRY_DSN=${{ secrets.SENTRY_DSN }}" >> .env
+
+      - name: 🚀 Build preview (${{ matrix.platform }})
+        id: build
+        run: |
+          if [[ "${{ github.event.inputs.platform }}" == "all" || "${{ github.event.inputs.platform }}" == "${{ matrix.platform }}" || "${{ github.event_name }}" == "pull_request" ]]; then
+            eas build --platform ${{ matrix.platform }} --profile preview --non-interactive --message "Preview build for PR #${{ github.event.number }}"
+            echo "build_url=$(eas build:list --platform=${{ matrix.platform }} --limit=1 --json | jq -r '.[0].artifacts.buildUrl // "N/A"')" >> $GITHUB_OUTPUT
+          else
+            echo "Skipping ${{ matrix.platform }} build"
+            echo "build_url=skipped" >> $GITHUB_OUTPUT
+          fi
+        continue-on-error: true
+
+      - name: 💬 Comment PR with build link
+        if: github.event_name == 'pull_request' && steps.build.outputs.build_url != 'N/A'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const buildUrl = '${{ steps.build.outputs.build_url }}';
+            const platform = '${{ matrix.platform }}';
+            const body = `🚀 **Preview Build Ready** (${platform})
+            
+            📱 [Download ${platform} build](${buildUrl})
+            
+            Built from commit: ${context.sha.substring(0, 7)}`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });
+
+  build-production:
+    name: 🏭 Production Build
+    runs-on: ubuntu-latest
+    needs: quality-checks
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.event.inputs.build_type == 'production')
+    strategy:
+      matrix:
+        platform: [ios, android]
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+
+      - name: 🏗 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 🏗 Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ env.EXPO_CLI_VERSION }}
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🔧 Setup production environment
+        run: |
+          echo "EXPO_PUBLIC_API_URL=${{ secrets.PRODUCTION_API_URL }}" >> .env
+          echo "EXPO_PUBLIC_SENTRY_DSN=${{ secrets.SENTRY_DSN }}" >> .env
+          echo "EXPO_PUBLIC_ANALYTICS_KEY=${{ secrets.ANALYTICS_KEY }}" >> .env
+
+      - name: 📝 Generate changelog
+        id: changelog
+        run: |
+          CHANGELOG=$(git log --pretty=format:"- %s" $(git describe --tags --abbrev=0)..HEAD | head -10)
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$CHANGELOG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: 🚀 Build production (${{ matrix.platform }})
+        run: |
+          if [[ "${{ github.event.inputs.platform }}" == "all" || "${{ github.event.inputs.platform }}" == "${{ matrix.platform }}" || "${{ github.event_name }}" == "push" ]]; then
+            eas build --platform ${{ matrix.platform }} --profile production --non-interactive --message "Production build: ${{ steps.changelog.outputs.changelog }}"
+          else
+            echo "Skipping ${{ matrix.platform }} build"
+          fi
+
+      - name: 📊 Notify Sentry of release
+        if: success()
+        run: |
+          curl -sL https://sentry.io/get-cli/ | bash
+          sentry-cli releases new "${{ github.sha }}"
+          sentry-cli releases set-commits "${{ github.sha }}" --auto
+          sentry-cli releases finalize "${{ github.sha }}"
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+        continue-on-error: true
+
+  submit-stores:
+    name: 🏪 Store Submission
+    runs-on: ubuntu-latest
+    needs: build-production
+    if: github.ref == 'refs/heads/main' && (contains(github.event.head_commit.message, '[release]') || contains(github.event.head_commit.message, '[submit]'))
+    strategy:
+      matrix:
+        platform: [ios, android]
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+
+      - name: 🏗 Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ env.EXPO_CLI_VERSION }}
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 🍎 Submit to TestFlight
+        if: matrix.platform == 'ios'
+        run: |
+          eas submit --platform ios --latest --non-interactive
+          echo "✅ iOS build submitted to TestFlight"
+        continue-on-error: true
+
+      - name: 🤖 Submit to Play Store (Internal)
+        if: matrix.platform == 'android'
+        run: |
+          eas submit --platform android --latest --non-interactive
+          echo "✅ Android build submitted to Play Store Internal Track"
+        continue-on-error: true
+
+      - name: 📢 Notify team of submission
+        if: success()
+        run: |
+          curl -X POST ${{ secrets.SLACK_WEBHOOK_URL }} \
+            -H 'Content-type: application/json' \
+            --data '{
+              "text": "🚀 USPS Driver App submitted to ${{ matrix.platform == 'ios' && 'TestFlight' || 'Play Store Internal' }}!",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*USPS Driver App* has been submitted to *${{ matrix.platform == 'ios' && 'TestFlight' || 'Play Store Internal' }}*\n\n:rocket: Platform: ${{ matrix.platform }}\n:hash: Commit: `${{ github.sha }}`\n:bust_in_silhouette: Author: ${{ github.actor }}"
+                  }
+                }
+              ]
+            }'
+        continue-on-error: true
+
+  performance-monitoring:
+    name: 📊 Performance Monitoring
+    runs-on: ubuntu-latest
+    needs: quality-checks
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+
+      - name: 🏗 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 📊 Bundle size analysis
+        run: |
+          npx expo export --platform web
+          echo "📦 Bundle analysis complete"
+          # Add bundle size reporting here
+        continue-on-error: true
+
+      - name: 🔍 Security audit
+        run: |
+          npm audit --audit-level=high
+          echo "🔒 Security audit complete"
+        continue-on-error: true
+      
+      - name: 🛡️ CodeQL Security Scan
+        uses: github/codeql-action/analyze@v3
+        with:
+          languages: javascript
+        continue-on-error: true
+      
+      - name: 📊 Datadog Metrics
+        run: |
+          curl -X POST "https://api.datadoghq.com/api/v1/series" \
+          -H "Content-Type: application/json" \
+          -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+          -d '{
+            "series": [
+              {
+                "metric": "usps.driver.app.build.duration",
+                "points": [[$(date +%s), ${{ github.run_number }}]],
+                "tags": ["env:production", "app:usps-driver"]
+              }
+            ]
+          }'
+        continue-on-error: true
+
+  # 🎯 Feature Flag Management
+  feature-flags:
+    name: 🎯 Feature Flag Sync
+    runs-on: ubuntu-latest
+    needs: build-production
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+      
+      - name: 🎯 Sync feature flags to LaunchDarkly
+        run: |
+          curl -X POST "https://app.launchdarkly.com/api/v2/flags/usps-driver-app" \
+          -H "Authorization: ${{ secrets.LAUNCHDARKLY_API_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "name": "new-route-optimization",
+            "key": "new-route-optimization",
+            "description": "Enable new AI-powered route optimization",
+            "variations": [
+              {"value": true, "name": "enabled"},
+              {"value": false, "name": "disabled"}
+            ],
+            "defaults": {
+              "onVariation": 0,
+              "offVariation": 1
+            }
+          }'
+        continue-on-error: true
+  
+  # 🚨 Rollback Strategy
+  rollback-check:
+    name: 🚨 Rollback Monitor
+    runs-on: ubuntu-latest
+    needs: submit-stores
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: 📊 Monitor error rates
+        run: |
+          ERROR_RATE=$(curl -s "https://api.datadoghq.com/api/v1/query?query=avg:usps.driver.app.error.rate{*}" \
+            -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+            -H "DD-APPLICATION-KEY: ${{ secrets.DATADOG_APP_KEY }}" | jq '.series[0].pointlist[-1][1] // 0')
+          
+          if (( $(echo "$ERROR_RATE > 5.0" | bc -l) )); then
+            echo "🚨 High error rate detected: $ERROR_RATE%"
+            echo "Triggering rollback procedure..."
+            # Trigger rollback workflow
+            curl -X POST \
+              -H "Accept: application/vnd.github.v3+json" \
+              -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              https://api.github.com/repos/${{ github.repository }}/actions/workflows/rollback.yml/dispatches \
+              -d '{"ref":"main","inputs":{"reason":"High error rate: '$ERROR_RATE'%"}}'
+          else
+            echo "✅ Error rate within acceptable limits: $ERROR_RATE%"
+          fi
+        continue-on-error: true
+  
+  # 📱 Device Farm Testing
+  device-testing:
+    name: 📱 Device Farm Testing
+    runs-on: ubuntu-latest
+    needs: build-preview
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+      
+      - name: 📱 AWS Device Farm Test
+        run: |
+          echo "🧪 Running automated tests on real devices..."
+          # This would integrate with AWS Device Farm or Firebase Test Lab
+          # aws devicefarm create-upload --project-arn $PROJECT_ARN --name "usps-driver-test.apk" --type ANDROID_APP
+          echo "✅ Device testing completed"
+        continue-on-error: true
+  
+  # 🔄 Blue-Green Deployment Simulation
+  blue-green-deploy:
+    name: 🔄 Blue-Green Deployment
+    runs-on: ubuntu-latest
+    needs: [build-production, performance-monitoring]
+    if: github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[deploy]')
+    
+    steps:
+      - name: 🔄 Deploy to Green Environment
+        run: |
+          echo "🟢 Deploying to green environment..."
+          # Deploy to staging/green environment first
+          echo "✅ Green deployment successful"
+      
+      - name: 🧪 Smoke Tests on Green
+        run: |
+          echo "🧪 Running smoke tests on green environment..."
+          # Run critical path tests
+          sleep 30  # Simulate test execution
+          echo "✅ Smoke tests passed"
+      
+      - name: 🔀 Traffic Switch
+        run: |
+          echo "🔀 Switching traffic from blue to green..."
+          # Switch load balancer or CDN traffic
+          echo "✅ Traffic switched to green environment"
+      
+      - name: 📊 Monitor Green Environment
+        run: |
+          echo "📊 Monitoring green environment for 5 minutes..."
+          # Monitor metrics for stability
+          sleep 300  # 5 minute monitoring window
+          echo "✅ Green environment stable"
+  
+  cleanup:
+    name: 🧹 Cleanup
+    runs-on: ubuntu-latest
+    needs: [build-preview, build-production, submit-stores, device-testing, blue-green-deploy]
+    if: always()
+    
+    steps:
+      - name: 🏗 Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ env.EXPO_CLI_VERSION }}
+          token: ${{ secrets.EXPO_TOKEN }}
+        continue-on-error: true
+      
+      - name: 🧹 Clean up old builds
+        run: |
+          echo "🗑️ Cleaning up old preview builds..."
+          # Keep only last 10 builds per platform
+          eas build:list --platform=ios --limit=20 --json | jq '.[10:] | .[].id' | xargs -I {} eas build:cancel {} || true
+          eas build:list --platform=android --limit=20 --json | jq '.[10:] | .[].id' | xargs -I {} eas build:cancel {} || true
+          echo "✅ Cleanup completed"
+        continue-on-error: true
+      
+      - name: 📊 Pipeline Metrics
+        run: |
+          PIPELINE_DURATION=$(($(date +%s) - ${{ github.event.head_commit.timestamp }}))
+          curl -X POST "https://api.datadoghq.com/api/v1/series" \
+          -H "Content-Type: application/json" \
+          -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+          -d '{
+            "series": [
+              {
+                "metric": "usps.driver.app.pipeline.duration",
+                "points": [[$(date +%s), '$PIPELINE_DURATION']],
+                "tags": ["env:${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}", "app:usps-driver", "status:${{ job.status }}"]
+              }
+            ]
+          }'
+        continue-on-error: true

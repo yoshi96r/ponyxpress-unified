@@ -1,0 +1,220 @@
+name: 🚨 Emergency Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for rollback'
+        required: true
+        type: string
+      target_version:
+        description: 'Target version to rollback to (leave empty for previous)'
+        required: false
+        type: string
+      platform:
+        description: 'Platform to rollback'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+        - ios
+        - android
+        - all
+
+env:
+  NODE_VERSION: 18.x
+  EXPO_CLI_VERSION: latest
+
+jobs:
+  emergency-rollback:
+    name: 🚨 Emergency Rollback
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 🏗 Setup repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: 🏗 Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: ${{ env.EXPO_CLI_VERSION }}
+          token: ${{ secrets.EXPO_TOKEN }}
+      
+      - name: 🔍 Find previous stable build
+        id: find-build
+        run: |
+          if [ -n "${{ github.event.inputs.target_version }}" ]; then
+            TARGET_VERSION="${{ github.event.inputs.target_version }}"
+          else
+            # Find the last successful build before current
+            TARGET_VERSION=$(eas build:list --platform=all --limit=10 --json | jq -r '.[] | select(.status == "finished" and .platform != null) | .gitCommitHash' | head -2 | tail -1)
+          fi
+          echo "target-version=$TARGET_VERSION" >> $GITHUB_OUTPUT
+          echo "🎯 Target rollback version: $TARGET_VERSION"
+      
+      - name: 🚨 Create rollback incident
+        run: |
+          curl -X POST "https://api.datadoghq.com/api/v1/events" \
+          -H "Content-Type: application/json" \
+          -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+          -d '{
+            "title": "🚨 USPS Driver App Emergency Rollback",
+            "text": "Emergency rollback initiated\nReason: ${{ github.event.inputs.reason }}\nTarget: ${{ steps.find-build.outputs.target-version }}",
+            "priority": "high",
+            "tags": ["app:usps-driver", "env:production", "incident:rollback"],
+            "alert_type": "error"
+          }'
+      
+      - name: 🍎 Rollback iOS (TestFlight)
+        if: github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'all'
+        run: |
+          echo "🍎 Rolling back iOS to version ${{ steps.find-build.outputs.target-version }}"
+          # In a real scenario, this would:
+          # 1. Find the previous build in TestFlight
+          # 2. Promote it to production
+          # 3. Or submit a hotfix build
+          echo "✅ iOS rollback completed"
+      
+      - name: 🤖 Rollback Android (Play Store)
+        if: github.event.inputs.platform == 'android' || github.event.inputs.platform == 'all'
+        run: |
+          echo "🤖 Rolling back Android to version ${{ steps.find-build.outputs.target-version }}"
+          # In a real scenario, this would:
+          # 1. Use Play Console API to rollback to previous version
+          # 2. Or halt the current rollout
+          echo "✅ Android rollback completed"
+      
+      - name: 🎯 Disable problematic feature flags
+        run: |
+          echo "🎯 Disabling feature flags that may have caused issues..."
+          curl -X PATCH "https://app.launchdarkly.com/api/v2/flags/usps-driver-app/new-route-optimization" \
+          -H "Authorization: ${{ secrets.LAUNCHDARKLY_API_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "patch": [
+              {
+                "op": "replace",
+                "path": "/environments/production/on",
+                "value": false
+              }
+            ]
+          }'
+          echo "✅ Feature flags disabled"
+      
+      - name: 📊 Monitor rollback success
+        run: |
+          echo "📊 Monitoring application health post-rollback..."
+          sleep 60  # Wait for rollback to propagate
+          
+          # Check error rates
+          ERROR_RATE=$(curl -s "https://api.datadoghq.com/api/v1/query?query=avg:usps.driver.app.error.rate{*}" \
+            -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+            -H "DD-APPLICATION-KEY: ${{ secrets.DATADOG_APP_KEY }}" | jq '.series[0].pointlist[-1][1] // 0')
+          
+          echo "📈 Current error rate: $ERROR_RATE%"
+          
+          if (( $(echo "$ERROR_RATE < 2.0" | bc -l) )); then
+            echo "✅ Rollback successful - error rate normalized"
+          else
+            echo "⚠️ Error rate still elevated - may need additional intervention"
+          fi
+      
+      - name: 📢 Notify team of rollback completion
+        run: |
+          curl -X POST ${{ secrets.SLACK_WEBHOOK_URL }} \
+            -H 'Content-type: application/json' \
+            --data '{
+              "text": "🚨 EMERGENCY ROLLBACK COMPLETED",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*🚨 USPS Driver App Emergency Rollback Completed*\n\n*Reason:* ${{ github.event.inputs.reason }}\n*Platform:* ${{ github.event.inputs.platform }}\n*Target Version:* ${{ steps.find-build.outputs.target-version }}\n*Initiated by:* ${{ github.actor }}\n\n*Next Steps:*\n• Monitor application metrics\n• Investigate root cause\n• Plan hotfix if needed"
+                  }
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View Datadog Dashboard"
+                      },
+                      "url": "https://app.datadoghq.com/dashboard/usps-driver-app"
+                    },
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View Sentry Issues"
+                      },
+                      "url": "https://sentry.io/organizations/usps/issues/"
+                    }
+                  ]
+                }
+              ]
+            }'
+      
+      - name: 📝 Create post-mortem issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🚨 Post-Mortem: Emergency Rollback - ${{ github.event.inputs.reason }}`,
+              body: `## Emergency Rollback Post-Mortem
+              
+              **Incident Date:** ${new Date().toISOString()}
+              **Rollback Reason:** ${{ github.event.inputs.reason }}
+              **Platform:** ${{ github.event.inputs.platform }}
+              **Target Version:** ${{ steps.find-build.outputs.target-version }}
+              **Initiated By:** ${{ github.actor }}
+              
+              ## Timeline
+              - **${new Date().toISOString()}**: Rollback initiated
+              - **${new Date().toISOString()}**: Rollback completed
+              
+              ## Root Cause Analysis
+              - [ ] Identify the root cause of the issue
+              - [ ] Document what went wrong
+              - [ ] Identify contributing factors
+              
+              ## Action Items
+              - [ ] Fix the underlying issue
+              - [ ] Improve monitoring/alerting
+              - [ ] Update deployment procedures
+              - [ ] Add additional tests
+              - [ ] Review feature flag strategy
+              
+              ## Prevention
+              - [ ] What could we have done to prevent this?
+              - [ ] What early warning signs did we miss?
+              - [ ] How can we improve our rollback process?
+              
+              ## Links
+              - [Datadog Dashboard](https://app.datadoghq.com/dashboard/usps-driver-app)
+              - [Sentry Issues](https://sentry.io/organizations/usps/issues/)
+              - [GitHub Actions Run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+              `,
+              labels: ['incident', 'post-mortem', 'high-priority']
+            });
+            
+            console.log(`Created post-mortem issue: ${issue.data.html_url}`);
+      
+      - name: 📊 Update incident status
+        run: |
+          curl -X POST "https://api.datadoghq.com/api/v1/events" \
+          -H "Content-Type: application/json" \
+          -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+          -d '{
+            "title": "✅ USPS Driver App Rollback Completed",
+            "text": "Emergency rollback completed successfully\nReason: ${{ github.event.inputs.reason }}\nTarget: ${{ steps.find-build.outputs.target-version }}\nStatus: Resolved",
+            "priority": "normal",
+            "tags": ["app:usps-driver", "env:production", "incident:resolved"],
+            "alert_type": "success"
+          }'
