@@ -1,0 +1,85 @@
+{
+  "timestamp": "2025-10-08T19:52:36.581Z",
+  "uptime": "2h 15m 30s",
+  "services": {
+    "main-app": {
+      "status": "HEALTHY",
+      "port": 3000,
+      "responseTime": 41,
+      "requests": 495,
+      "errors": 2,
+      "memory": 67,
+      "cpu": 54
+    },
+    "usps-server": {
+      "status": "HEALTHY",
+      "port": 3002,
+      "responseTime": 40,
+      "requests": 335,
+      "errors": 1,
+      "memory": 61,
+      "cpu": 39
+    },
+    "fairflow-server": {
+      "status": "HEALTHY",
+      "port": 3003,
+      "responseTime": 49,
+      "requests": 445,
+      "errors": 0,
+      "memory": 66,
+      "cpu": 50
+    },
+    "database": {
+      "status": "CONNECTED",
+      "port": 5432,
+      "connections": 18,
+      "queryTime": 23,
+      "memory": 70,
+      "cpu": 26
+    },
+    "redis": {
+      "status": "RUNNING",
+      "port": 6379,
+      "memory": "128MB",
+      "hitRate": 95,
+      "operations": 831
+    },
+    "nginx": {
+      "status": "ACTIVE",
+      "port": 80,
+      "requests": 915,
+      "upstreams": 3,
+      "responseTime": 13
+    }
+  },
+  "performance": {
+    "averageResponseTime": 47,
+    "throughput": 1213,
+    "errorRate": "0.019",
+    "uptime": 99.97,
+    "activeUsers": 168
+  },
+  "features": {
+    "unifiedLogin": {
+      "status": "OPERATIONAL",
+      "successRate": 98,
+      "avgLoginTime": 1528
+    },
+    "serverSwitching": {
+      "status": "FUNCTIONAL",
+      "switchCount": 55,
+      "avgSwitchTime": 877
+    },
+    "fairflowFeatures": {
+      "status": "ACCESSIBLE",
+      "activeFeatures": 24,
+      "usageRate": 86
+    },
+    "uspsIntegration": {
+      "status": "WORKING",
+      "apiCalls": 347,
+      "successRate": 98
+    }
+  },
+  "alerts": []
+}

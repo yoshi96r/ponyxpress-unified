@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { View, ActivityIndicator, StyleSheet, Text } from 'react-native';
-import { router } from 'expo-router';
-import { useAuth } from '@/providers/AuthProvider';
-import { useStorage } from '@/providers/StorageProvider';
+import { useEffect, useState } from "react";
+import { View, ActivityIndicator, StyleSheet, Text } from "react-native";
+import { router } from "expo-router";
+import { useAuth } from "@/providers/AuthProvider";
+import { useStorage } from "@/providers/StorageProvider";
 
 export default function IndexScreen() {
   const { setUser } = useAuth();
@@ -18,24 +18,24 @@ export default function IndexScreen() {
     try {
       setIsLoading(true);
       setError(null);
-      
-      const token = await getItem('auth_token');
-      const userData = await getItem('user_data');
-      
+
+      const token = await getItem("auth_token");
+      const userData = await getItem("user_data");
+
       if (token && userData) {
         const user = JSON.parse(userData);
         setUser(user);
-        console.log('✅ User authenticated:', user.name);
-        router.replace('/dashboard');
+        console.log("✅ User authenticated:", user.name);
+        router.replace("/dashboard");
       } else {
-        console.log('🔐 No auth found, redirecting to login');
-        router.replace('/login');
+        console.log("🔐 No auth found, redirecting to login");
+        router.replace("/login");
       }
     } catch (error) {
-      console.error('❌ Auth check failed:', error);
-      setError('Failed to check authentication status');
+      console.error("❌ Auth check failed:", error);
+      setError("Failed to check authentication status");
       setTimeout(() => {
-        router.replace('/login');
+        router.replace("/login");
       }, 2000);
     } finally {
       setIsLoading(false);
@@ -62,25 +62,25 @@ export default function IndexScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#fff",
   },
   loadingText: {
     marginTop: 20,
     fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   errorText: {
     fontSize: 16,
-    color: '#F44336',
-    textAlign: 'center',
+    color: "#F44336",
+    textAlign: "center",
     marginBottom: 10,
   },
   subText: {
     fontSize: 14,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
 });

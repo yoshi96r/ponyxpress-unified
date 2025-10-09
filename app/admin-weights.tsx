@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,14 +8,24 @@ import {
   TouchableOpacity,
   Alert,
   Switch,
-  ActivityIndicator
-} from 'react-native';
-import { Stack } from 'expo-router';
-import { weightsService, AlgorithmWeights, WeightConfiguration } from '@/services/WeightsService';
-import { Settings, Save, RotateCcw, TrendingUp, AlertTriangle } from 'lucide-react-native';
+  ActivityIndicator,
+} from "react-native";
+import { Stack } from "expo-router";
+import {
+  weightsService,
+  AlgorithmWeights,
+  WeightConfiguration,
+} from "@/services/WeightsService";
+import {
+  Settings,
+  Save,
+  RotateCcw,
+  TrendingUp,
+  AlertTriangle,
+} from "lucide-react-native";
 
-type ScopeType = 'global' | 'region' | 'driver';
-type ScopeString = 'global' | `region:${string}` | `driver:${string}`;
+type ScopeType = "global" | "region" | "driver";
+type ScopeString = "global" | `region:${string}` | `driver:${string}`;
 
 interface WeightEditorProps {
   scope: string;
@@ -25,8 +35,17 @@ interface WeightEditorProps {
   loading?: boolean;
 }
 
-function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: WeightEditorProps) {
-  const [validation, setValidation] = useState<{ valid: boolean; errors: string[] }>({ valid: true, errors: [] });
+function WeightEditor({
+  scope,
+  weights,
+  onWeightsChange,
+  onSave,
+  loading,
+}: WeightEditorProps) {
+  const [validation, setValidation] = useState<{
+    valid: boolean;
+    errors: string[];
+  }>({ valid: true, errors: [] });
 
   useEffect(() => {
     const result = weightsService.validateWeights(weights);
@@ -40,24 +59,23 @@ function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: Weig
 
   const getRecommendations = () => {
     const recs = weightsService.getWeightRecommendations(scope);
-    Alert.alert(
-      'Weight Recommendations',
-      recs.reasoning.join('\n\n'),
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Apply Recommendations',
-          onPress: () => onWeightsChange(recs.recommended)
-        }
-      ]
-    );
+    Alert.alert("Weight Recommendations", recs.reasoning.join("\n\n"), [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Apply Recommendations",
+        onPress: () => onWeightsChange(recs.recommended),
+      },
+    ]);
   };
 
   return (
     <View style={styles.editorContainer}>
       <View style={styles.editorHeader}>
         <Text style={styles.scopeTitle}>{scope}</Text>
-        <TouchableOpacity onPress={getRecommendations} style={styles.recommendButton}>
+        <TouchableOpacity
+          onPress={getRecommendations}
+          style={styles.recommendButton}
+        >
           <TrendingUp size={16} color="#007AFF" />
           <Text style={styles.recommendText}>Recommendations</Text>
         </TouchableOpacity>
@@ -67,15 +85,17 @@ function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: Weig
         {Object.entries(weights).map(([key, value]) => (
           <View key={key} style={styles.weightItem}>
             <Text style={styles.weightLabel}>
-              {key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+              {key.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </Text>
             <TextInput
               style={[
                 styles.weightInput,
-                !validation.valid && styles.weightInputError
+                !validation.valid && styles.weightInputError,
               ]}
               value={value.toString()}
-              onChangeText={(text) => updateWeight(key as keyof AlgorithmWeights, text)}
+              onChangeText={(text) =>
+                updateWeight(key as keyof AlgorithmWeights, text)
+              }
               keyboardType="numeric"
               placeholder="0.00"
             />
@@ -86,16 +106,14 @@ function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: Weig
       {!validation.valid && (
         <View style={styles.validationErrors}>
           <AlertTriangle size={16} color="#FF3B30" />
-          <Text style={styles.errorText}>
-            {validation.errors.join(', ')}
-          </Text>
+          <Text style={styles.errorText}>{validation.errors.join(", ")}</Text>
         </View>
       )}
 
       <TouchableOpacity
         style={[
           styles.saveButton,
-          (!validation.valid || loading) && styles.saveButtonDisabled
+          (!validation.valid || loading) && styles.saveButtonDisabled,
         ]}
         onPress={onSave}
         disabled={!validation.valid || loading}
@@ -106,7 +124,7 @@ function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: Weig
           <Save size={16} color="white" />
         )}
         <Text style={styles.saveButtonText}>
-          {loading ? 'Saving...' : 'Save Configuration'}
+          {loading ? "Saving..." : "Save Configuration"}
         </Text>
       </TouchableOpacity>
     </View>
@@ -114,15 +132,15 @@ function WeightEditor({ scope, weights, onWeightsChange, onSave, loading }: Weig
 }
 
 export default function AdminWeightsScreen() {
-  const [selectedScope, setSelectedScope] = useState<ScopeString>('global');
-  const [scopeType, setScopeType] = useState<ScopeType>('global');
-  const [scopeId, setScopeId] = useState<string>('');
+  const [selectedScope, setSelectedScope] = useState<ScopeString>("global");
+  const [scopeType, setScopeType] = useState<ScopeType>("global");
+  const [scopeId, setScopeId] = useState<string>("");
   const [weights, setWeights] = useState<AlgorithmWeights>({
     travel_time: 0.45,
-    travel_distance: 0.20,
+    travel_distance: 0.2,
     priority_violations: -0.15,
-    ai_confidence: 0.10,
-    risk_penalty: -0.10
+    ai_confidence: 0.1,
+    risk_penalty: -0.1,
   });
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<WeightConfiguration[]>([]);
@@ -140,18 +158,19 @@ export default function AdminWeightsScreen() {
         setWeights(config.weights);
       } else {
         // Load effective weights (with inheritance)
-        const parts = selectedScope.split(':');
+        const parts = selectedScope.split(":");
         const effectiveWeights = await weightsService.getEffectiveWeights({
-          driverId: parts[0] === 'driver' ? parts[1] : undefined,
-          regionId: parts[0] === 'region' ? parts[1] : undefined
+          driverId: parts[0] === "driver" ? parts[1] : undefined,
+          regionId: parts[0] === "region" ? parts[1] : undefined,
         });
         setWeights(effectiveWeights);
       }
-      
-      const configHistory = weightsService.getConfigurationHistory(selectedScope);
+
+      const configHistory =
+        weightsService.getConfigurationHistory(selectedScope);
       setHistory(configHistory);
     } catch (error) {
-      Alert.alert('Error', 'Failed to load configuration');
+      Alert.alert("Error", "Failed to load configuration");
     } finally {
       setLoading(false);
     }
@@ -164,13 +183,13 @@ export default function AdminWeightsScreen() {
         scope: selectedScope,
         weights,
         active: true,
-        description: `Updated weights for ${selectedScope}`
+        description: `Updated weights for ${selectedScope}`,
       });
-      
-      Alert.alert('Success', 'Weight configuration saved successfully');
+
+      Alert.alert("Success", "Weight configuration saved successfully");
       loadConfiguration(); // Reload to get updated history
     } catch (error) {
-      Alert.alert('Error', 'Failed to save configuration');
+      Alert.alert("Error", "Failed to save configuration");
     } finally {
       setLoading(false);
     }
@@ -178,37 +197,43 @@ export default function AdminWeightsScreen() {
 
   const rollbackToVersion = async (version: number) => {
     Alert.alert(
-      'Rollback Configuration',
+      "Rollback Configuration",
       `Are you sure you want to rollback to version ${version}?`,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Rollback',
-          style: 'destructive',
+          text: "Rollback",
+          style: "destructive",
           onPress: async () => {
             setLoading(true);
             try {
-              const success = await weightsService.rollbackConfiguration(selectedScope, version);
+              const success = await weightsService.rollbackConfiguration(
+                selectedScope,
+                version,
+              );
               if (success) {
-                Alert.alert('Success', 'Configuration rolled back successfully');
+                Alert.alert(
+                  "Success",
+                  "Configuration rolled back successfully",
+                );
                 loadConfiguration();
               } else {
-                Alert.alert('Error', 'Failed to rollback configuration');
+                Alert.alert("Error", "Failed to rollback configuration");
               }
             } catch (error) {
-              Alert.alert('Error', 'Failed to rollback configuration');
+              Alert.alert("Error", "Failed to rollback configuration");
             } finally {
               setLoading(false);
             }
-          }
-        }
-      ]
+          },
+        },
+      ],
     );
   };
 
   const updateScope = () => {
-    if (scopeType === 'global') {
-      setSelectedScope('global');
+    if (scopeType === "global") {
+      setSelectedScope("global");
     } else if (scopeId.trim()) {
       const newScope = `${scopeType}:${scopeId.trim()}` as ScopeString;
       setSelectedScope(newScope);
@@ -217,42 +242,44 @@ export default function AdminWeightsScreen() {
 
   return (
     <>
-      <Stack.Screen 
-        options={{ 
-          title: 'Algorithm Weights Admin',
+      <Stack.Screen
+        options={{
+          title: "Algorithm Weights Admin",
           headerRight: () => (
             <TouchableOpacity onPress={() => setShowHistory(!showHistory)}>
               <Settings size={24} color="white" />
             </TouchableOpacity>
-          )
-        }} 
+          ),
+        }}
       />
-      
+
       <ScrollView style={styles.container}>
         <View style={styles.scopeSelector}>
           <Text style={styles.sectionTitle}>Scope Configuration</Text>
-          
+
           <View style={styles.scopeTypeContainer}>
-            {(['global', 'region', 'driver'] as ScopeType[]).map((type) => (
+            {(["global", "region", "driver"] as ScopeType[]).map((type) => (
               <TouchableOpacity
                 key={type}
                 style={[
                   styles.scopeTypeButton,
-                  scopeType === type && styles.scopeTypeButtonActive
+                  scopeType === type && styles.scopeTypeButtonActive,
                 ]}
                 onPress={() => setScopeType(type)}
               >
-                <Text style={[
-                  styles.scopeTypeText,
-                  scopeType === type && styles.scopeTypeTextActive
-                ]}>
+                <Text
+                  style={[
+                    styles.scopeTypeText,
+                    scopeType === type && styles.scopeTypeTextActive,
+                  ]}
+                >
                   {type.charAt(0).toUpperCase() + type.slice(1)}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
-          
-          {scopeType !== 'global' && (
+
+          {scopeType !== "global" && (
             <TextInput
               style={styles.scopeIdInput}
               placeholder={`Enter ${scopeType} ID`}
@@ -261,11 +288,11 @@ export default function AdminWeightsScreen() {
               onBlur={updateScope}
             />
           )}
-          
-          {scopeType === 'global' && selectedScope !== 'global' && (
+
+          {scopeType === "global" && selectedScope !== "global" && (
             <TouchableOpacity
               style={styles.updateScopeButton}
-              onPress={() => setSelectedScope('global')}
+              onPress={() => setSelectedScope("global")}
             >
               <Text style={styles.updateScopeText}>Switch to Global</Text>
             </TouchableOpacity>
@@ -296,11 +323,13 @@ export default function AdminWeightsScreen() {
                     </View>
                   )}
                 </View>
-                
+
                 {config.description && (
-                  <Text style={styles.historyDescription}>{config.description}</Text>
+                  <Text style={styles.historyDescription}>
+                    {config.description}
+                  </Text>
                 )}
-                
+
                 <View style={styles.historyWeights}>
                   {Object.entries(config.weights).map(([key, value]) => (
                     <Text key={key} style={styles.historyWeight}>
@@ -308,7 +337,7 @@ export default function AdminWeightsScreen() {
                     </Text>
                   ))}
                 </View>
-                
+
                 {!config.active && (
                   <TouchableOpacity
                     style={styles.rollbackButton}
@@ -330,14 +359,14 @@ export default function AdminWeightsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   scopeSelector: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     margin: 16,
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -345,12 +374,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold' as const,
+    fontWeight: "bold" as const,
     marginBottom: 16,
-    color: '#333',
+    color: "#333",
   },
   scopeTypeContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 16,
   },
   scopeTypeButton: {
@@ -360,23 +389,23 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#ddd',
-    alignItems: 'center',
+    borderColor: "#ddd",
+    alignItems: "center",
   },
   scopeTypeButtonActive: {
-    backgroundColor: '#007AFF',
-    borderColor: '#007AFF',
+    backgroundColor: "#007AFF",
+    borderColor: "#007AFF",
   },
   scopeTypeText: {
-    color: '#666',
-    fontWeight: '500' as const,
+    color: "#666",
+    fontWeight: "500" as const,
   },
   scopeTypeTextActive: {
-    color: 'white',
+    color: "white",
   },
   scopeIdInput: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -385,45 +414,45 @@ const styles = StyleSheet.create({
   updateScopeButton: {
     marginTop: 8,
     paddingVertical: 8,
-    alignItems: 'center',
+    alignItems: "center",
   },
   updateScopeText: {
-    color: '#007AFF',
-    fontWeight: '500' as const,
+    color: "#007AFF",
+    fontWeight: "500" as const,
   },
   editorContainer: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     margin: 16,
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   editorHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 16,
   },
   scopeTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#333',
+    fontWeight: "600" as const,
+    color: "#333",
   },
   recommendButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#007AFF',
+    borderColor: "#007AFF",
   },
   recommendText: {
-    color: '#007AFF',
+    color: "#007AFF",
     marginLeft: 4,
     fontSize: 12,
   },
@@ -431,66 +460,66 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   weightItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   weightLabel: {
     flex: 1,
     fontSize: 14,
-    fontWeight: '500' as const,
-    color: '#333',
+    fontWeight: "500" as const,
+    color: "#333",
   },
   weightInput: {
     width: 80,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 6,
-    textAlign: 'right',
+    textAlign: "right",
     fontSize: 14,
   },
   weightInputError: {
-    borderColor: '#FF3B30',
+    borderColor: "#FF3B30",
   },
   validationErrors: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 12,
     padding: 8,
-    backgroundColor: '#FFF2F2',
+    backgroundColor: "#FFF2F2",
     borderRadius: 6,
   },
   errorText: {
-    color: '#FF3B30',
+    color: "#FF3B30",
     fontSize: 12,
     marginLeft: 6,
     flex: 1,
   },
   saveButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#007AFF',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#007AFF",
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 16,
   },
   saveButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: "#ccc",
   },
   saveButtonText: {
-    color: 'white',
-    fontWeight: '600' as const,
+    color: "white",
+    fontWeight: "600" as const,
     marginLeft: 6,
   },
   historyContainer: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     margin: 16,
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -498,61 +527,61 @@ const styles = StyleSheet.create({
   },
   historyItem: {
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
     paddingVertical: 12,
   },
   historyHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 4,
   },
   historyVersion: {
-    fontWeight: 'bold' as const,
-    color: '#333',
+    fontWeight: "bold" as const,
+    color: "#333",
   },
   historyDate: {
-    color: '#666',
+    color: "#666",
     fontSize: 12,
     marginLeft: 8,
   },
   activeTag: {
-    backgroundColor: '#34C759',
+    backgroundColor: "#34C759",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     marginLeft: 8,
   },
   activeTagText: {
-    color: 'white',
+    color: "white",
     fontSize: 10,
-    fontWeight: 'bold' as const,
+    fontWeight: "bold" as const,
   },
   historyDescription: {
-    color: '#666',
+    color: "#666",
     fontSize: 12,
     marginBottom: 8,
   },
   historyWeights: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
   },
   historyWeight: {
     fontSize: 11,
-    color: '#888',
-    backgroundColor: '#f8f8f8',
+    color: "#888",
+    backgroundColor: "#f8f8f8",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   rollbackButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 8,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   rollbackText: {
-    color: '#007AFF',
+    color: "#007AFF",
     fontSize: 12,
     marginLeft: 4,
   },

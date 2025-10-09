@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,8 +8,8 @@ import {
   Alert,
   TextInput,
   Modal,
-} from 'react-native';
-import { router } from 'expo-router';
+} from "react-native";
+import { router } from "expo-router";
 import {
   CheckCircle,
   Clock,
@@ -21,10 +21,10 @@ import {
   Send,
   Star,
   X,
-} from 'lucide-react-native';
-import { useAuth } from '@/providers/AuthProvider';
-import { useRoute } from '@/providers/RouteProvider';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "lucide-react-native";
+import { useAuth } from "@/providers/AuthProvider";
+import { useRoute } from "@/providers/RouteProvider";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface EndOfDayReport {
   vehicleIssues: string;
@@ -41,36 +41,36 @@ export default function EndOfDayScreen() {
   const [showReportModal, setShowReportModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [report, setReport] = useState<EndOfDayReport>({
-    vehicleIssues: '',
-    routeNotes: '',
-    customerFeedback: '',
+    vehicleIssues: "",
+    routeNotes: "",
+    customerFeedback: "",
     rating: 5,
-    fuelLevel: '',
-    mileage: '',
+    fuelLevel: "",
+    mileage: "",
   });
 
   const [dayStats, setDayStats] = useState({
-    startTime: '08:00 AM',
-    endTime: new Date().toLocaleTimeString('en-US', { 
-      hour: '2-digit', 
-      minute: '2-digit',
-      hour12: true 
+    startTime: "08:00 AM",
+    endTime: new Date().toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
     }),
-    totalHours: '8.5',
-    totalMiles: '127',
-    avgDeliveryTime: '3.2 min',
+    totalHours: "8.5",
+    totalMiles: "127",
+    avgDeliveryTime: "3.2 min",
     customerRating: 4.8,
   });
 
   const handleEndDay = () => {
     if (stats.remaining > 0) {
       Alert.alert(
-        'Incomplete Route',
+        "Incomplete Route",
         `You still have ${stats.remaining} packages remaining. Are you sure you want to end your day?`,
         [
-          { text: 'Cancel', style: 'cancel' },
-          { text: 'End Day Anyway', onPress: () => setShowReportModal(true) },
-        ]
+          { text: "Cancel", style: "cancel" },
+          { text: "End Day Anyway", onPress: () => setShowReportModal(true) },
+        ],
       );
     } else {
       setShowReportModal(true);
@@ -79,29 +79,29 @@ export default function EndOfDayScreen() {
 
   const submitEndOfDayReport = async () => {
     setIsSubmitting(true);
-    
+
     try {
       // Simulate API call to submit report
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       // Call endDay from RouteProvider to clear route data
       await endDay();
-      
+
       Alert.alert(
-        'Day Completed',
-        'Your end-of-day report has been submitted successfully. Have a great evening!',
+        "Day Completed",
+        "Your end-of-day report has been submitted successfully. Have a great evening!",
         [
           {
-            text: 'OK',
+            text: "OK",
             onPress: () => {
               setShowReportModal(false);
-              router.replace('/login');
+              router.replace("/login");
             },
           },
-        ]
+        ],
       );
     } catch (error) {
-      Alert.alert('Error', 'Failed to submit report. Please try again.');
+      Alert.alert("Error", "Failed to submit report. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -117,8 +117,8 @@ export default function EndOfDayScreen() {
           >
             <Star
               size={32}
-              color={star <= report.rating ? '#FFD700' : '#E0E0E0'}
-              fill={star <= report.rating ? '#FFD700' : 'transparent'}
+              color={star <= report.rating ? "#FFD700" : "#E0E0E0"}
+              fill={star <= report.rating ? "#FFD700" : "transparent"}
             />
           </TouchableOpacity>
         ))}
@@ -127,16 +127,16 @@ export default function EndOfDayScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Text style={styles.title}>End of Day Summary</Text>
           <Text style={styles.subtitle}>
-            {new Date().toLocaleDateString('en-US', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
+            {new Date().toLocaleDateString("en-US", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
             })}
           </Text>
         </View>
@@ -144,29 +144,34 @@ export default function EndOfDayScreen() {
         {/* Performance Summary */}
         <View style={styles.summaryCard}>
           <Text style={styles.cardTitle}>Today's Performance</Text>
-          
+
           <View style={styles.performanceGrid}>
             <View style={styles.performanceItem}>
               <CheckCircle size={24} color="#4CAF50" />
               <Text style={styles.performanceValue}>{stats.delivered}</Text>
               <Text style={styles.performanceLabel}>Delivered</Text>
             </View>
-            
+
             <View style={styles.performanceItem}>
-              <Package size={24} color={stats.remaining > 0 ? '#FF9800' : '#4CAF50'} />
+              <Package
+                size={24}
+                color={stats.remaining > 0 ? "#FF9800" : "#4CAF50"}
+              />
               <Text style={styles.performanceValue}>{stats.remaining}</Text>
               <Text style={styles.performanceLabel}>Remaining</Text>
             </View>
-            
+
             <View style={styles.performanceItem}>
               <MapPin size={24} color="#003F87" />
               <Text style={styles.performanceValue}>{stats.totalStops}</Text>
               <Text style={styles.performanceLabel}>Total Stops</Text>
             </View>
-            
+
             <View style={styles.performanceItem}>
               <TrendingUp size={24} color="#4CAF50" />
-              <Text style={styles.performanceValue}>{stats.completionRate}%</Text>
+              <Text style={styles.performanceValue}>
+                {stats.completionRate}%
+              </Text>
               <Text style={styles.performanceLabel}>Complete</Text>
             </View>
           </View>
@@ -175,36 +180,44 @@ export default function EndOfDayScreen() {
         {/* Time & Distance Summary */}
         <View style={styles.summaryCard}>
           <Text style={styles.cardTitle}>Time & Distance</Text>
-          
+
           <View style={styles.timeDistanceGrid}>
             <View style={styles.timeDistanceItem}>
               <Clock size={20} color="#003F87" />
               <View style={styles.timeDistanceText}>
-                <Text style={styles.timeDistanceValue}>{dayStats.totalHours} hours</Text>
+                <Text style={styles.timeDistanceValue}>
+                  {dayStats.totalHours} hours
+                </Text>
                 <Text style={styles.timeDistanceLabel}>Total Time</Text>
               </View>
             </View>
-            
+
             <View style={styles.timeDistanceItem}>
               <MapPin size={20} color="#003F87" />
               <View style={styles.timeDistanceText}>
-                <Text style={styles.timeDistanceValue}>{dayStats.totalMiles} miles</Text>
+                <Text style={styles.timeDistanceValue}>
+                  {dayStats.totalMiles} miles
+                </Text>
                 <Text style={styles.timeDistanceLabel}>Distance Driven</Text>
               </View>
             </View>
-            
+
             <View style={styles.timeDistanceItem}>
               <TrendingUp size={20} color="#003F87" />
               <View style={styles.timeDistanceText}>
-                <Text style={styles.timeDistanceValue}>{dayStats.avgDeliveryTime}</Text>
+                <Text style={styles.timeDistanceValue}>
+                  {dayStats.avgDeliveryTime}
+                </Text>
                 <Text style={styles.timeDistanceLabel}>Avg Delivery Time</Text>
               </View>
             </View>
-            
+
             <View style={styles.timeDistanceItem}>
               <Star size={20} color="#FFD700" />
               <View style={styles.timeDistanceText}>
-                <Text style={styles.timeDistanceValue}>{dayStats.customerRating}/5.0</Text>
+                <Text style={styles.timeDistanceValue}>
+                  {dayStats.customerRating}/5.0
+                </Text>
                 <Text style={styles.timeDistanceLabel}>Customer Rating</Text>
               </View>
             </View>
@@ -219,7 +232,7 @@ export default function EndOfDayScreen() {
               <Text style={styles.warningTitle}>Incomplete Deliveries</Text>
             </View>
             <Text style={styles.warningText}>
-              You have {stats.remaining} packages that were not delivered today. 
+              You have {stats.remaining} packages that were not delivered today.
               These will be rescheduled for tomorrow's route.
             </Text>
           </View>
@@ -234,7 +247,7 @@ export default function EndOfDayScreen() {
             <FileText size={20} color="#003F87" />
             <Text style={styles.reportButtonText}>Submit Report</Text>
           </TouchableOpacity>
-          
+
           <TouchableOpacity
             style={styles.endDayButton}
             onPress={handleEndDay}
@@ -262,13 +275,13 @@ export default function EndOfDayScreen() {
               <X size={24} color="#666" />
             </TouchableOpacity>
           </View>
-          
+
           <ScrollView style={styles.modalContent}>
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Rate Your Day</Text>
               {renderStarRating()}
             </View>
-            
+
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Vehicle Issues (if any)</Text>
               <TextInput
@@ -277,10 +290,12 @@ export default function EndOfDayScreen() {
                 numberOfLines={3}
                 placeholder="Report any vehicle problems, maintenance needs, or damage..."
                 value={report.vehicleIssues}
-                onChangeText={(text) => setReport({ ...report, vehicleIssues: text })}
+                onChangeText={(text) =>
+                  setReport({ ...report, vehicleIssues: text })
+                }
               />
             </View>
-            
+
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Route Notes</Text>
               <TextInput
@@ -289,10 +304,12 @@ export default function EndOfDayScreen() {
                 numberOfLines={3}
                 placeholder="Any issues with addresses, access problems, or route suggestions..."
                 value={report.routeNotes}
-                onChangeText={(text) => setReport({ ...report, routeNotes: text })}
+                onChangeText={(text) =>
+                  setReport({ ...report, routeNotes: text })
+                }
               />
             </View>
-            
+
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Customer Feedback</Text>
               <TextInput
@@ -301,10 +318,12 @@ export default function EndOfDayScreen() {
                 numberOfLines={3}
                 placeholder="Any notable customer interactions or feedback..."
                 value={report.customerFeedback}
-                onChangeText={(text) => setReport({ ...report, customerFeedback: text })}
+                onChangeText={(text) =>
+                  setReport({ ...report, customerFeedback: text })
+                }
               />
             </View>
-            
+
             <View style={styles.formRow}>
               <View style={styles.formHalf}>
                 <Text style={styles.formLabel}>Fuel Level</Text>
@@ -312,10 +331,12 @@ export default function EndOfDayScreen() {
                   style={styles.smallInput}
                   placeholder="e.g., 3/4 tank"
                   value={report.fuelLevel}
-                  onChangeText={(text) => setReport({ ...report, fuelLevel: text })}
+                  onChangeText={(text) =>
+                    setReport({ ...report, fuelLevel: text })
+                  }
                 />
               </View>
-              
+
               <View style={styles.formHalf}>
                 <Text style={styles.formLabel}>End Mileage</Text>
                 <TextInput
@@ -323,12 +344,14 @@ export default function EndOfDayScreen() {
                   placeholder="e.g., 45,678"
                   keyboardType="numeric"
                   value={report.mileage}
-                  onChangeText={(text) => setReport({ ...report, mileage: text })}
+                  onChangeText={(text) =>
+                    setReport({ ...report, mileage: text })
+                  }
                 />
               </View>
             </View>
           </ScrollView>
-          
+
           <View style={styles.modalFooter}>
             <TouchableOpacity
               style={styles.submitButton}
@@ -337,7 +360,7 @@ export default function EndOfDayScreen() {
             >
               <Send size={20} color="#fff" />
               <Text style={styles.submitButtonText}>
-                {isSubmitting ? 'Submitting...' : 'Submit & End Day'}
+                {isSubmitting ? "Submitting..." : "Submit & End Day"}
               </Text>
             </TouchableOpacity>
           </View>
@@ -350,7 +373,7 @@ export default function EndOfDayScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   scrollContent: {
     paddingBottom: 20,
@@ -362,21 +385,21 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   summaryCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     margin: 20,
     marginBottom: 16,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -384,34 +407,34 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   performanceGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
   },
   performanceItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   performanceValue: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginTop: 8,
   },
   performanceLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   timeDistanceGrid: {
     gap: 16,
   },
   timeDistanceItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
   },
   timeDistanceText: {
@@ -419,32 +442,32 @@ const styles = StyleSheet.create({
   },
   timeDistanceValue: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   timeDistanceLabel: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 2,
   },
   warningCard: {
     borderLeftWidth: 4,
-    borderLeftColor: '#FF9800',
+    borderLeftColor: "#FF9800",
   },
   warningHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 12,
   },
   warningTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FF9800',
+    fontWeight: "bold",
+    color: "#FF9800",
   },
   warningText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
   },
   actionContainer: {
@@ -452,52 +475,52 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   reportButton: {
-    backgroundColor: '#fff',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 16,
     borderRadius: 12,
     gap: 8,
     borderWidth: 2,
-    borderColor: '#003F87',
+    borderColor: "#003F87",
   },
   reportButtonText: {
-    color: '#003F87',
+    color: "#003F87",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   endDayButton: {
-    backgroundColor: '#4CAF50',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#4CAF50",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 16,
     borderRadius: 12,
     gap: 8,
   },
   endDayButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   closeButton: {
     padding: 4,
@@ -511,21 +534,21 @@ const styles = StyleSheet.create({
   },
   formLabel: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 8,
   },
   textInput: {
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    textAlignVertical: 'top',
-    backgroundColor: '#f9f9f9',
+    textAlignVertical: "top",
+    backgroundColor: "#f9f9f9",
   },
   formRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 16,
     marginVertical: 16,
   },
@@ -534,36 +557,36 @@ const styles = StyleSheet.create({
   },
   smallInput: {
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: "#f9f9f9",
   },
   starContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginVertical: 8,
   },
   modalFooter: {
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderTopWidth: 1,
-    borderTopColor: '#e0e0e0',
+    borderTopColor: "#e0e0e0",
   },
   submitButton: {
-    backgroundColor: '#4CAF50',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#4CAF50",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 16,
     borderRadius: 12,
     gap: 8,
   },
   submitButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });

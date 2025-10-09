@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   TextInput,
   Alert,
   ActivityIndicator,
-} from 'react-native';
+} from "react-native";
 import {
   Search,
   Package,
@@ -20,16 +20,16 @@ import {
   Filter,
   ScanLine,
   Navigation,
-} from 'lucide-react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
-import { useRoute } from '@/providers/RouteProvider';
+} from "lucide-react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
+import { useRoute } from "@/providers/RouteProvider";
 
 interface PackageSearchResult {
   id: string;
   trackingNumber: string;
-  status: 'pending' | 'delivered' | 'failed' | 'attempted';
-  priority: 'standard' | 'express' | 'priority';
+  status: "pending" | "delivered" | "failed" | "attempted";
+  priority: "standard" | "express" | "priority";
   address: string;
   recipient: string;
   stopSequence: number;
@@ -40,14 +40,14 @@ interface PackageSearchResult {
   lastUpdate: string;
 }
 
-type FilterType = 'all' | 'pending' | 'delivered' | 'failed' | 'priority';
+type FilterType = "all" | "pending" | "delivered" | "failed" | "priority";
 
 export default function PackageSearchScreen() {
   const { currentRoute } = useRoute();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<PackageSearchResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
@@ -60,9 +60,9 @@ export default function PackageSearchScreen() {
     if (!currentRoute) return;
 
     const allPackages: PackageSearchResult[] = [];
-    
+
     currentRoute.stops.forEach((stop, stopIndex) => {
-      stop.packages.forEach(pkg => {
+      stop.packages.forEach((pkg) => {
         allPackages.push({
           id: pkg.id,
           trackingNumber: pkg.trackingNumber,
@@ -71,11 +71,15 @@ export default function PackageSearchScreen() {
           address: stop.address,
           recipient: `Customer ${pkg.id}`,
           stopSequence: stop.sequence,
-          requiresSignature: pkg.priority === 'priority' || pkg.priority === 'express',
+          requiresSignature:
+            pkg.priority === "priority" || pkg.priority === "express",
           weight: `${Math.floor(Math.random() * 10) + 1} lbs`,
           dimensions: `${Math.floor(Math.random() * 12) + 6}" x ${Math.floor(Math.random() * 8) + 4}" x ${Math.floor(Math.random() * 6) + 2}"`,
-          lastUpdate: new Date(Date.now() - Math.random() * 24 * 60 * 60 * 1000).toISOString(),
-          deliveryInstructions: Math.random() > 0.7 ? 'Leave at front door' : undefined,
+          lastUpdate: new Date(
+            Date.now() - Math.random() * 24 * 60 * 60 * 1000,
+          ).toISOString(),
+          deliveryInstructions:
+            Math.random() > 0.7 ? "Leave at front door" : undefined,
         });
       });
     });
@@ -90,21 +94,25 @@ export default function PackageSearchScreen() {
     }
 
     setIsSearching(true);
-    
+
     try {
       // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      const filtered = searchResults.filter(pkg => 
-        pkg.trackingNumber.toLowerCase().includes(query.toLowerCase()) ||
-        pkg.address.toLowerCase().includes(query.toLowerCase()) ||
-        pkg.recipient.toLowerCase().includes(query.toLowerCase())
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      const filtered = searchResults.filter(
+        (pkg) =>
+          pkg.trackingNumber.toLowerCase().includes(query.toLowerCase()) ||
+          pkg.address.toLowerCase().includes(query.toLowerCase()) ||
+          pkg.recipient.toLowerCase().includes(query.toLowerCase()),
       );
-      
+
       setSearchResults(filtered);
     } catch (error) {
-      console.error('Search failed:', error);
-      Alert.alert('Search Error', 'Failed to search packages. Please try again.');
+      console.error("Search failed:", error);
+      Alert.alert(
+        "Search Error",
+        "Failed to search packages. Please try again.",
+      );
     } finally {
       setIsSearching(false);
     }
@@ -113,57 +121,59 @@ export default function PackageSearchScreen() {
   const applyFilter = (filter: FilterType) => {
     setActiveFilter(filter);
     loadAllPackages();
-    
+
     // Apply filter after loading all packages
     setTimeout(() => {
       let filtered = searchResults;
-      
+
       switch (filter) {
-        case 'pending':
-          filtered = searchResults.filter(pkg => pkg.status === 'pending');
+        case "pending":
+          filtered = searchResults.filter((pkg) => pkg.status === "pending");
           break;
-        case 'delivered':
-          filtered = searchResults.filter(pkg => pkg.status === 'delivered');
+        case "delivered":
+          filtered = searchResults.filter((pkg) => pkg.status === "delivered");
           break;
-        case 'failed':
-          filtered = searchResults.filter(pkg => pkg.status === 'failed');
+        case "failed":
+          filtered = searchResults.filter((pkg) => pkg.status === "failed");
           break;
-        case 'priority':
-          filtered = searchResults.filter(pkg => pkg.priority === 'priority' || pkg.priority === 'express');
+        case "priority":
+          filtered = searchResults.filter(
+            (pkg) => pkg.priority === "priority" || pkg.priority === "express",
+          );
           break;
         default:
           // 'all' - no filtering
           break;
       }
-      
+
       setSearchResults(filtered);
     }, 100);
   };
 
   const navigateToPackage = (pkg: PackageSearchResult) => {
     Alert.alert(
-      'Navigate to Package',
+      "Navigate to Package",
       `Navigate to stop ${pkg.stopSequence} for package ${pkg.trackingNumber}?`,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Navigate',
+          text: "Navigate",
           onPress: () => {
             // In a real app, this would update the current stop in RouteProvider
-            router.push('/map');
+            router.push("/map");
           },
         },
-      ]
+      ],
     );
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'delivered':
+      case "delivered":
         return <CheckCircle size={16} color="#4CAF50" />;
-      case 'failed':
+      case "failed":
         return <XCircle size={16} color="#F44336" />;
-      case 'attempted':
+      case "attempted":
         return <AlertTriangle size={16} color="#FF9800" />;
       default:
         return <Clock size={16} color="#666" />;
@@ -172,44 +182,73 @@ export default function PackageSearchScreen() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'delivered': return '#4CAF50';
-      case 'failed': return '#F44336';
-      case 'attempted': return '#FF9800';
-      default: return '#666';
+      case "delivered":
+        return "#4CAF50";
+      case "failed":
+        return "#F44336";
+      case "attempted":
+        return "#FF9800";
+      default:
+        return "#666";
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'priority': return '#F44336';
-      case 'express': return '#FF9800';
-      default: return '#666';
+      case "priority":
+        return "#F44336";
+      case "express":
+        return "#FF9800";
+      default:
+        return "#666";
     }
   };
 
   const formatTimestamp = (timestamp: string) => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString() + ' ' + date.toLocaleTimeString('en-US', { 
-      hour: '2-digit', 
-      minute: '2-digit' 
-    });
+    return (
+      date.toLocaleDateString() +
+      " " +
+      date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    );
   };
 
   const filters = [
-    { id: 'all', label: 'All', count: searchResults.length },
-    { id: 'pending', label: 'Pending', count: searchResults.filter(p => p.status === 'pending').length },
-    { id: 'delivered', label: 'Delivered', count: searchResults.filter(p => p.status === 'delivered').length },
-    { id: 'failed', label: 'Failed', count: searchResults.filter(p => p.status === 'failed').length },
-    { id: 'priority', label: 'Priority', count: searchResults.filter(p => p.priority === 'priority' || p.priority === 'express').length },
+    { id: "all", label: "All", count: searchResults.length },
+    {
+      id: "pending",
+      label: "Pending",
+      count: searchResults.filter((p) => p.status === "pending").length,
+    },
+    {
+      id: "delivered",
+      label: "Delivered",
+      count: searchResults.filter((p) => p.status === "delivered").length,
+    },
+    {
+      id: "failed",
+      label: "Failed",
+      count: searchResults.filter((p) => p.status === "failed").length,
+    },
+    {
+      id: "priority",
+      label: "Priority",
+      count: searchResults.filter(
+        (p) => p.priority === "priority" || p.priority === "express",
+      ).length,
+    },
   ];
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <View style={styles.header}>
         <Text style={styles.title}>Package Search</Text>
         <TouchableOpacity
           style={styles.scanButton}
-          onPress={() => router.push('/scanner')}
+          onPress={() => router.push("/scanner")}
         >
           <ScanLine size={20} color="#003F87" />
         </TouchableOpacity>
@@ -229,7 +268,7 @@ export default function PackageSearchScreen() {
           />
           {isSearching && <ActivityIndicator size="small" color="#003F87" />}
         </View>
-        
+
         <TouchableOpacity
           style={styles.filterButton}
           onPress={() => setShowFilters(!showFilters)}
@@ -240,8 +279,8 @@ export default function PackageSearchScreen() {
 
       {/* Filter Tabs */}
       {showFilters && (
-        <ScrollView 
-          horizontal 
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
           style={styles.filterTabs}
           contentContainerStyle={styles.filterTabsContent}
@@ -255,10 +294,12 @@ export default function PackageSearchScreen() {
               ]}
               onPress={() => applyFilter(filter.id as FilterType)}
             >
-              <Text style={[
-                styles.filterTabText,
-                activeFilter === filter.id && styles.filterTabTextActive,
-              ]}>
+              <Text
+                style={[
+                  styles.filterTabText,
+                  activeFilter === filter.id && styles.filterTabTextActive,
+                ]}
+              >
                 {filter.label} ({filter.count})
               </Text>
             </TouchableOpacity>
@@ -273,7 +314,9 @@ export default function PackageSearchScreen() {
             <Package size={48} color="#ccc" />
             <Text style={styles.emptyTitle}>No Packages Found</Text>
             <Text style={styles.emptyMessage}>
-              {searchQuery ? 'Try adjusting your search terms' : 'No packages available'}
+              {searchQuery
+                ? "Try adjusting your search terms"
+                : "No packages available"}
             </Text>
           </View>
         ) : (
@@ -285,50 +328,66 @@ export default function PackageSearchScreen() {
             >
               <View style={styles.packageHeader}>
                 <View style={styles.packageInfo}>
-                  <Text style={styles.trackingNumber}>{pkg.trackingNumber}</Text>
+                  <Text style={styles.trackingNumber}>
+                    {pkg.trackingNumber}
+                  </Text>
                   <View style={styles.statusContainer}>
                     {getStatusIcon(pkg.status)}
-                    <Text style={[styles.statusText, { color: getStatusColor(pkg.status) }]}>
+                    <Text
+                      style={[
+                        styles.statusText,
+                        { color: getStatusColor(pkg.status) },
+                      ]}
+                    >
                       {pkg.status.toUpperCase()}
                     </Text>
                   </View>
                 </View>
-                
+
                 <View style={styles.packageMeta}>
-                  <Text style={[styles.priorityText, { color: getPriorityColor(pkg.priority) }]}>
+                  <Text
+                    style={[
+                      styles.priorityText,
+                      { color: getPriorityColor(pkg.priority) },
+                    ]}
+                  >
                     {pkg.priority.toUpperCase()}
                   </Text>
-                  <Text style={styles.stopNumber}>Stop #{pkg.stopSequence}</Text>
+                  <Text style={styles.stopNumber}>
+                    Stop #{pkg.stopSequence}
+                  </Text>
                 </View>
               </View>
-              
+
               <View style={styles.packageDetails}>
                 <View style={styles.addressContainer}>
                   <MapPin size={14} color="#666" />
                   <Text style={styles.address}>{pkg.address}</Text>
                 </View>
-                
+
                 <Text style={styles.recipient}>To: {pkg.recipient}</Text>
-                
+
                 <View style={styles.packageSpecs}>
                   <Text style={styles.specText}>Weight: {pkg.weight}</Text>
                   <Text style={styles.specText}>Size: {pkg.dimensions}</Text>
                   {pkg.requiresSignature && (
-                    <Text style={styles.signatureRequired}>Signature Required</Text>
+                    <Text style={styles.signatureRequired}>
+                      Signature Required
+                    </Text>
                   )}
                 </View>
-                
+
                 {pkg.deliveryInstructions && (
                   <Text style={styles.instructions}>
                     Instructions: {pkg.deliveryInstructions}
                   </Text>
                 )}
-                
+
                 <Text style={styles.lastUpdate}>
                   Last updated: {formatTimestamp(pkg.lastUpdate)}
                 </Text>
               </View>
-              
+
               <View style={styles.packageActions}>
                 <TouchableOpacity
                   style={styles.actionButton}
@@ -337,10 +396,10 @@ export default function PackageSearchScreen() {
                   <Navigation size={16} color="#003F87" />
                   <Text style={styles.actionButtonText}>Navigate</Text>
                 </TouchableOpacity>
-                
+
                 <TouchableOpacity
                   style={styles.actionButton}
-                  onPress={() => router.push('/scanner')}
+                  onPress={() => router.push("/scanner")}
                 >
                   <ScanLine size={16} color="#003F87" />
                   <Text style={styles.actionButtonText}>Scan</Text>
@@ -357,38 +416,38 @@ export default function PackageSearchScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   scanButton: {
     padding: 8,
   },
   searchContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     gap: 12,
   },
   searchBar: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f8f9fa',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f8f9fa",
     borderRadius: 8,
     paddingHorizontal: 12,
     gap: 8,
@@ -397,17 +456,17 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#333',
+    color: "#333",
   },
   filterButton: {
     padding: 12,
-    backgroundColor: '#E8F1FF',
+    backgroundColor: "#E8F1FF",
     borderRadius: 8,
   },
   filterTabs: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   filterTabsContent: {
     paddingHorizontal: 16,
@@ -417,59 +476,59 @@ const styles = StyleSheet.create({
   filterTab: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: "#f0f0f0",
     borderRadius: 20,
   },
   filterTabActive: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   filterTabText: {
     fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   filterTabTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   results: {
     flex: 1,
   },
   emptyState: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 40,
     paddingVertical: 60,
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#666',
+    fontWeight: "bold",
+    color: "#666",
     marginTop: 16,
     marginBottom: 8,
   },
   emptyMessage: {
     fontSize: 14,
-    color: '#999',
-    textAlign: 'center',
+    color: "#999",
+    textAlign: "center",
     lineHeight: 20,
   },
   packageCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginVertical: 4,
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
     elevation: 1,
   },
   packageHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
     marginBottom: 12,
   },
   packageInfo: {
@@ -477,93 +536,93 @@ const styles = StyleSheet.create({
   },
   trackingNumber: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 4,
   },
   statusContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   statusText: {
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   packageMeta: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
   },
   priorityText: {
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 2,
   },
   stopNumber: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   packageDetails: {
     marginBottom: 12,
     gap: 6,
   },
   addressContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 6,
   },
   address: {
     flex: 1,
     fontSize: 14,
-    color: '#333',
-    fontWeight: '500',
+    color: "#333",
+    fontWeight: "500",
   },
   recipient: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   packageSpecs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   specText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   signatureRequired: {
     fontSize: 12,
-    color: '#FF9800',
-    fontWeight: 'bold',
+    color: "#FF9800",
+    fontWeight: "bold",
   },
   instructions: {
     fontSize: 12,
-    color: '#666',
-    fontStyle: 'italic',
+    color: "#666",
+    fontStyle: "italic",
   },
   lastUpdate: {
     fontSize: 11,
-    color: '#999',
+    color: "#999",
   },
   packageActions: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: "#f0f0f0",
   },
   actionButton: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 8,
-    backgroundColor: '#E8F1FF',
+    backgroundColor: "#E8F1FF",
     borderRadius: 6,
     gap: 4,
   },
   actionButtonText: {
     fontSize: 12,
-    color: '#003F87',
-    fontWeight: '500',
+    color: "#003F87",
+    fontWeight: "500",
   },
 });

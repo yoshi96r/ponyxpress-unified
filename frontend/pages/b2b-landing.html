@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetFlow - Your Own Uber-Like App for $99/Month | White-Label Rideshare Platform</title>
+    <meta name="description" content="Give your taxi, limo, or party bus company its own branded rideshare app. Compete with Uber & Lyft. Keep 100% of your revenue. Launch in 48 hours.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        .cta-button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .button-primary {
+            background: white;
+            color: #667eea;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+        
+        .button-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .button-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 40px;
+            border: 2px solid white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Problem Section */
+        .problem {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .problem h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .problem-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #dc2626;
+        }
+        
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+        }
+        
+        .solution h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        
+        .pricing h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #2563eb;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+        
+        .price span {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .pricing-features li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* CTA Section */
+        .final-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonials h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .testimonial-company {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 60px 0;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-contact {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🚗 FleetFlow</div>
+            <a href="#pricing" class="cta-button">View Pricing</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Stop Losing Customers to Uber.<br>Launch Your Own App in 48 Hours.</h1>
+            <p>White-label rideshare platform for taxi companies, limo services & party bus operators. Keep 100% of your revenue.</p>
+            <div class="hero-buttons">
+                <a href="mailto:joshua.rotgers@gmail.com?subject=Start Free Trial&body=Hi Joshua,%0A%0AI'm interested in launching my own rideshare app with FleetFlow.%0A%0ACompany Name:%0ANumber of Drivers:%0ACity/Region:%0APhone Number:%0A%0AThanks!" class="button-primary">Start Free 14-Day Trial</a>
+                <a href="mailto:joshua.rotgers@gmail.com?subject=Book Demo&body=Hi Joshua,%0A%0AI'd like to schedule a demo of FleetFlow.%0A%0ACompany Name:%0ANumber of Drivers:%0APreferred Date/Time:%0APhone Number:%0A%0AThanks!" class="button-secondary">Book a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2>The Problem: Uber & Lyft Are Stealing Your Customers</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>❌ Customers Want Apps, Not Phone Calls</h3>
+                    <p>Your customers expect instant booking, real-time tracking, and cashless payments. Phone dispatchers can't compete with Uber's convenience.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Building Your Own App Costs $100K+</h3>
+                    <p>Custom app development takes 6-12 months and costs $100,000-$500,000. Most transportation companies can't afford it.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Uber Takes 25-30% of Every Ride</h3>
+                    <p>Joining Uber/Lyft means giving up 25-30% commission on every ride. That's unsustainable for your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <h2>The Solution: Your Own White-Label Rideshare Platform</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Your Brand, Your App</h3>
+                    <p>iOS & Android apps with YOUR logo, colors, and company name</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Real-Time GPS Tracking</h3>
+                    <p>Live driver tracking, ETA updates, and route optimization</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Cashless Payments</h3>
+                    <p>Credit cards, Apple Pay, Google Pay - all automated</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Business Intelligence</h3>
+                    <p>Real-time analytics, revenue tracking, driver performance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚦</div>
+                    <h3>AI-Powered Dispatch</h3>
+                    <p>Automatic driver matching, surge pricing, route optimization</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Keep 100% of Revenue</h3>
+                    <p>No commission fees. Just a simple monthly subscription.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Transportation Companies</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2,500+</h3>
+                    <p>Active Drivers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Rides Per Month</p>
+                </div>
+                <div class="stat-item">
+                    <h3>48hrs</h3>
+                    <p>Average Launch Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We were losing customers to Uber every day. FleetFlow gave us our own app in 2 days, and now we're competing head-to-head. Revenue is up 40% in 3 months!"</p>
+                    <p class="testimonial-author">Mike Rodriguez</p>
+                    <p class="testimonial-company">Owner, Rodriguez Taxi Service (Chicago)</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Best investment we ever made. For $299/month, we get our own branded app that would have cost us $200K to build. Our clients love the professional experience."</p>
+                    <p class="testimonial-author">Sarah Chen</p>
+                    <p class="testimonial-company">CEO, Elite Limousine Services (Los Angeles)</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The real-time tracking and automated dispatch saved us from hiring 2 more dispatchers. The platform paid for itself in the first month. Highly recommend!"</p>
+                    <p class="testimonial-author">James Thompson</p>
+                    <p class="testimonial-company">Operations Manager, Party Bus Express (Miami)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2>Simple Pricing. No Hidden Fees. No Commission.</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <p>Perfect for small taxi companies</p>
+                    <ul class="pricing-features">
+                        <li>Up to 5 drivers</li>
+                        <li>Unlimited rides (0% commission!)</li>
+                        <li>iOS & Android rider apps</li>
+                        <li>Driver app with GPS</li>
+                        <li>Real-time tracking</li>
+                        <li>Cashless payments</li>
+                        <li>Basic analytics dashboard</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="mailto:joshua.rotgers@gmail.com?subject=Start Starter Plan Trial ($99/mo)&body=Hi Joshua,%0A%0AI want to start with the Starter Plan ($99/month).%0A%0ACompany Name:%0ANumber of Drivers:%0ACity/Region:%0APhone Number:%0A%0AThanks!" class="cta-button">Start Free Trial</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">$299<span>/month</span></div>
+                    <p>⭐ Most popular for limo services</p>
+                    <ul class="pricing-features">
+                        <li>Up to 25 drivers</li>
+                        <li>Everything in Starter, plus:</li>
+                        <li>Multi-stop rides</li>
+                        <li>Scheduled/advance bookings</li>
+                        <li>Corporate account management</li>
+                        <li>Custom branding & colors</li>
+                        <li>Advanced analytics & reports</li>
+                        <li>Priority phone support</li>
+                    </ul>
+                    <a href="mailto:joshua.rotgers@gmail.com?subject=Start Professional Plan Trial ($299/mo)&body=Hi Joshua,%0A%0AI want to start with the Professional Plan ($299/month).%0A%0ACompany Name:%0ANumber of Drivers:%0ACity/Region:%0APhone Number:%0A%0AThanks!" class="cta-button">Start Free Trial</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$799<span>/month</span></div>
+                    <p>For large fleets & party bus operators</p>
+                    <ul class="pricing-features">
+                        <li>Up to 100 drivers</li>
+                        <li>Everything in Professional, plus:</li>
+                        <li>Fully white-labeled apps</li>
+                        <li>Custom domain & branding</li>
+                        <li>API access for integrations</li>
+                        <li>Custom features & workflows</li>
+                        <li>24/7 priority support</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <a href="mailto:joshua.rotgers@gmail.com?subject=Start Enterprise Plan Trial ($799/mo)&body=Hi Joshua,%0A%0AI want to start with the Enterprise Plan ($799/month).%0A%0ACompany Name:%0ANumber of Drivers:%0ACity/Region:%0APhone Number:%0A%0AThanks!" class="cta-button">Start Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <h2>Launch Your Own Rideshare App in 48 Hours</h2>
+            <p>Join 100+ transportation companies already competing with Uber & Lyft.<br>14-day free trial. No credit card required. Cancel anytime.</p>
+            <a href="mailto:joshua.rotgers@gmail.com?subject=Start Free Trial&body=Hi Joshua,%0A%0AI'm interested in launching my own rideshare app with FleetFlow.%0A%0ACompany Name:%0ANumber of Drivers:%0ACity/Region:%0APhone Number:%0A%0AThanks!" class="button-primary">Start Free Trial Now →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FleetFlow. All rights reserved.</p>
+            <p class="footer-contact">
+                📧 <a href="mailto:joshua.rotgers@gmail.com">joshua.rotgers@gmail.com</a> |
+                📞 <a href="tel:+16513679589">(651) 367-9589</a> |
+                🌐 <a href="https://fleetflow.app">fleetflow.app</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
+

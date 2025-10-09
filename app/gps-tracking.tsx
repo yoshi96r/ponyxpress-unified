@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   ScrollView,
   Switch,
   Alert,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Location from 'expo-location';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import * as Location from "expo-location";
 import {
   MapPin,
   Navigation,
@@ -18,7 +18,7 @@ import {
   Shield,
   Battery,
   Wifi,
-} from 'lucide-react-native';
+} from "lucide-react-native";
 
 interface LocationData {
   latitude: number;
@@ -85,25 +85,26 @@ export default function GPSTrackingScreen() {
   const requestLocationPermission = async () => {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
+      if (status !== "granted") {
         Alert.alert(
-          'Permission Required',
-          'Location permission is required for GPS tracking'
+          "Permission Required",
+          "Location permission is required for GPS tracking",
         );
         return;
       }
 
       if (settings.backgroundTracking) {
-        const backgroundStatus = await Location.requestBackgroundPermissionsAsync();
-        if (backgroundStatus.status !== 'granted') {
+        const backgroundStatus =
+          await Location.requestBackgroundPermissionsAsync();
+        if (backgroundStatus.status !== "granted") {
           Alert.alert(
-            'Background Permission',
-            'Background location permission is required for continuous tracking'
+            "Background Permission",
+            "Background location permission is required for continuous tracking",
           );
         }
       }
     } catch (error) {
-      console.error('Error requesting location permission:', error);
+      console.error("Error requesting location permission:", error);
     }
   };
 
@@ -130,38 +131,38 @@ export default function GPSTrackingScreen() {
           setLocation(locationData);
           updateLocationHistory(locationData);
           updateTrackingStats(locationData);
-        }
+        },
       );
 
       return subscription;
     } catch (error) {
-      console.error('Error starting location tracking:', error);
-      Alert.alert('Error', 'Failed to start GPS tracking');
+      console.error("Error starting location tracking:", error);
+      Alert.alert("Error", "Failed to start GPS tracking");
     }
   };
 
   const updateLocationHistory = (newLocation: LocationData) => {
-    setLocationHistory(prev => {
+    setLocationHistory((prev) => {
       const updated = [...prev, newLocation];
       return updated.slice(-100);
     });
   };
 
   const updateTrackingStats = (newLocation: LocationData) => {
-    setTrackingStats(prev => {
+    setTrackingStats((prev) => {
       const now = new Date();
       const timeDiff = (now.getTime() - prev.lastUpdate.getTime()) / 1000;
-      
+
       let newDistance = prev.totalDistance;
       let newMaxSpeed = prev.maxSpeed;
-      
+
       if (locationHistory.length > 0) {
         const lastLocation = locationHistory[locationHistory.length - 1];
         const distance = calculateDistance(
           lastLocation.latitude,
           lastLocation.longitude,
           newLocation.latitude,
-          newLocation.longitude
+          newLocation.longitude,
         );
         newDistance += distance;
       }
@@ -171,7 +172,8 @@ export default function GPSTrackingScreen() {
       }
 
       const newDuration = prev.trackingDuration + timeDiff;
-      const newAverageSpeed = newDistance > 0 ? (newDistance / newDuration) * 3.6 : 0;
+      const newAverageSpeed =
+        newDistance > 0 ? (newDistance / newDuration) * 3.6 : 0;
 
       return {
         totalDistance: newDistance,
@@ -183,15 +185,22 @@ export default function GPSTrackingScreen() {
     });
   };
 
-  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const calculateDistance = (
+    lat1: number,
+    lon1: number,
+    lat2: number,
+    lon2: number,
+  ): number => {
     const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-      Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-      Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c * 1000;
   };
 
@@ -232,26 +241,25 @@ export default function GPSTrackingScreen() {
         <View style={styles.trackingCard}>
           <View style={styles.trackingHeader}>
             <View style={styles.statusIndicator}>
-              <Activity 
-                size={20} 
-                color={isTracking ? '#28a745' : '#6c757d'} 
-              />
-              <Text style={[
-                styles.statusText,
-                { color: isTracking ? '#28a745' : '#6c757d' }
-              ]}>
-                {isTracking ? 'Tracking Active' : 'Tracking Inactive'}
+              <Activity size={20} color={isTracking ? "#28a745" : "#6c757d"} />
+              <Text
+                style={[
+                  styles.statusText,
+                  { color: isTracking ? "#28a745" : "#6c757d" },
+                ]}
+              >
+                {isTracking ? "Tracking Active" : "Tracking Inactive"}
               </Text>
             </View>
             <TouchableOpacity
               style={[
                 styles.trackingButton,
-                { backgroundColor: isTracking ? '#dc3545' : '#28a745' }
+                { backgroundColor: isTracking ? "#dc3545" : "#28a745" },
               ]}
               onPress={toggleTracking}
             >
               <Text style={styles.trackingButtonText}>
-                {isTracking ? 'Stop' : 'Start'}
+                {isTracking ? "Stop" : "Start"}
               </Text>
             </TouchableOpacity>
           </View>
@@ -261,7 +269,8 @@ export default function GPSTrackingScreen() {
               <View style={styles.coordinateRow}>
                 <MapPin size={16} color="#003F87" />
                 <Text style={styles.coordinateText}>
-                  {formatCoordinate(location.latitude)}, {formatCoordinate(location.longitude)}
+                  {formatCoordinate(location.latitude)},{" "}
+                  {formatCoordinate(location.longitude)}
                 </Text>
               </View>
               <Text style={styles.accuracyText}>
@@ -312,7 +321,7 @@ export default function GPSTrackingScreen() {
 
         <View style={styles.settingsSection}>
           <Text style={styles.sectionTitle}>Tracking Settings</Text>
-          
+
           <View style={styles.settingItem}>
             <View style={styles.settingInfo}>
               <Shield size={20} color="#003F87" />
@@ -326,9 +335,9 @@ export default function GPSTrackingScreen() {
             <Switch
               value={settings.highAccuracy}
               onValueChange={(value) =>
-                setSettings(prev => ({ ...prev, highAccuracy: value }))
+                setSettings((prev) => ({ ...prev, highAccuracy: value }))
               }
-              trackColor={{ false: '#767577', true: '#003F87' }}
+              trackColor={{ false: "#767577", true: "#003F87" }}
             />
           </View>
 
@@ -345,9 +354,9 @@ export default function GPSTrackingScreen() {
             <Switch
               value={settings.backgroundTracking}
               onValueChange={(value) =>
-                setSettings(prev => ({ ...prev, backgroundTracking: value }))
+                setSettings((prev) => ({ ...prev, backgroundTracking: value }))
               }
-              trackColor={{ false: '#767577', true: '#003F87' }}
+              trackColor={{ false: "#767577", true: "#003F87" }}
             />
           </View>
 
@@ -364,9 +373,9 @@ export default function GPSTrackingScreen() {
             <Switch
               value={settings.autoSync}
               onValueChange={(value) =>
-                setSettings(prev => ({ ...prev, autoSync: value }))
+                setSettings((prev) => ({ ...prev, autoSync: value }))
               }
-              trackColor={{ false: '#767577', true: '#003F87' }}
+              trackColor={{ false: "#767577", true: "#003F87" }}
             />
           </View>
 
@@ -383,9 +392,9 @@ export default function GPSTrackingScreen() {
             <Switch
               value={settings.batteryOptimization}
               onValueChange={(value) =>
-                setSettings(prev => ({ ...prev, batteryOptimization: value }))
+                setSettings((prev) => ({ ...prev, batteryOptimization: value }))
               }
-              trackColor={{ false: '#767577', true: '#003F87' }}
+              trackColor={{ false: "#767577", true: "#003F87" }}
             />
           </View>
         </View>
@@ -394,19 +403,23 @@ export default function GPSTrackingScreen() {
           <Text style={styles.sectionTitle}>
             Location History ({locationHistory.length} points)
           </Text>
-          {locationHistory.slice(-5).reverse().map((loc, index) => (
-            <View key={loc.timestamp} style={styles.historyItem}>
-              <Text style={styles.historyTime}>
-                {new Date(loc.timestamp).toLocaleTimeString()}
-              </Text>
-              <Text style={styles.historyCoords}>
-                {formatCoordinate(loc.latitude)}, {formatCoordinate(loc.longitude)}
-              </Text>
-              <Text style={styles.historyAccuracy}>
-                ±{loc.accuracy?.toFixed(1)}m
-              </Text>
-            </View>
-          ))}
+          {locationHistory
+            .slice(-5)
+            .reverse()
+            .map((loc, index) => (
+              <View key={loc.timestamp} style={styles.historyItem}>
+                <Text style={styles.historyTime}>
+                  {new Date(loc.timestamp).toLocaleTimeString()}
+                </Text>
+                <Text style={styles.historyCoords}>
+                  {formatCoordinate(loc.latitude)},{" "}
+                  {formatCoordinate(loc.longitude)}
+                </Text>
+                <Text style={styles.historyAccuracy}>
+                  ±{loc.accuracy?.toFixed(1)}m
+                </Text>
+              </View>
+            ))}
         </View>
       </ScrollView>
     </View>
@@ -416,7 +429,7 @@ export default function GPSTrackingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   content: {
     flex: 1,
@@ -427,34 +440,34 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   trackingCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
   },
   trackingHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 16,
   },
   statusIndicator: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   statusText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   trackingButton: {
     paddingHorizontal: 20,
@@ -462,85 +475,85 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   trackingButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   locationInfo: {
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: "#eee",
     paddingTop: 16,
   },
   coordinateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 8,
   },
   coordinateText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
   },
   accuracyText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 4,
   },
   speedText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
     marginBottom: 16,
   },
   statCard: {
     flex: 1,
-    minWidth: '45%',
-    backgroundColor: '#fff',
+    minWidth: "45%",
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
-    alignItems: 'center',
+    alignItems: "center",
   },
   statValue: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginTop: 8,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   settingsSection: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
     marginBottom: 16,
   },
   settingItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   settingInfo: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
   },
   settingText: {
@@ -548,42 +561,42 @@ const styles = StyleSheet.create({
   },
   settingLabel: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 2,
   },
   settingDescription: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   historySection: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
   },
   historyItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   historyTime: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     width: 60,
   },
   historyCoords: {
     flex: 1,
     fontSize: 12,
-    color: '#333',
+    color: "#333",
     marginHorizontal: 8,
   },
   historyAccuracy: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     width: 60,
-    textAlign: 'right',
+    textAlign: "right",
   },
 });

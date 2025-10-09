@@ -1,6 +1,6 @@
-import createContextHook from '@nkzw/create-context-hook';
-import { useCallback, useMemo } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import createContextHook from "@nkzw/create-context-hook";
+import { useCallback, useMemo } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const [StorageProvider, useStorage] = createContextHook(() => {
   const getItem = useCallback(async (key: string): Promise<string | null> => {
@@ -12,13 +12,16 @@ export const [StorageProvider, useStorage] = createContextHook(() => {
     }
   }, []);
 
-  const setItem = useCallback(async (key: string, value: string): Promise<void> => {
-    try {
-      await AsyncStorage.setItem(key, value);
-    } catch (error) {
-      console.error(`Failed to set item ${key}:`, error);
-    }
-  }, []);
+  const setItem = useCallback(
+    async (key: string, value: string): Promise<void> => {
+      try {
+        await AsyncStorage.setItem(key, value);
+      } catch (error) {
+        console.error(`Failed to set item ${key}:`, error);
+      }
+    },
+    [],
+  );
 
   const removeItem = useCallback(async (key: string): Promise<void> => {
     try {
@@ -32,14 +35,17 @@ export const [StorageProvider, useStorage] = createContextHook(() => {
     try {
       await AsyncStorage.clear();
     } catch (error) {
-      console.error('Failed to clear storage:', error);
+      console.error("Failed to clear storage:", error);
     }
   }, []);
 
-  return useMemo(() => ({
-    getItem,
-    setItem,
-    removeItem,
-    clear,
-  }), [getItem, setItem, removeItem, clear]);
+  return useMemo(
+    () => ({
+      getItem,
+      setItem,
+      removeItem,
+      clear,
+    }),
+    [getItem, setItem, removeItem, clear],
+  );
 });

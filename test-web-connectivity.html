@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Connectivity Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Web Connectivity Test</h1>
+    <p>Testing connectivity to backend servers from web browser...</p>
+    
+    <button onclick="testConnectivity()">🧪 Test Connectivity</button>
+    <button onclick="testLogin()">🔐 Test Login</button>
+    <button onclick="clearResults()">🗑️ Clear Results</button>
+    
+    <div id="results"></div>
+
+    <script>
+        async function testConnectivity() {
+            const results = document.getElementById('results');
+            
+            const testUrls = [
+                'http://localhost:3002/api/usps/health',
+                'http://127.0.0.1:3002/api/usps/health',
+                'http://localhost:3003/api/fairflow/health',
+                'http://127.0.0.1:3003/api/fairflow/health'
+            ];
+            
+            for (const url of testUrls) {
+                try {
+                    addResult(`🔍 Testing: ${url}`, 'info');
+                    
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        mode: 'cors'
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        addResult(`✅ SUCCESS: ${url} - ${JSON.stringify(data)}`, 'success');
+                    } else {
+                        addResult(`❌ HTTP Error: ${url} - ${response.status} ${response.statusText}`, 'error');
+                    }
+                } catch (error) {
+                    addResult(`❌ FAILED: ${url} - ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testLogin() {
+            const results = document.getElementById('results');
+            
+            const loginTests = [
+                {
+                    url: 'http://localhost:3002/api/usps/auth/login',
+                    data: { employeeId: 'ADMIN001', password: 'TestAdmin123!' },
+                    name: 'USPS Admin Login'
+                },
+                {
+                    url: 'http://localhost:3003/api/fairflow/auth/login',
+                    data: { email: 'admin@fairflow.com', password: 'TestAdmin123!' },
+                    name: 'FairFlow Admin Login'
+                }
+            ];
+            
+            for (const test of loginTests) {
+                try {
+                    addResult(`🔐 Testing: ${test.name} at ${test.url}`, 'info');
+                    
+                    const response = await fetch(test.url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(test.data),
+                        mode: 'cors'
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        addResult(`✅ LOGIN SUCCESS: ${test.name} - User: ${data.user?.name}`, 'success');
+                    } else {
+                        const errorData = await response.text();
+                        addResult(`❌ LOGIN FAILED: ${test.name} - ${response.status} ${errorData}`, 'error');
+                    }
+                } catch (error) {
+                    addResult(`❌ LOGIN ERROR: ${test.name} - ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        function addResult(message, type) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.textContent = `${new Date().toLocaleTimeString()} - ${message}`;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        // Auto-test on load
+        window.onload = function() {
+            addResult('🌐 Web connectivity tester loaded. Click "Test Connectivity" to begin.', 'info');
+        };
+    </script>
+</body>
+</html>

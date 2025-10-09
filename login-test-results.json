@@ -1,0 +1,225 @@
+{
+  "usps": [
+    {
+      "success": true,
+      "user": {
+        "id": "ADMIN001",
+        "name": "USPS Admin",
+        "email": "admin@ponyxpress.com",
+        "role": "admin",
+        "employeeId": "ADMIN001"
+      },
+      "token": "mock-jwt-token-admin-1759963873107",
+      "server": "usps",
+      "credentials": {
+        "employeeId": "ADMIN001",
+        "password": "TestAdmin123!",
+        "role": "admin",
+        "name": "USPS Admin"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "DRV001",
+        "name": "Test Driver",
+        "email": "driver@ponyxpress.com",
+        "role": "driver",
+        "employeeId": "DRV001"
+      },
+      "token": "mock-jwt-token-driver-1759963873108",
+      "server": "usps",
+      "credentials": {
+        "employeeId": "DRV001",
+        "password": "TestDriver123!",
+        "role": "driver",
+        "name": "Test Driver"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "DISP001",
+        "name": "Test Dispatcher",
+        "email": "dispatcher@ponyxpress.com",
+        "role": "dispatcher",
+        "employeeId": "DISP001"
+      },
+      "token": "mock-jwt-token-dispatcher-1759963873110",
+      "server": "usps",
+      "credentials": {
+        "employeeId": "DISP001",
+        "password": "TestDispatcher123!",
+        "role": "dispatcher",
+        "name": "Test Dispatcher"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "SUP001",
+        "name": "Test Supervisor",
+        "email": "supervisor@ponyxpress.com",
+        "role": "supervisor",
+        "employeeId": "SUP001"
+      },
+      "token": "mock-jwt-token-supervisor-1759963873111",
+      "server": "usps",
+      "credentials": {
+        "employeeId": "SUP001",
+        "password": "TestSupervisor123!",
+        "role": "supervisor",
+        "name": "Test Supervisor"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "WH001",
+        "name": "Warehouse Worker",
+        "email": "warehouse@ponyxpress.com",
+        "role": "warehouse",
+        "employeeId": "WH001"
+      },
+      "token": "mock-jwt-token-warehouse-1759963873112",
+      "server": "usps",
+      "credentials": {
+        "employeeId": "WH001",
+        "password": "TestWarehouse123!",
+        "role": "warehouse",
+        "name": "Warehouse Worker"
+      }
+    }
+  ],
+  "fairflow": [
+    {
+      "success": true,
+      "user": {
+        "id": "ADMIN001",
+        "name": "FairFlow Admin",
+        "email": "admin@fairflow.com",
+        "role": "admin"
+      },
+      "token": "mock-jwt-token-admin-1759963873114",
+      "server": "fairflow",
+      "credentials": {
+        "email": "admin@fairflow.com",
+        "password": "TestAdmin123!",
+        "role": "admin",
+        "name": "FairFlow Admin"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "CUST001",
+        "name": "Test Customer",
+        "email": "customer@fairflow.com",
+        "role": "customer"
+      },
+      "token": "mock-jwt-token-customer-1759963873115",
+      "server": "fairflow",
+      "credentials": {
+        "email": "customer@fairflow.com",
+        "password": "TestCustomer123!",
+        "role": "customer",
+        "name": "Test Customer"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "DRV001",
+        "name": "FairFlow Driver",
+        "email": "driver@fairflow.com",
+        "role": "driver"
+      },
+      "token": "mock-jwt-token-driver-1759963873116",
+      "server": "fairflow",
+      "credentials": {
+        "email": "driver@fairflow.com",
+        "password": "TestDriver123!",
+        "role": "driver",
+        "name": "FairFlow Driver"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "DISP001",
+        "name": "FairFlow Dispatcher",
+        "email": "dispatcher@fairflow.com",
+        "role": "dispatcher"
+      },
+      "token": "mock-jwt-token-dispatcher-1759963873117",
+      "server": "fairflow",
+      "credentials": {
+        "email": "dispatcher@fairflow.com",
+        "password": "TestDispatcher123!",
+        "role": "dispatcher",
+        "name": "FairFlow Dispatcher"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "BIZ001",
+        "name": "Business Customer",
+        "email": "business@fairflow.com",
+        "role": "business"
+      },
+      "token": "mock-jwt-token-business-1759963873118",
+      "server": "fairflow",
+      "credentials": {
+        "email": "business@fairflow.com",
+        "password": "TestBusiness123!",
+        "role": "business",
+        "name": "Business Customer"
+      }
+    },
+    {
+      "success": true,
+      "user": {
+        "id": "SUP001",
+        "name": "Customer Support",
+        "email": "support@fairflow.com",
+        "role": "support"
+      },
+      "token": "mock-jwt-token-support-1759963873119",
+      "server": "fairflow",
+      "credentials": {
+        "email": "support@fairflow.com",
+        "password": "TestSupport123!",
+        "role": "support",
+        "name": "Customer Support"
+      }
+    }
+  ],
+  "main": [
+    {
+      "success": false,
+      "error": "Endpoint not found",
+      "server": "main",
+      "credentials": {
+        "employeeId": "DRV001",
+        "password": "TestDriver123!",
+        "type": "USPS"
+      }
+    },
+    {
+      "success": false,
+      "error": "Endpoint not found",
+      "server": "main",
+      "credentials": {
+        "email": "customer@fairflow.com",
+        "password": "TestCustomer123!",
+        "type": "FairFlow"
+      }
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "passed": 15,
+    "failed": 2
+  }
+}

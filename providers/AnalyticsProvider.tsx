@@ -1,6 +1,6 @@
-import createContextHook from '@nkzw/create-context-hook';
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { useStorage } from './StorageProvider';
+import createContextHook from "@nkzw/create-context-hook";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { useStorage } from "./StorageProvider";
 
 interface User {
   id: string;
@@ -20,7 +20,13 @@ interface DeliveryMetrics {
 
 interface PerformanceEvent {
   id: string;
-  type: 'delivery_start' | 'delivery_complete' | 'scan_package' | 'route_deviation' | 'break_start' | 'break_end';
+  type:
+    | "delivery_start"
+    | "delivery_complete"
+    | "scan_package"
+    | "route_deviation"
+    | "break_start"
+    | "break_end";
   timestamp: string;
   packageId?: string;
   location?: { lat: number; lng: number };
@@ -54,31 +60,41 @@ export const [AnalyticsProvider, useAnalytics] = createContextHook(() => {
 
   const calculateMetrics = useCallback((eventList: PerformanceEvent[]) => {
     const today = new Date().toDateString();
-    const todayEvents = eventList.filter(e => 
-      new Date(e.timestamp).toDateString() === today
+    const todayEvents = eventList.filter(
+      (e) => new Date(e.timestamp).toDateString() === today,
     );
 
-    const deliveries = todayEvents.filter(e => e.type === 'delivery_complete');
+    const deliveries = todayEvents.filter(
+      (e) => e.type === "delivery_complete",
+    );
     const totalDeliveries = deliveries.length;
-    
-    const deliveryTimes = deliveries
-      .filter(e => e.duration)
-      .map(e => e.duration!);
-    const averageDeliveryTime = deliveryTimes.length > 0 
-      ? deliveryTimes.reduce((a, b) => a + b, 0) / deliveryTimes.length 
-      : 0;
 
-    const routeStartTime = todayEvents.find(e => e.type === 'delivery_start')?.timestamp;
+    const deliveryTimes = deliveries
+      .filter((e) => e.duration)
+      .map((e) => e.duration!);
+    const averageDeliveryTime =
+      deliveryTimes.length > 0
+        ? deliveryTimes.reduce((a, b) => a + b, 0) / deliveryTimes.length
+        : 0;
+
+    const routeStartTime = todayEvents.find(
+      (e) => e.type === "delivery_start",
+    )?.timestamp;
     const routeEndTime = todayEvents[todayEvents.length - 1]?.timestamp;
-    
+
     let packagesPerHour = 0;
     if (routeStartTime && routeEndTime) {
-      const hoursWorked = (new Date(routeEndTime).getTime() - new Date(routeStartTime).getTime()) / (1000 * 60 * 60);
+      const hoursWorked =
+        (new Date(routeEndTime).getTime() -
+          new Date(routeStartTime).getTime()) /
+        (1000 * 60 * 60);
       packagesPerHour = hoursWorked > 0 ? totalDeliveries / hoursWorked : 0;
     }
 
-    const routeDeviations = todayEvents.filter(e => e.type === 'route_deviation').length;
-    const routeEfficiency = Math.max(0, 100 - (routeDeviations * 5));
+    const routeDeviations = todayEvents.filter(
+      (e) => e.type === "route_deviation",
+    ).length;
+    const routeEfficiency = Math.max(0, 100 - routeDeviations * 5);
     const onTimeDeliveryRate = Math.min(100, 95 + Math.random() * 5);
 
     setMetrics({
@@ -92,33 +108,33 @@ export const [AnalyticsProvider, useAnalytics] = createContextHook(() => {
 
   const loadUserData = useCallback(async () => {
     try {
-      const userData = await getItem('user_data');
+      const userData = await getItem("user_data");
       if (userData) {
         setUser(JSON.parse(userData));
       }
     } catch (error) {
-      console.error('Failed to load user data:', error);
+      console.error("Failed to load user data:", error);
     }
   }, [getItem]);
 
   const loadStoredAnalytics = useCallback(async () => {
     if (!user) return;
-    
+
     try {
       const storedEvents = await getItem(`analytics_events_${user.id}`);
       const storedStats = await getItem(`daily_stats_${user.id}`);
-      
+
       if (storedEvents) {
         const parsedEvents = JSON.parse(storedEvents);
         setEvents(parsedEvents);
         calculateMetrics(parsedEvents);
       }
-      
+
       if (storedStats) {
         setDailyStats(JSON.parse(storedStats));
       }
     } catch (error) {
-      console.error('Failed to load analytics:', error);
+      console.error("Failed to load analytics:", error);
     }
   }, [user, getItem, calculateMetrics]);
 
@@ -132,54 +148,67 @@ export const [AnalyticsProvider, useAnalytics] = createContextHook(() => {
     }
   }, [user, loadStoredAnalytics]);
 
-  const sendToAnalyticsService = useCallback(async (event: PerformanceEvent) => {
-    try {
-      const analyticsPayload = {
-        event: event.type,
-        properties: {
-          user_id: user?.id,
-          employee_id: user?.employeeId,
-          route: user?.route,
-          vehicle_id: user?.vehicleId,
-          timestamp: event.timestamp,
-          ...event.metadata,
-        },
+  const sendToAnalyticsService = useCallback(
+    async (event: PerformanceEvent) => {
+      try {
+        const analyticsPayload = {
+          event: event.type,
+          properties: {
+            user_id: user?.id,
+            employee_id: user?.employeeId,
+            route: user?.route,
+            vehicle_id: user?.vehicleId,
+            timestamp: event.timestamp,
+            ...event.metadata,
+          },
+        };
+
+        console.log("Analytics event:", analyticsPayload);
+      } catch (error) {
+        console.error("Failed to send analytics:", error);
+      }
+    },
+    [user],
+  );
+
+  const trackEvent = useCallback(
+    async (event: Omit<PerformanceEvent, "id" | "timestamp">) => {
+      if (!user || !isTracking) return;
+
+      const newEvent: PerformanceEvent = {
+        ...event,
+        id: `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        timestamp: new Date().toISOString(),
       };
 
-      console.log('Analytics event:', analyticsPayload);
-    } catch (error) {
-      console.error('Failed to send analytics:', error);
-    }
-  }, [user]);
+      const updatedEvents = [...events, newEvent];
+      setEvents(updatedEvents);
 
-  const trackEvent = useCallback(async (event: Omit<PerformanceEvent, 'id' | 'timestamp'>) => {
-    if (!user || !isTracking) return;
+      try {
+        await setItem(
+          `analytics_events_${user.id}`,
+          JSON.stringify(updatedEvents),
+        );
+      } catch (error) {
+        console.error("Failed to store analytics event:", error);
+      }
 
-    const newEvent: PerformanceEvent = {
-      ...event,
-      id: `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-      timestamp: new Date().toISOString(),
-    };
-
-    const updatedEvents = [...events, newEvent];
-    setEvents(updatedEvents);
-    
-    try {
-      await setItem(
-        `analytics_events_${user.id}`,
-        JSON.stringify(updatedEvents)
-      );
-    } catch (error) {
-      console.error('Failed to store analytics event:', error);
-    }
-
-    calculateMetrics(updatedEvents);
-    await sendToAnalyticsService(newEvent);
-  }, [user, isTracking, events, calculateMetrics, sendToAnalyticsService, setItem]);
+      calculateMetrics(updatedEvents);
+      await sendToAnalyticsService(newEvent);
+    },
+    [
+      user,
+      isTracking,
+      events,
+      calculateMetrics,
+      sendToAnalyticsService,
+      setItem,
+    ],
+  );
 
   const startTracking = useCallback(() => {
     setIsTracking(true);
-    trackEvent({ type: 'delivery_start' });
+    trackEvent({ type: "delivery_start" });
   }, [trackEvent]);
 
   const stopTracking = useCallback(() => {
@@ -187,39 +216,44 @@ export const [AnalyticsProvider, useAnalytics] = createContextHook(() => {
   }, []);
 
   const calculateTimeOnRoute = useCallback((eventList: PerformanceEvent[]) => {
-    const startEvent = eventList.find(e => e.type === 'delivery_start');
+    const startEvent = eventList.find((e) => e.type === "delivery_start");
     const endEvent = eventList[eventList.length - 1];
-    
+
     if (!startEvent || !endEvent) return 0;
-    
-    return (new Date(endEvent.timestamp).getTime() - new Date(startEvent.timestamp).getTime()) / (1000 * 60 * 60);
+
+    return (
+      (new Date(endEvent.timestamp).getTime() -
+        new Date(startEvent.timestamp).getTime()) /
+      (1000 * 60 * 60)
+    );
   }, []);
 
   const generateDailyReport = useCallback(async () => {
     const today = new Date().toDateString();
-    const todayEvents = events.filter(e => 
-      new Date(e.timestamp).toDateString() === today
+    const todayEvents = events.filter(
+      (e) => new Date(e.timestamp).toDateString() === today,
     );
 
     const report = {
       date: today,
-      deliveries: todayEvents.filter(e => e.type === 'delivery_complete').length,
+      deliveries: todayEvents.filter((e) => e.type === "delivery_complete")
+        .length,
       timeOnRoute: calculateTimeOnRoute(todayEvents),
       milesdriven: 0,
       fuelEfficiency: 0,
       customerRating: 4.8,
     };
 
-    const updatedStats = [...dailyStats.filter(s => s.date !== today), report];
+    const updatedStats = [
+      ...dailyStats.filter((s) => s.date !== today),
+      report,
+    ];
     setDailyStats(updatedStats);
-    
+
     try {
-      await setItem(
-        `daily_stats_${user?.id}`,
-        JSON.stringify(updatedStats)
-      );
+      await setItem(`daily_stats_${user?.id}`, JSON.stringify(updatedStats));
     } catch (error) {
-      console.error('Failed to store daily report:', error);
+      console.error("Failed to store daily report:", error);
     }
 
     return report;
@@ -228,28 +262,42 @@ export const [AnalyticsProvider, useAnalytics] = createContextHook(() => {
   const calculateTrend = useCallback((values: number[]) => {
     if (values.length < 2) return 0;
     const recent = values.slice(-3).reduce((a, b) => a + b, 0) / 3;
-    const older = values.slice(0, -3).reduce((a, b) => a + b, 0) / (values.length - 3);
+    const older =
+      values.slice(0, -3).reduce((a, b) => a + b, 0) / (values.length - 3);
     return ((recent - older) / older) * 100;
   }, []);
 
   const getWeeklyTrends = useCallback(() => {
     const lastWeek = dailyStats.slice(-7);
     return {
-      deliveryTrend: calculateTrend(lastWeek.map(s => s.deliveries)),
-      efficiencyTrend: calculateTrend(lastWeek.map(s => s.timeOnRoute)),
-      ratingTrend: calculateTrend(lastWeek.map(s => s.customerRating)),
+      deliveryTrend: calculateTrend(lastWeek.map((s) => s.deliveries)),
+      efficiencyTrend: calculateTrend(lastWeek.map((s) => s.timeOnRoute)),
+      ratingTrend: calculateTrend(lastWeek.map((s) => s.customerRating)),
     };
   }, [dailyStats, calculateTrend]);
 
-  return useMemo(() => ({
-    metrics,
-    events,
-    dailyStats,
-    isTracking,
-    trackEvent,
-    startTracking,
-    stopTracking,
-    generateDailyReport,
-    getWeeklyTrends,
-  }), [metrics, events, dailyStats, isTracking, trackEvent, startTracking, stopTracking, generateDailyReport, getWeeklyTrends]);
+  return useMemo(
+    () => ({
+      metrics,
+      events,
+      dailyStats,
+      isTracking,
+      trackEvent,
+      startTracking,
+      stopTracking,
+      generateDailyReport,
+      getWeeklyTrends,
+    }),
+    [
+      metrics,
+      events,
+      dailyStats,
+      isTracking,
+      trackEvent,
+      startTracking,
+      stopTracking,
+      generateDailyReport,
+      getWeeklyTrends,
+    ],
+  );
 });

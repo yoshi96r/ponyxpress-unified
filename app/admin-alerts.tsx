@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -7,11 +7,17 @@ import {
   TouchableOpacity,
   Switch,
   Alert,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Bell, AlertTriangle, CheckCircle, XCircle, Settings } from 'lucide-react-native';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  Bell,
+  AlertTriangle,
+  CheckCircle,
+  XCircle,
+  Settings,
+} from "lucide-react-native";
 
-type AlertType = 'critical' | 'warning' | 'info' | 'success';
+type AlertType = "critical" | "warning" | "info" | "success";
 
 interface AlertRule {
   id: string;
@@ -25,47 +31,47 @@ interface AlertRule {
 
 const mockAlertRules: AlertRule[] = [
   {
-    id: '1',
-    name: 'Delivery Delay Alert',
-    type: 'warning',
+    id: "1",
+    name: "Delivery Delay Alert",
+    type: "warning",
     enabled: true,
-    description: 'Alert when delivery is delayed by more than 30 minutes',
-    threshold: '30 minutes',
-    recipients: ['supervisor@usps.gov', 'dispatch@usps.gov']
+    description: "Alert when delivery is delayed by more than 30 minutes",
+    threshold: "30 minutes",
+    recipients: ["supervisor@usps.gov", "dispatch@usps.gov"],
   },
   {
-    id: '2',
-    name: 'Vehicle Breakdown',
-    type: 'critical',
+    id: "2",
+    name: "Vehicle Breakdown",
+    type: "critical",
     enabled: true,
-    description: 'Immediate alert for vehicle breakdowns',
-    recipients: ['maintenance@usps.gov', 'supervisor@usps.gov']
+    description: "Immediate alert for vehicle breakdowns",
+    recipients: ["maintenance@usps.gov", "supervisor@usps.gov"],
   },
   {
-    id: '3',
-    name: 'Route Completion',
-    type: 'success',
+    id: "3",
+    name: "Route Completion",
+    type: "success",
     enabled: false,
-    description: 'Notification when route is completed',
-    recipients: ['supervisor@usps.gov']
+    description: "Notification when route is completed",
+    recipients: ["supervisor@usps.gov"],
   },
   {
-    id: '4',
-    name: 'Package Damage Report',
-    type: 'warning',
+    id: "4",
+    name: "Package Damage Report",
+    type: "warning",
     enabled: true,
-    description: 'Alert for damaged package reports',
-    recipients: ['quality@usps.gov', 'supervisor@usps.gov']
-  }
+    description: "Alert for damaged package reports",
+    recipients: ["quality@usps.gov", "supervisor@usps.gov"],
+  },
 ];
 
 const getAlertIcon = (type: AlertType) => {
   switch (type) {
-    case 'critical':
+    case "critical":
       return <XCircle size={20} color="#DC2626" />;
-    case 'warning':
+    case "warning":
       return <AlertTriangle size={20} color="#F59E0B" />;
-    case 'success':
+    case "success":
       return <CheckCircle size={20} color="#10B981" />;
     default:
       return <Bell size={20} color="#3B82F6" />;
@@ -74,14 +80,14 @@ const getAlertIcon = (type: AlertType) => {
 
 const getAlertColor = (type: AlertType) => {
   switch (type) {
-    case 'critical':
-      return '#FEE2E2';
-    case 'warning':
-      return '#FEF3C7';
-    case 'success':
-      return '#D1FAE5';
+    case "critical":
+      return "#FEE2E2";
+    case "warning":
+      return "#FEF3C7";
+    case "success":
+      return "#D1FAE5";
     default:
-      return '#DBEAFE';
+      return "#DBEAFE";
   }
 };
 
@@ -89,22 +95,18 @@ export default function AdminAlertsScreen() {
   const [alertRules, setAlertRules] = useState<AlertRule[]>(mockAlertRules);
 
   const toggleAlert = (id: string) => {
-    setAlertRules(prev => 
-      prev.map(rule => 
-        rule.id === id ? { ...rule, enabled: !rule.enabled } : rule
-      )
+    setAlertRules((prev) =>
+      prev.map((rule) =>
+        rule.id === id ? { ...rule, enabled: !rule.enabled } : rule,
+      ),
     );
   };
 
   const configureAlert = (rule: AlertRule) => {
-    Alert.alert(
-      'Configure Alert',
-      `Configure settings for ${rule.name}`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Edit', onPress: () => console.log('Edit alert:', rule.id) }
-      ]
-    );
+    Alert.alert("Configure Alert", `Configure settings for ${rule.name}`, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Edit", onPress: () => console.log("Edit alert:", rule.id) },
+    ]);
   };
 
   return (
@@ -112,13 +114,21 @@ export default function AdminAlertsScreen() {
       <ScrollView style={styles.content}>
         <View style={styles.header}>
           <Text style={styles.title}>Alert Management</Text>
-          <Text style={styles.subtitle}>Configure system alerts and notifications</Text>
+          <Text style={styles.subtitle}>
+            Configure system alerts and notifications
+          </Text>
         </View>
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Alert Rules</Text>
           {alertRules.map((rule) => (
-            <View key={rule.id} style={[styles.alertCard, { backgroundColor: getAlertColor(rule.type) }]}>
+            <View
+              key={rule.id}
+              style={[
+                styles.alertCard,
+                { backgroundColor: getAlertColor(rule.type) },
+              ]}
+            >
               <View style={styles.alertHeader}>
                 <View style={styles.alertInfo}>
                   {getAlertIcon(rule.type)}
@@ -127,25 +137,29 @@ export default function AdminAlertsScreen() {
                 <Switch
                   value={rule.enabled}
                   onValueChange={() => toggleAlert(rule.id)}
-                  trackColor={{ false: '#767577', true: '#003F87' }}
-                  thumbColor={rule.enabled ? '#fff' : '#f4f3f4'}
+                  trackColor={{ false: "#767577", true: "#003F87" }}
+                  thumbColor={rule.enabled ? "#fff" : "#f4f3f4"}
                 />
               </View>
-              
+
               <Text style={styles.alertDescription}>{rule.description}</Text>
-              
+
               {rule.threshold && (
-                <Text style={styles.alertThreshold}>Threshold: {rule.threshold}</Text>
+                <Text style={styles.alertThreshold}>
+                  Threshold: {rule.threshold}
+                </Text>
               )}
-              
+
               <View style={styles.recipientsContainer}>
                 <Text style={styles.recipientsLabel}>Recipients:</Text>
                 {rule.recipients.map((recipient, index) => (
-                  <Text key={index} style={styles.recipient}>{recipient}</Text>
+                  <Text key={index} style={styles.recipient}>
+                    {recipient}
+                  </Text>
                 ))}
               </View>
-              
-              <TouchableOpacity 
+
+              <TouchableOpacity
                 style={styles.configureButton}
                 onPress={() => configureAlert(rule)}
               >
@@ -185,7 +199,7 @@ export default function AdminAlertsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
   },
   content: {
     flex: 1,
@@ -196,21 +210,21 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   section: {
     marginBottom: 32,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginBottom: 16,
   },
   alertCard: {
@@ -218,34 +232,34 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: "#E5E7EB",
   },
   alertHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   alertInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     flex: 1,
   },
   alertName: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginLeft: 8,
   },
   alertDescription: {
     fontSize: 14,
-    color: '#6B7280',
+    color: "#6B7280",
     marginBottom: 8,
   },
   alertThreshold: {
     fontSize: 12,
-    color: '#9CA3AF',
-    fontStyle: 'italic' as const,
+    color: "#9CA3AF",
+    fontStyle: "italic" as const,
     marginBottom: 8,
   },
   recipientsContainer: {
@@ -253,43 +267,43 @@ const styles = StyleSheet.create({
   },
   recipientsLabel: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    color: '#6B7280',
+    fontWeight: "600" as const,
+    color: "#6B7280",
     marginBottom: 4,
   },
   recipient: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: "#9CA3AF",
     marginLeft: 8,
   },
   configureButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+    backgroundColor: "rgba(255, 255, 255, 0.8)",
     borderRadius: 6,
   },
   configureText: {
     fontSize: 12,
-    color: '#003F87',
+    color: "#003F87",
     marginLeft: 4,
-    fontWeight: '600' as const,
+    fontWeight: "600" as const,
   },
   statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   statCard: {
     flex: 1,
-    minWidth: '45%',
-    backgroundColor: '#FFFFFF',
+    minWidth: "45%",
+    backgroundColor: "#FFFFFF",
     padding: 16,
     borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -297,13 +311,13 @@ const styles = StyleSheet.create({
   },
   statValue: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
-    color: '#003F87',
+    fontWeight: "bold" as const,
+    color: "#003F87",
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center' as const,
+    color: "#6B7280",
+    textAlign: "center" as const,
   },
 });

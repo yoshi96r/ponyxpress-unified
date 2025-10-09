@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -6,8 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   TrendingUp,
   BarChart3,
@@ -19,10 +19,10 @@ import {
   MapPin,
   Award,
   AlertTriangle,
-} from 'lucide-react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+} from "lucide-react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 interface AnalyticsData {
   deliveryPerformance: {
@@ -35,7 +35,7 @@ interface AnalyticsData {
     mpg: number;
     fuelCost: number;
     co2Emissions: number;
-    trend: 'up' | 'down' | 'stable';
+    trend: "up" | "down" | "stable";
   };
   routeOptimization: {
     milesReduced: number;
@@ -58,9 +58,15 @@ interface AnalyticsData {
 }
 
 export default function AdvancedAnalyticsScreen() {
-  const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<'week' | 'month' | 'quarter'>('week');
-  const [selectedMetric, setSelectedMetric] = useState<'performance' | 'fuel' | 'route' | 'safety'>('performance');
+  const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(
+    null,
+  );
+  const [selectedPeriod, setSelectedPeriod] = useState<
+    "week" | "month" | "quarter"
+  >("week");
+  const [selectedMetric, setSelectedMetric] = useState<
+    "performance" | "fuel" | "route" | "safety"
+  >("performance");
 
   useEffect(() => {
     loadAnalyticsData();
@@ -84,7 +90,7 @@ export default function AdvancedAnalyticsScreen() {
             mpg: 8.4,
             fuelCost: 245.67,
             co2Emissions: 2.1,
-            trend: 'up',
+            trend: "up",
           },
           routeOptimization: {
             milesReduced: 23.4,
@@ -99,35 +105,47 @@ export default function AdvancedAnalyticsScreen() {
             violations: 0,
           },
           weeklyTrends: [
-            { day: 'Mon', deliveries: 45, efficiency: 85, satisfaction: 4.6 },
-            { day: 'Tue', deliveries: 52, efficiency: 88, satisfaction: 4.7 },
-            { day: 'Wed', deliveries: 48, efficiency: 86, satisfaction: 4.5 },
-            { day: 'Thu', deliveries: 55, efficiency: 92, satisfaction: 4.8 },
-            { day: 'Fri', deliveries: 49, efficiency: 89, satisfaction: 4.7 },
-            { day: 'Sat', deliveries: 38, efficiency: 84, satisfaction: 4.6 },
-            { day: 'Sun', deliveries: 32, efficiency: 82, satisfaction: 4.5 },
+            { day: "Mon", deliveries: 45, efficiency: 85, satisfaction: 4.6 },
+            { day: "Tue", deliveries: 52, efficiency: 88, satisfaction: 4.7 },
+            { day: "Wed", deliveries: 48, efficiency: 86, satisfaction: 4.5 },
+            { day: "Thu", deliveries: 55, efficiency: 92, satisfaction: 4.8 },
+            { day: "Fri", deliveries: 49, efficiency: 89, satisfaction: 4.7 },
+            { day: "Sat", deliveries: 38, efficiency: 84, satisfaction: 4.6 },
+            { day: "Sun", deliveries: 32, efficiency: 82, satisfaction: 4.5 },
           ],
         };
         setAnalyticsData(sampleData);
-        await AsyncStorage.setItem(`analytics-${selectedPeriod}`, JSON.stringify(sampleData));
+        await AsyncStorage.setItem(
+          `analytics-${selectedPeriod}`,
+          JSON.stringify(sampleData),
+        );
       }
     } catch (error) {
-      console.error('Error loading analytics data:', error);
+      console.error("Error loading analytics data:", error);
     }
   };
 
-  const getScoreColor = (score: number, threshold: { good: number; warning: number }) => {
-    if (score >= threshold.good) return '#4CAF50';
-    if (score >= threshold.warning) return '#FF9800';
-    return '#F44336';
+  const getScoreColor = (
+    score: number,
+    threshold: { good: number; warning: number },
+  ) => {
+    if (score >= threshold.good) return "#4CAF50";
+    if (score >= threshold.warning) return "#FF9800";
+    return "#F44336";
   };
 
   const getTrendIcon = (trend: string) => {
     switch (trend) {
-      case 'up':
+      case "up":
         return <TrendingUp size={16} color="#4CAF50" />;
-      case 'down':
-        return <TrendingUp size={16} color="#F44336" style={{ transform: [{ rotate: '180deg' }] }} />;
+      case "down":
+        return (
+          <TrendingUp
+            size={16}
+            color="#F44336"
+            style={{ transform: [{ rotate: "180deg" }] }}
+          />
+        );
       default:
         return <Activity size={16} color="#FF9800" />;
     }
@@ -136,7 +154,7 @@ export default function AdvancedAnalyticsScreen() {
   const renderChart = (data: number[], labels: string[], color: string) => {
     const maxValue = Math.max(...data);
     const chartHeight = 120;
-    
+
     return (
       <View style={styles.chartContainer}>
         <View style={styles.chart}>
@@ -162,10 +180,16 @@ export default function AdvancedAnalyticsScreen() {
     );
   };
 
-  const renderMetricCard = (title: string, value: string, subtitle: string, icon: React.ReactNode, color: string) => (
+  const renderMetricCard = (
+    title: string,
+    value: string,
+    subtitle: string,
+    icon: React.ReactNode,
+    color: string,
+  ) => (
     <View style={styles.metricCard}>
       <View style={styles.metricHeader}>
-        <View style={[styles.metricIcon, { backgroundColor: color + '20' }]}>
+        <View style={[styles.metricIcon, { backgroundColor: color + "20" }]}>
           {icon}
         </View>
         <View style={styles.metricInfo}>
@@ -189,11 +213,11 @@ export default function AdvancedAnalyticsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <ScrollView>
         {/* Period Selector */}
         <View style={styles.periodSelector}>
-          {(['week', 'month', 'quarter'] as const).map((period) => (
+          {(["week", "month", "quarter"] as const).map((period) => (
             <TouchableOpacity
               key={period}
               style={[
@@ -217,38 +241,38 @@ export default function AdvancedAnalyticsScreen() {
         {/* Key Performance Indicators */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Key Performance Indicators</Text>
-          
+
           <View style={styles.kpiGrid}>
             {renderMetricCard(
-              'On-Time Rate',
+              "On-Time Rate",
               `${analyticsData.deliveryPerformance.onTimeRate}%`,
-              'Delivery Performance',
+              "Delivery Performance",
               <Target size={24} color="#4CAF50" />,
-              '#4CAF50'
+              "#4CAF50",
             )}
-            
+
             {renderMetricCard(
-              'Safety Score',
+              "Safety Score",
               `${analyticsData.safetyMetrics.safetyScore}%`,
-              'Safety Metrics',
+              "Safety Metrics",
               <Award size={24} color="#2196F3" />,
-              '#2196F3'
+              "#2196F3",
             )}
-            
+
             {renderMetricCard(
-              'Fuel Efficiency',
+              "Fuel Efficiency",
               `${analyticsData.fuelEfficiency.mpg} MPG`,
-              'Environmental Impact',
+              "Environmental Impact",
               <Fuel size={24} color="#FF9800" />,
-              '#FF9800'
+              "#FF9800",
             )}
-            
+
             {renderMetricCard(
-              'Route Efficiency',
+              "Route Efficiency",
               `${analyticsData.routeOptimization.efficiency}%`,
-              'Optimization Score',
+              "Optimization Score",
               <MapPin size={24} color="#9C27B0" />,
-              '#9C27B0'
+              "#9C27B0",
             )}
           </View>
         </View>
@@ -256,10 +280,26 @@ export default function AdvancedAnalyticsScreen() {
         {/* Metric Selector */}
         <View style={styles.metricSelector}>
           {[
-            { key: 'performance', label: 'Performance', icon: <TrendingUp size={20} color="#003F87" /> },
-            { key: 'fuel', label: 'Fuel', icon: <Fuel size={20} color="#003F87" /> },
-            { key: 'route', label: 'Route', icon: <MapPin size={20} color="#003F87" /> },
-            { key: 'safety', label: 'Safety', icon: <Award size={20} color="#003F87" /> },
+            {
+              key: "performance",
+              label: "Performance",
+              icon: <TrendingUp size={20} color="#003F87" />,
+            },
+            {
+              key: "fuel",
+              label: "Fuel",
+              icon: <Fuel size={20} color="#003F87" />,
+            },
+            {
+              key: "route",
+              label: "Route",
+              icon: <MapPin size={20} color="#003F87" />,
+            },
+            {
+              key: "safety",
+              label: "Safety",
+              icon: <Award size={20} color="#003F87" />,
+            },
           ].map((metric) => (
             <TouchableOpacity
               key={metric.key}
@@ -273,7 +313,8 @@ export default function AdvancedAnalyticsScreen() {
               <Text
                 style={[
                   styles.metricButtonText,
-                  selectedMetric === metric.key && styles.activeMetricButtonText,
+                  selectedMetric === metric.key &&
+                    styles.activeMetricButtonText,
                 ]}
               >
                 {metric.label}
@@ -285,105 +326,145 @@ export default function AdvancedAnalyticsScreen() {
         {/* Detailed Analytics */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Detailed Analytics</Text>
-          
-          {selectedMetric === 'performance' && (
+
+          {selectedMetric === "performance" && (
             <View style={styles.analyticsCard}>
               <Text style={styles.cardTitle}>Delivery Performance</Text>
-              
+
               <View style={styles.metricsGrid}>
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Average Delivery Time</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.deliveryPerformance.averageDeliveryTime} min</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.deliveryPerformance.averageDeliveryTime} min
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Customer Satisfaction</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.deliveryPerformance.customerSatisfaction}/5.0</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.deliveryPerformance.customerSatisfaction}/5.0
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Packages per Hour</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.deliveryPerformance.packagesPerHour}</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.deliveryPerformance.packagesPerHour}
+                  </Text>
                 </View>
               </View>
-              
+
               {renderChart(
-                analyticsData.weeklyTrends.map(d => d.deliveries),
-                analyticsData.weeklyTrends.map(d => d.day),
-                '#4CAF50'
+                analyticsData.weeklyTrends.map((d) => d.deliveries),
+                analyticsData.weeklyTrends.map((d) => d.day),
+                "#4CAF50",
               )}
             </View>
           )}
-          
-          {selectedMetric === 'fuel' && (
+
+          {selectedMetric === "fuel" && (
             <View style={styles.analyticsCard}>
               <Text style={styles.cardTitle}>Fuel Efficiency</Text>
-              
+
               <View style={styles.metricsGrid}>
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Fuel Cost</Text>
-                  <Text style={styles.metricNumber}>${analyticsData.fuelEfficiency.fuelCost}</Text>
+                  <Text style={styles.metricNumber}>
+                    ${analyticsData.fuelEfficiency.fuelCost}
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>CO2 Emissions</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.fuelEfficiency.co2Emissions} tons</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.fuelEfficiency.co2Emissions} tons
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Trend</Text>
                   <View style={styles.trendContainer}>
                     {getTrendIcon(analyticsData.fuelEfficiency.trend)}
-                    <Text style={styles.trendText}>{analyticsData.fuelEfficiency.trend}</Text>
+                    <Text style={styles.trendText}>
+                      {analyticsData.fuelEfficiency.trend}
+                    </Text>
                   </View>
                 </View>
               </View>
             </View>
           )}
-          
-          {selectedMetric === 'route' && (
+
+          {selectedMetric === "route" && (
             <View style={styles.analyticsCard}>
               <Text style={styles.cardTitle}>Route Optimization</Text>
-              
+
               <View style={styles.metricsGrid}>
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Miles Reduced</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.routeOptimization.milesReduced}</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.routeOptimization.milesReduced}
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Time Saved</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.routeOptimization.timeReduced} min</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.routeOptimization.timeReduced} min
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Cost Savings</Text>
-                  <Text style={styles.metricNumber}>${analyticsData.routeOptimization.costSavings}</Text>
+                  <Text style={styles.metricNumber}>
+                    ${analyticsData.routeOptimization.costSavings}
+                  </Text>
                 </View>
               </View>
             </View>
           )}
-          
-          {selectedMetric === 'safety' && (
+
+          {selectedMetric === "safety" && (
             <View style={styles.analyticsCard}>
               <Text style={styles.cardTitle}>Safety Metrics</Text>
-              
+
               <View style={styles.metricsGrid}>
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Incidents</Text>
-                  <Text style={[styles.metricNumber, { color: analyticsData.safetyMetrics.incidents === 0 ? '#4CAF50' : '#F44336' }]}>
+                  <Text
+                    style={[
+                      styles.metricNumber,
+                      {
+                        color:
+                          analyticsData.safetyMetrics.incidents === 0
+                            ? "#4CAF50"
+                            : "#F44336",
+                      },
+                    ]}
+                  >
                     {analyticsData.safetyMetrics.incidents}
                   </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Training Compliance</Text>
-                  <Text style={styles.metricNumber}>{analyticsData.safetyMetrics.trainingCompliance}%</Text>
+                  <Text style={styles.metricNumber}>
+                    {analyticsData.safetyMetrics.trainingCompliance}%
+                  </Text>
                 </View>
-                
+
                 <View style={styles.metricItem}>
                   <Text style={styles.metricLabel}>Violations</Text>
-                  <Text style={[styles.metricNumber, { color: analyticsData.safetyMetrics.violations === 0 ? '#4CAF50' : '#F44336' }]}>
+                  <Text
+                    style={[
+                      styles.metricNumber,
+                      {
+                        color:
+                          analyticsData.safetyMetrics.violations === 0
+                            ? "#4CAF50"
+                            : "#F44336",
+                      },
+                    ]}
+                  >
                     {analyticsData.safetyMetrics.violations}
                   </Text>
                 </View>
@@ -395,34 +476,41 @@ export default function AdvancedAnalyticsScreen() {
         {/* Recommendations */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Recommendations</Text>
-          
+
           <View style={styles.recommendationCard}>
             <View style={styles.recommendationHeader}>
               <TrendingUp size={20} color="#4CAF50" />
-              <Text style={styles.recommendationTitle}>Performance Improvement</Text>
+              <Text style={styles.recommendationTitle}>
+                Performance Improvement
+              </Text>
             </View>
             <Text style={styles.recommendationText}>
-              Your on-time delivery rate is excellent at 94.5%. Consider optimizing morning routes to maintain this performance during peak hours.
+              Your on-time delivery rate is excellent at 94.5%. Consider
+              optimizing morning routes to maintain this performance during peak
+              hours.
             </Text>
           </View>
-          
+
           <View style={styles.recommendationCard}>
             <View style={styles.recommendationHeader}>
               <Fuel size={20} color="#FF9800" />
               <Text style={styles.recommendationTitle}>Fuel Efficiency</Text>
             </View>
             <Text style={styles.recommendationText}>
-              Fuel efficiency has improved by 12% this month. Continue using eco-driving techniques and consider route consolidation for further savings.
+              Fuel efficiency has improved by 12% this month. Continue using
+              eco-driving techniques and consider route consolidation for
+              further savings.
             </Text>
           </View>
-          
+
           <View style={styles.recommendationCard}>
             <View style={styles.recommendationHeader}>
               <Award size={20} color="#2196F3" />
               <Text style={styles.recommendationTitle}>Safety Excellence</Text>
             </View>
             <Text style={styles.recommendationText}>
-              Outstanding safety record with zero incidents. Keep up the excellent work and consider mentoring new drivers.
+              Outstanding safety record with zero incidents. Keep up the
+              excellent work and consider mentoring new drivers.
             </Text>
           </View>
         </View>
@@ -434,130 +522,130 @@ export default function AdvancedAnalyticsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     gap: 16,
   },
   loadingText: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   periodSelector: {
-    flexDirection: 'row',
+    flexDirection: "row",
     margin: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 4,
   },
   periodButton: {
     flex: 1,
     paddingVertical: 12,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 8,
   },
   activePeriodButton: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   periodButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   activePeriodButtonText: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: "#fff",
+    fontWeight: "bold",
   },
   section: {
     marginBottom: 24,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginHorizontal: 20,
     marginBottom: 16,
   },
   kpiGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     paddingHorizontal: 20,
     gap: 12,
   },
   metricCard: {
     width: (width - 52) / 2,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
     elevation: 2,
   },
   metricHeader: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   metricIcon: {
     width: 48,
     height: 48,
     borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 12,
   },
   metricInfo: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   metricTitle: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginBottom: 4,
   },
   metricValue: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 2,
   },
   metricSubtitle: {
     fontSize: 10,
-    color: '#999',
+    color: "#999",
   },
   metricSelector: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 20,
     marginBottom: 20,
     gap: 8,
   },
   metricButton: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 8,
     gap: 6,
   },
   activeMetricButton: {
-    backgroundColor: '#E8F1FF',
+    backgroundColor: "#E8F1FF",
   },
   metricButtonText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   activeMetricButtonText: {
-    color: '#003F87',
-    fontWeight: 'bold',
+    color: "#003F87",
+    fontWeight: "bold",
   },
   analyticsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
@@ -565,50 +653,50 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   metricsGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
     marginBottom: 20,
   },
   metricItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   metricLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginBottom: 4,
   },
   metricNumber: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   trendContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   trendText: {
     fontSize: 12,
-    color: '#666',
-    textTransform: 'capitalize',
+    color: "#666",
+    textTransform: "capitalize",
   },
   chartContainer: {
     height: 160,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
   },
   chart: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "space-around",
     height: 120,
   },
   barContainer: {
-    alignItems: 'center',
+    alignItems: "center",
     flex: 1,
   },
   bar: {
@@ -618,34 +706,34 @@ const styles = StyleSheet.create({
   },
   barLabel: {
     fontSize: 10,
-    color: '#666',
+    color: "#666",
   },
   recommendationCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
     elevation: 2,
   },
   recommendationHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 8,
     gap: 8,
   },
   recommendationTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   recommendationText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
   },
 });

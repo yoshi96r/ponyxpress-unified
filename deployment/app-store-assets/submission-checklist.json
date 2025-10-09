@@ -1,0 +1,40 @@
+{
+  "ios": {
+    "required": [
+      "App icon (1024x1024 PNG)",
+      "iPhone screenshots (6.7\", 6.5\", 5.5\")",
+      "iPad screenshots (12.9\", 11\")",
+      "App description and keywords",
+      "Privacy policy URL",
+      "Support URL",
+      "Age rating questionnaire",
+      "Export compliance information",
+      "Release build (.ipa file)",
+      "App Store Connect metadata"
+    ],
+    "optional": [
+      "App preview videos",
+      "Promotional artwork",
+      "Apple Watch screenshots",
+      "Apple TV screenshots"
+    ]
+  },
+  "android": {
+    "required": [
+      "App icon (512x512 PNG)",
+      "Feature graphic (1024x500 PNG)",
+      "Phone screenshots (minimum 2)",
+      "Tablet screenshots (minimum 1)",
+      "App description (short and full)",
+      "Privacy policy URL",
+      "Content rating questionnaire",
+      "Release build (.aab file)",
+      "Google Play Console metadata"
+    ],
+    "optional": [
+      "Promo video",
+      "TV banner",
+      "Wear OS screenshots"
+    ]
+  }
+}

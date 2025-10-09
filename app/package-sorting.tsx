@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,8 +8,8 @@ import {
   TextInput,
   FlatList,
   Alert,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Package,
   Search,
@@ -20,8 +20,7 @@ import {
   Truck,
   CheckCircle,
   AlertCircle,
-
-} from 'lucide-react-native';
+} from "lucide-react-native";
 
 interface PackageItem {
   id: string;
@@ -29,8 +28,8 @@ interface PackageItem {
   recipient: string;
   address: string;
   zipCode: string;
-  priority: 'low' | 'medium' | 'high' | 'express';
-  status: 'pending' | 'loaded' | 'out_for_delivery' | 'delivered' | 'exception';
+  priority: "low" | "medium" | "high" | "express";
+  status: "pending" | "loaded" | "out_for_delivery" | "delivered" | "exception";
   weight: number;
   dimensions: string;
   deliveryDate: Date;
@@ -39,15 +38,20 @@ interface PackageItem {
   estimatedDeliveryTime?: string;
 }
 
-type SortOption = 'address' | 'priority' | 'time' | 'zipCode' | 'weight';
-type FilterOption = 'all' | 'pending' | 'loaded' | 'out_for_delivery' | 'high_priority';
+type SortOption = "address" | "priority" | "time" | "zipCode" | "weight";
+type FilterOption =
+  | "all"
+  | "pending"
+  | "loaded"
+  | "out_for_delivery"
+  | "high_priority";
 
 export default function PackageSortingScreen() {
   const insets = useSafeAreaInsets();
   const [packages, setPackages] = useState<PackageItem[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('address');
-  const [filterBy, setFilterBy] = useState<FilterOption>('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("address");
+  const [filterBy, setFilterBy] = useState<FilterOption>("all");
   const [selectedPackages, setSelectedPackages] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -58,69 +62,69 @@ export default function PackageSortingScreen() {
   const loadMockPackages = () => {
     const mockPackages: PackageItem[] = [
       {
-        id: '1',
-        trackingNumber: 'USPS1234567890',
-        recipient: 'John Smith',
-        address: '123 Main St, Apt 4B',
-        zipCode: '10001',
-        priority: 'high',
-        status: 'pending',
+        id: "1",
+        trackingNumber: "USPS1234567890",
+        recipient: "John Smith",
+        address: "123 Main St, Apt 4B",
+        zipCode: "10001",
+        priority: "high",
+        status: "pending",
         weight: 2.5,
-        dimensions: '12x8x6',
+        dimensions: "12x8x6",
         deliveryDate: new Date(),
         requiresSignature: true,
-        estimatedDeliveryTime: '10:00 AM - 12:00 PM',
+        estimatedDeliveryTime: "10:00 AM - 12:00 PM",
       },
       {
-        id: '2',
-        trackingNumber: 'USPS0987654321',
-        recipient: 'Sarah Johnson',
-        address: '456 Oak Ave',
-        zipCode: '10002',
-        priority: 'medium',
-        status: 'loaded',
+        id: "2",
+        trackingNumber: "USPS0987654321",
+        recipient: "Sarah Johnson",
+        address: "456 Oak Ave",
+        zipCode: "10002",
+        priority: "medium",
+        status: "loaded",
         weight: 1.2,
-        dimensions: '8x6x4',
+        dimensions: "8x6x4",
         deliveryDate: new Date(),
         requiresSignature: false,
-        estimatedDeliveryTime: '2:00 PM - 4:00 PM',
+        estimatedDeliveryTime: "2:00 PM - 4:00 PM",
       },
       {
-        id: '3',
-        trackingNumber: 'USPS1122334455',
-        recipient: 'Mike Davis',
-        address: '789 Pine St',
-        zipCode: '10001',
-        priority: 'express',
-        status: 'out_for_delivery',
+        id: "3",
+        trackingNumber: "USPS1122334455",
+        recipient: "Mike Davis",
+        address: "789 Pine St",
+        zipCode: "10001",
+        priority: "express",
+        status: "out_for_delivery",
         weight: 0.8,
-        dimensions: '6x4x2',
+        dimensions: "6x4x2",
         deliveryDate: new Date(),
         requiresSignature: true,
-        specialInstructions: 'Leave at front door',
-        estimatedDeliveryTime: '9:00 AM - 11:00 AM',
+        specialInstructions: "Leave at front door",
+        estimatedDeliveryTime: "9:00 AM - 11:00 AM",
       },
       {
-        id: '4',
-        trackingNumber: 'USPS5566778899',
-        recipient: 'Emily Wilson',
-        address: '321 Elm Dr',
-        zipCode: '10003',
-        priority: 'low',
-        status: 'pending',
+        id: "4",
+        trackingNumber: "USPS5566778899",
+        recipient: "Emily Wilson",
+        address: "321 Elm Dr",
+        zipCode: "10003",
+        priority: "low",
+        status: "pending",
         weight: 3.1,
-        dimensions: '14x10x8',
+        dimensions: "14x10x8",
         deliveryDate: new Date(),
         requiresSignature: false,
-        estimatedDeliveryTime: '3:00 PM - 5:00 PM',
+        estimatedDeliveryTime: "3:00 PM - 5:00 PM",
       },
     ];
     setPackages(mockPackages);
   };
 
   const filteredAndSortedPackages = () => {
-    let filtered = packages.filter(pkg => {
-      const matchesSearch = 
+    let filtered = packages.filter((pkg) => {
+      const matchesSearch =
         pkg.trackingNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
         pkg.recipient.toLowerCase().includes(searchQuery.toLowerCase()) ||
         pkg.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -128,14 +132,14 @@ export default function PackageSortingScreen() {
 
       const matchesFilter = (() => {
         switch (filterBy) {
-          case 'pending':
-            return pkg.status === 'pending';
-          case 'loaded':
-            return pkg.status === 'loaded';
-          case 'out_for_delivery':
-            return pkg.status === 'out_for_delivery';
-          case 'high_priority':
-            return pkg.priority === 'high' || pkg.priority === 'express';
+          case "pending":
+            return pkg.status === "pending";
+          case "loaded":
+            return pkg.status === "loaded";
+          case "out_for_delivery":
+            return pkg.status === "out_for_delivery";
+          case "high_priority":
+            return pkg.priority === "high" || pkg.priority === "express";
           default:
             return true;
         }
@@ -146,16 +150,18 @@ export default function PackageSortingScreen() {
 
     filtered.sort((a, b) => {
       switch (sortBy) {
-        case 'address':
+        case "address":
           return a.address.localeCompare(b.address);
-        case 'priority':
+        case "priority":
           const priorityOrder = { express: 4, high: 3, medium: 2, low: 1 };
           return priorityOrder[b.priority] - priorityOrder[a.priority];
-        case 'time':
-          return (a.estimatedDeliveryTime || '').localeCompare(b.estimatedDeliveryTime || '');
-        case 'zipCode':
+        case "time":
+          return (a.estimatedDeliveryTime || "").localeCompare(
+            b.estimatedDeliveryTime || "",
+          );
+        case "zipCode":
           return a.zipCode.localeCompare(b.zipCode);
-        case 'weight':
+        case "weight":
           return b.weight - a.weight;
         default:
           return 0;
@@ -166,15 +172,15 @@ export default function PackageSortingScreen() {
   };
 
   const togglePackageSelection = (packageId: string) => {
-    setSelectedPackages(prev => 
+    setSelectedPackages((prev) =>
       prev.includes(packageId)
-        ? prev.filter(id => id !== packageId)
-        : [...prev, packageId]
+        ? prev.filter((id) => id !== packageId)
+        : [...prev, packageId],
     );
   };
 
   const selectAllPackages = () => {
-    const allIds = filteredAndSortedPackages().map(pkg => pkg.id);
+    const allIds = filteredAndSortedPackages().map((pkg) => pkg.id);
     setSelectedPackages(allIds);
   };
 
@@ -182,44 +188,42 @@ export default function PackageSortingScreen() {
     setSelectedPackages([]);
   };
 
-  const bulkUpdateStatus = (newStatus: PackageItem['status']) => {
-    setPackages(prev => 
-      prev.map(pkg => 
-        selectedPackages.includes(pkg.id)
-          ? { ...pkg, status: newStatus }
-          : pkg
-      )
+  const bulkUpdateStatus = (newStatus: PackageItem["status"]) => {
+    setPackages((prev) =>
+      prev.map((pkg) =>
+        selectedPackages.includes(pkg.id) ? { ...pkg, status: newStatus } : pkg,
+      ),
     );
     setSelectedPackages([]);
-    Alert.alert('Success', `Updated ${selectedPackages.length} packages`);
+    Alert.alert("Success", `Updated ${selectedPackages.length} packages`);
   };
 
-  const getPriorityColor = (priority: PackageItem['priority']) => {
+  const getPriorityColor = (priority: PackageItem["priority"]) => {
     switch (priority) {
-      case 'express':
-        return '#dc3545';
-      case 'high':
-        return '#fd7e14';
-      case 'medium':
-        return '#ffc107';
-      case 'low':
-        return '#28a745';
+      case "express":
+        return "#dc3545";
+      case "high":
+        return "#fd7e14";
+      case "medium":
+        return "#ffc107";
+      case "low":
+        return "#28a745";
       default:
-        return '#6c757d';
+        return "#6c757d";
     }
   };
 
-  const getStatusIcon = (status: PackageItem['status']) => {
+  const getStatusIcon = (status: PackageItem["status"]) => {
     switch (status) {
-      case 'pending':
+      case "pending":
         return <Clock size={16} color="#ffc107" />;
-      case 'loaded':
+      case "loaded":
         return <Truck size={16} color="#17a2b8" />;
-      case 'out_for_delivery':
+      case "out_for_delivery":
         return <MapPin size={16} color="#007bff" />;
-      case 'delivered':
+      case "delivered":
         return <CheckCircle size={16} color="#28a745" />;
-      case 'exception':
+      case "exception":
         return <AlertCircle size={16} color="#dc3545" />;
       default:
         return <Package size={16} color="#6c757d" />;
@@ -228,7 +232,7 @@ export default function PackageSortingScreen() {
 
   const renderPackageItem = ({ item }: { item: PackageItem }) => {
     const isSelected = selectedPackages.includes(item.id);
-    
+
     return (
       <TouchableOpacity
         style={[styles.packageItem, isSelected && styles.selectedPackage]}
@@ -239,14 +243,20 @@ export default function PackageSortingScreen() {
             <Text style={styles.trackingNumber}>{item.trackingNumber}</Text>
             <View style={styles.statusRow}>
               {getStatusIcon(item.status)}
-              <Text style={styles.statusText}>{item.status.replace('_', ' ')}</Text>
+              <Text style={styles.statusText}>
+                {item.status.replace("_", " ")}
+              </Text>
             </View>
           </View>
-          <View style={[
-            styles.priorityBadge,
-            { backgroundColor: getPriorityColor(item.priority) }
-          ]}>
-            <Text style={styles.priorityText}>{item.priority.toUpperCase()}</Text>
+          <View
+            style={[
+              styles.priorityBadge,
+              { backgroundColor: getPriorityColor(item.priority) },
+            ]}
+          >
+            <Text style={styles.priorityText}>
+              {item.priority.toUpperCase()}
+            </Text>
           </View>
         </View>
 
@@ -254,12 +264,14 @@ export default function PackageSortingScreen() {
           <Text style={styles.recipient}>{item.recipient}</Text>
           <Text style={styles.address}>{item.address}</Text>
           <Text style={styles.zipCode}>ZIP: {item.zipCode}</Text>
-          
+
           <View style={styles.packageMeta}>
             <Text style={styles.metaText}>Weight: {item.weight} lbs</Text>
             <Text style={styles.metaText}>Size: {item.dimensions}&quot;</Text>
             {item.estimatedDeliveryTime && (
-              <Text style={styles.metaText}>ETA: {item.estimatedDeliveryTime}</Text>
+              <Text style={styles.metaText}>
+                ETA: {item.estimatedDeliveryTime}
+              </Text>
             )}
           </View>
 
@@ -281,10 +293,14 @@ export default function PackageSortingScreen() {
 
   const getPackageStats = () => {
     const total = packages.length;
-    const pending = packages.filter(p => p.status === 'pending').length;
-    const loaded = packages.filter(p => p.status === 'loaded').length;
-    const outForDelivery = packages.filter(p => p.status === 'out_for_delivery').length;
-    const highPriority = packages.filter(p => p.priority === 'high' || p.priority === 'express').length;
+    const pending = packages.filter((p) => p.status === "pending").length;
+    const loaded = packages.filter((p) => p.status === "loaded").length;
+    const outForDelivery = packages.filter(
+      (p) => p.status === "out_for_delivery",
+    ).length;
+    const highPriority = packages.filter(
+      (p) => p.priority === "high" || p.priority === "express",
+    ).length;
 
     return { total, pending, loaded, outForDelivery, highPriority };
   };
@@ -295,7 +311,9 @@ export default function PackageSortingScreen() {
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.header}>
         <Text style={styles.title}>Package Sorting</Text>
-        <Text style={styles.subtitle}>Organize and manage delivery packages</Text>
+        <Text style={styles.subtitle}>
+          Organize and manage delivery packages
+        </Text>
       </View>
 
       <View style={styles.statsRow}>
@@ -340,44 +358,67 @@ export default function PackageSortingScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View style={styles.filterRow}>
               <Text style={styles.filterLabel}>Sort:</Text>
-              {(['address', 'priority', 'time', 'zipCode', 'weight'] as SortOption[]).map(option => (
+              {(
+                [
+                  "address",
+                  "priority",
+                  "time",
+                  "zipCode",
+                  "weight",
+                ] as SortOption[]
+              ).map((option) => (
                 <TouchableOpacity
                   key={option}
                   style={[
                     styles.filterChip,
-                    sortBy === option && styles.activeFilterChip
+                    sortBy === option && styles.activeFilterChip,
                   ]}
                   onPress={() => setSortBy(option)}
                 >
-                  <SortAsc size={14} color={sortBy === option ? '#fff' : '#003F87'} />
-                  <Text style={[
-                    styles.filterChipText,
-                    sortBy === option && styles.activeFilterChipText
-                  ]}>
+                  <SortAsc
+                    size={14}
+                    color={sortBy === option ? "#fff" : "#003F87"}
+                  />
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      sortBy === option && styles.activeFilterChipText,
+                    ]}
+                  >
                     {option}
                   </Text>
                 </TouchableOpacity>
               ))}
             </View>
           </ScrollView>
-          
+
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View style={styles.filterRow}>
               <Text style={styles.filterLabel}>Filter:</Text>
-              {(['all', 'pending', 'loaded', 'out_for_delivery', 'high_priority'] as FilterOption[]).map(option => (
+              {(
+                [
+                  "all",
+                  "pending",
+                  "loaded",
+                  "out_for_delivery",
+                  "high_priority",
+                ] as FilterOption[]
+              ).map((option) => (
                 <TouchableOpacity
                   key={option}
                   style={[
                     styles.filterChip,
-                    filterBy === option && styles.activeFilterChip
+                    filterBy === option && styles.activeFilterChip,
                   ]}
                   onPress={() => setFilterBy(option)}
                 >
-                  <Text style={[
-                    styles.filterChipText,
-                    filterBy === option && styles.activeFilterChipText
-                  ]}>
-                    {option.replace('_', ' ')}
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      filterBy === option && styles.activeFilterChipText,
+                    ]}
+                  >
+                    {option.replace("_", " ")}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -394,13 +435,13 @@ export default function PackageSortingScreen() {
           <View style={styles.bulkButtons}>
             <TouchableOpacity
               style={styles.bulkButton}
-              onPress={() => bulkUpdateStatus('loaded')}
+              onPress={() => bulkUpdateStatus("loaded")}
             >
               <Text style={styles.bulkButtonText}>Mark Loaded</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.bulkButton}
-              onPress={() => bulkUpdateStatus('out_for_delivery')}
+              onPress={() => bulkUpdateStatus("out_for_delivery")}
             >
               <Text style={styles.bulkButtonText}>Out for Delivery</Text>
             </TouchableOpacity>
@@ -429,7 +470,7 @@ export default function PackageSortingScreen() {
       <FlatList
         data={filteredAndSortedPackages()}
         renderItem={renderPackageItem}
-        keyExtractor={item => item.id}
+        keyExtractor={(item) => item.id}
         style={styles.packageList}
         showsVerticalScrollIndicator={false}
       />
@@ -440,7 +481,7 @@ export default function PackageSortingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
     padding: 16,
@@ -448,48 +489,48 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   statsRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 16,
     marginBottom: 16,
   },
   statItem: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 8,
     padding: 12,
-    alignItems: 'center',
+    alignItems: "center",
     marginHorizontal: 4,
   },
   statNumber: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
   },
   statLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   searchContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 16,
     marginBottom: 16,
     gap: 12,
   },
   searchBox: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -500,35 +541,35 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   filterButton: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 8,
     padding: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   filtersContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginBottom: 16,
     borderRadius: 8,
     padding: 12,
   },
   filterRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 8,
   },
   filterLabel: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
     marginRight: 12,
     minWidth: 50,
   },
   filterChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f8f9fa',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f8f9fa",
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -536,18 +577,18 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   activeFilterChip: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   filterChipText: {
     fontSize: 12,
-    color: '#003F87',
-    textTransform: 'capitalize',
+    color: "#003F87",
+    textTransform: "capitalize",
   },
   activeFilterChipText: {
-    color: '#fff',
+    color: "#fff",
   },
   bulkActions: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginBottom: 16,
     borderRadius: 8,
@@ -555,44 +596,44 @@ const styles = StyleSheet.create({
   },
   bulkActionsText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
     marginBottom: 8,
   },
   bulkButtons: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
   },
   bulkButton: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
     borderRadius: 6,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   bulkButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   clearButton: {
-    backgroundColor: '#6c757d',
+    backgroundColor: "#6c757d",
   },
   clearButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   listHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
     marginBottom: 8,
   },
   listTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
   },
   selectAllButton: {
     paddingHorizontal: 12,
@@ -600,29 +641,29 @@ const styles = StyleSheet.create({
   },
   selectAllText: {
     fontSize: 14,
-    color: '#003F87',
-    fontWeight: '600',
+    color: "#003F87",
+    fontWeight: "600",
   },
   packageList: {
     flex: 1,
     paddingHorizontal: 16,
   },
   packageItem: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 2,
-    borderColor: 'transparent',
+    borderColor: "transparent",
   },
   selectedPackage: {
-    borderColor: '#003F87',
-    backgroundColor: '#f8f9ff',
+    borderColor: "#003F87",
+    backgroundColor: "#f8f9ff",
   },
   packageHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
     marginBottom: 12,
   },
   packageInfo: {
@@ -630,19 +671,19 @@ const styles = StyleSheet.create({
   },
   trackingNumber: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 4,
   },
   statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 6,
   },
   statusText: {
     fontSize: 12,
-    color: '#666',
-    textTransform: 'capitalize',
+    color: "#666",
+    textTransform: "capitalize",
   },
   priorityBadge: {
     borderRadius: 12,
@@ -651,53 +692,53 @@ const styles = StyleSheet.create({
   },
   priorityText: {
     fontSize: 10,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: "bold",
+    color: "#fff",
   },
   packageDetails: {
     gap: 4,
   },
   recipient: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   address: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   zipCode: {
     fontSize: 12,
-    color: '#666',
-    fontWeight: '600',
+    color: "#666",
+    fontWeight: "600",
   },
   packageMeta: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
     marginTop: 8,
   },
   metaText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   signatureRequired: {
-    backgroundColor: '#fff3cd',
+    backgroundColor: "#fff3cd",
     borderRadius: 4,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
     marginTop: 8,
   },
   signatureText: {
     fontSize: 10,
-    color: '#856404',
-    fontWeight: '600',
+    color: "#856404",
+    fontWeight: "600",
   },
   specialInstructions: {
     fontSize: 12,
-    color: '#007bff',
-    fontStyle: 'italic',
+    color: "#007bff",
+    fontStyle: "italic",
     marginTop: 4,
   },
 });

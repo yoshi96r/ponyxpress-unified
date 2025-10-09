@@ -1,13 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BarChart3, TrendingUp, Target, Award, Users, Package } from 'lucide-react-native';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  BarChart3,
+  TrendingUp,
+  Target,
+  Award,
+  Users,
+  Package,
+} from "lucide-react-native";
 
 interface KPIMetric {
   id: string;
@@ -15,99 +22,102 @@ interface KPIMetric {
   value: string;
   target: string;
   change: string;
-  trend: 'up' | 'down' | 'stable';
-  status: 'good' | 'warning' | 'critical';
+  trend: "up" | "down" | "stable";
+  status: "good" | "warning" | "critical";
 }
 
 const mockKPIs: KPIMetric[] = [
   {
-    id: '1',
-    name: 'Delivery Success Rate',
-    value: '98.5%',
-    target: '98%',
-    change: '+2.1%',
-    trend: 'up',
-    status: 'good'
+    id: "1",
+    name: "Delivery Success Rate",
+    value: "98.5%",
+    target: "98%",
+    change: "+2.1%",
+    trend: "up",
+    status: "good",
   },
   {
-    id: '2',
-    name: 'On-Time Delivery',
-    value: '94.2%',
-    target: '95%',
-    change: '-0.8%',
-    trend: 'down',
-    status: 'warning'
+    id: "2",
+    name: "On-Time Delivery",
+    value: "94.2%",
+    target: "95%",
+    change: "-0.8%",
+    trend: "down",
+    status: "warning",
   },
   {
-    id: '3',
-    name: 'Customer Satisfaction',
-    value: '4.7/5',
-    target: '4.5/5',
-    change: '+0.2',
-    trend: 'up',
-    status: 'good'
+    id: "3",
+    name: "Customer Satisfaction",
+    value: "4.7/5",
+    target: "4.5/5",
+    change: "+0.2",
+    trend: "up",
+    status: "good",
   },
   {
-    id: '4',
-    name: 'Cost per Delivery',
-    value: '$3.42',
-    target: '$3.50',
-    change: '-$0.15',
-    trend: 'up',
-    status: 'good'
+    id: "4",
+    name: "Cost per Delivery",
+    value: "$3.42",
+    target: "$3.50",
+    change: "-$0.15",
+    trend: "up",
+    status: "good",
   },
   {
-    id: '5',
-    name: 'Driver Productivity',
-    value: '87%',
-    target: '85%',
-    change: '+3%',
-    trend: 'up',
-    status: 'good'
+    id: "5",
+    name: "Driver Productivity",
+    value: "87%",
+    target: "85%",
+    change: "+3%",
+    trend: "up",
+    status: "good",
   },
   {
-    id: '6',
-    name: 'Vehicle Utilization',
-    value: '82%',
-    target: '90%',
-    change: '-2%',
-    trend: 'down',
-    status: 'critical'
-  }
+    id: "6",
+    name: "Vehicle Utilization",
+    value: "82%",
+    target: "90%",
+    change: "-2%",
+    trend: "down",
+    status: "critical",
+  },
 ];
 
 export default function AdminKPIScreen() {
   const insets = useSafeAreaInsets();
-  const [selectedPeriod, setSelectedPeriod] = useState<'day' | 'week' | 'month' | 'quarter'>('month');
+  const [selectedPeriod, setSelectedPeriod] = useState<
+    "day" | "week" | "month" | "quarter"
+  >("month");
 
-  const getStatusColor = (status: KPIMetric['status']) => {
+  const getStatusColor = (status: KPIMetric["status"]) => {
     switch (status) {
-      case 'good':
-        return '#10B981';
-      case 'warning':
-        return '#F59E0B';
-      case 'critical':
-        return '#EF4444';
+      case "good":
+        return "#10B981";
+      case "warning":
+        return "#F59E0B";
+      case "critical":
+        return "#EF4444";
       default:
-        return '#6B7280';
+        return "#6B7280";
     }
   };
 
-  const getTrendColor = (trend: 'up' | 'down' | 'stable') => {
+  const getTrendColor = (trend: "up" | "down" | "stable") => {
     switch (trend) {
-      case 'up':
-        return '#10B981';
-      case 'down':
-        return '#EF4444';
+      case "up":
+        return "#10B981";
+      case "down":
+        return "#EF4444";
       default:
-        return '#6B7280';
+        return "#6B7280";
     }
   };
 
   const getKPIIcon = (name: string) => {
-    if (name.includes('Delivery')) return <Package size={20} color="#003F87" />;
-    if (name.includes('Customer')) return <Award size={20} color="#003F87" />;
-    if (name.includes('Driver') || name.includes('Vehicle')) return <Users size={20} color="#003F87" />;
+    if (name.includes("Delivery")) return <Package size={20} color="#003F87" />;
+    if (name.includes("Customer")) return <Award size={20} color="#003F87" />;
+    if (name.includes("Driver") || name.includes("Vehicle"))
+      return <Users size={20} color="#003F87" />;
     return <Target size={20} color="#003F87" />;
   };
 
@@ -120,19 +130,21 @@ export default function AdminKPIScreen() {
         </View>
 
         <View style={styles.periodSelector}>
-          {(['day', 'week', 'month', 'quarter'] as const).map((period) => (
+          {(["day", "week", "month", "quarter"] as const).map((period) => (
             <TouchableOpacity
               key={period}
               style={[
                 styles.periodButton,
-                selectedPeriod === period && styles.periodButtonActive
+                selectedPeriod === period && styles.periodButtonActive,
               ]}
               onPress={() => setSelectedPeriod(period)}
             >
-              <Text style={[
-                styles.periodText,
-                selectedPeriod === period && styles.periodTextActive
-              ]}>
+              <Text
+                style={[
+                  styles.periodText,
+                  selectedPeriod === period && styles.periodTextActive,
+                ]}
+              >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
               </Text>
             </TouchableOpacity>
@@ -145,15 +157,15 @@ export default function AdminKPIScreen() {
             <Text style={styles.summaryLabel}>Total KPIs</Text>
           </View>
           <View style={styles.summaryCard}>
-            <Text style={[styles.summaryValue, { color: '#10B981' }]}>4</Text>
+            <Text style={[styles.summaryValue, { color: "#10B981" }]}>4</Text>
             <Text style={styles.summaryLabel}>On Target</Text>
           </View>
           <View style={styles.summaryCard}>
-            <Text style={[styles.summaryValue, { color: '#F59E0B' }]}>1</Text>
+            <Text style={[styles.summaryValue, { color: "#F59E0B" }]}>1</Text>
             <Text style={styles.summaryLabel}>Warning</Text>
           </View>
           <View style={styles.summaryCard}>
-            <Text style={[styles.summaryValue, { color: '#EF4444' }]}>1</Text>
+            <Text style={[styles.summaryValue, { color: "#EF4444" }]}>1</Text>
             <Text style={styles.summaryLabel}>Critical</Text>
           </View>
         </View>
@@ -168,10 +180,12 @@ export default function AdminKPIScreen() {
                     {getKPIIcon(kpi.name)}
                     <Text style={styles.kpiName}>{kpi.name}</Text>
                   </View>
-                  <View style={[
-                    styles.statusIndicator,
-                    { backgroundColor: getStatusColor(kpi.status) }
-                  ]} />
+                  <View
+                    style={[
+                      styles.statusIndicator,
+                      { backgroundColor: getStatusColor(kpi.status) },
+                    ]}
+                  />
                 </View>
 
                 <View style={styles.kpiMetrics}>
@@ -180,29 +194,41 @@ export default function AdminKPIScreen() {
                     <Text style={styles.targetValue}>Target: {kpi.target}</Text>
                   </View>
                   <View style={styles.kpiChange}>
-                    <TrendingUp 
-                      size={16} 
+                    <TrendingUp
+                      size={16}
                       color={getTrendColor(kpi.trend)}
-                      style={kpi.trend === 'down' ? { transform: [{ rotate: '180deg' }] } : {}}
+                      style={
+                        kpi.trend === "down"
+                          ? { transform: [{ rotate: "180deg" }] }
+                          : {}
+                      }
                     />
-                    <Text style={[
-                      styles.changeText,
-                      { color: getTrendColor(kpi.trend) }
-                    ]}>
+                    <Text
+                      style={[
+                        styles.changeText,
+                        { color: getTrendColor(kpi.trend) },
+                      ]}
+                    >
                       {kpi.change}
                     </Text>
                   </View>
                 </View>
 
                 <View style={styles.progressBar}>
-                  <View style={[
-                    styles.progressFill,
-                    { 
-                      width: kpi.status === 'good' ? '85%' : 
-                             kpi.status === 'warning' ? '65%' : '45%',
-                      backgroundColor: getStatusColor(kpi.status)
-                    }
-                  ]} />
+                  <View
+                    style={[
+                      styles.progressFill,
+                      {
+                        width:
+                          kpi.status === "good"
+                            ? "85%"
+                            : kpi.status === "warning"
+                              ? "65%"
+                              : "45%",
+                        backgroundColor: getStatusColor(kpi.status),
+                      },
+                    ]}
+                  />
                 </View>
               </View>
             ))}
@@ -217,7 +243,9 @@ export default function AdminKPIScreen() {
               <Text style={styles.trendTitle}>Monthly KPI Trends</Text>
             </View>
             <View style={styles.chartPlaceholder}>
-              <Text style={styles.chartPlaceholderText}>KPI trend chart would go here</Text>
+              <Text style={styles.chartPlaceholderText}>
+                KPI trend chart would go here
+              </Text>
             </View>
           </View>
         </View>
@@ -225,10 +253,25 @@ export default function AdminKPIScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Department Performance</Text>
           {[
-            { department: 'Operations', score: 92, kpis: 4, status: 'good' },
-            { department: 'Customer Service', score: 88, kpis: 3, status: 'good' },
-            { department: 'Fleet Management', score: 76, kpis: 2, status: 'warning' },
-            { department: 'Quality Control', score: 94, kpis: 3, status: 'good' }
+            { department: "Operations", score: 92, kpis: 4, status: "good" },
+            {
+              department: "Customer Service",
+              score: 88,
+              kpis: 3,
+              status: "good",
+            },
+            {
+              department: "Fleet Management",
+              score: 76,
+              kpis: 2,
+              status: "warning",
+            },
+            {
+              department: "Quality Control",
+              score: 94,
+              kpis: 3,
+              status: "good",
+            },
           ].map((dept, index) => (
             <View key={`dept-${index}`} style={styles.deptCard}>
               <View style={styles.deptInfo}>
@@ -237,14 +280,26 @@ export default function AdminKPIScreen() {
               </View>
               <View style={styles.deptMetrics}>
                 <Text style={styles.deptScore}>{dept.score}%</Text>
-                <View style={[
-                  styles.deptStatus,
-                  { backgroundColor: getStatusColor(dept.status as KPIMetric['status']) + '20' }
-                ]}>
-                  <Text style={[
-                    styles.deptStatusText,
-                    { color: getStatusColor(dept.status as KPIMetric['status']) }
-                  ]}>
+                <View
+                  style={[
+                    styles.deptStatus,
+                    {
+                      backgroundColor:
+                        getStatusColor(dept.status as KPIMetric["status"]) +
+                        "20",
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.deptStatusText,
+                      {
+                        color: getStatusColor(
+                          dept.status as KPIMetric["status"],
+                        ),
+                      },
+                    ]}
+                  >
                     {dept.status}
                   </Text>
                 </View>
@@ -256,42 +311,54 @@ export default function AdminKPIScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Action Items</Text>
           {[
-            { 
-              title: 'Improve Vehicle Utilization', 
-              priority: 'high', 
-              due: 'This week',
-              description: 'Vehicle utilization is below target at 82%'
+            {
+              title: "Improve Vehicle Utilization",
+              priority: "high",
+              due: "This week",
+              description: "Vehicle utilization is below target at 82%",
             },
-            { 
-              title: 'Optimize On-Time Delivery', 
-              priority: 'medium', 
-              due: 'Next week',
-              description: 'On-time delivery rate needs improvement'
+            {
+              title: "Optimize On-Time Delivery",
+              priority: "medium",
+              due: "Next week",
+              description: "On-time delivery rate needs improvement",
             },
-            { 
-              title: 'Review Cost Efficiency', 
-              priority: 'low', 
-              due: 'This month',
-              description: 'Monitor cost per delivery trends'
-            }
+            {
+              title: "Review Cost Efficiency",
+              priority: "low",
+              due: "This month",
+              description: "Monitor cost per delivery trends",
+            },
           ].map((action, index) => (
             <View key={`action-${index}`} style={styles.actionCard}>
               <View style={styles.actionHeader}>
                 <Text style={styles.actionTitle}>{action.title}</Text>
-                <View style={[
-                  styles.priorityBadge,
-                  {
-                    backgroundColor: action.priority === 'high' ? '#FEE2E2' :
-                                   action.priority === 'medium' ? '#FEF3C7' : '#F0FDF4'
-                  }
-                ]}>
-                  <Text style={[
-                    styles.priorityText,
+                <View
+                  style={[
+                    styles.priorityBadge,
                     {
-                      color: action.priority === 'high' ? '#991B1B' :
-                             action.priority === 'medium' ? '#92400E' : '#166534'
-                    }
-                  ]}>
+                      backgroundColor:
+                        action.priority === "high"
+                          ? "#FEE2E2"
+                          : action.priority === "medium"
+                            ? "#FEF3C7"
+                            : "#F0FDF4",
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.priorityText,
+                      {
+                        color:
+                          action.priority === "high"
+                            ? "#991B1B"
+                            : action.priority === "medium"
+                              ? "#92400E"
+                              : "#166534",
+                      },
+                    ]}
+                  >
                     {action.priority}
                   </Text>
                 </View>
@@ -309,7 +376,7 @@ export default function AdminKPIScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
   },
   content: {
     flex: 1,
@@ -320,17 +387,17 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   periodSelector: {
-    flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    flexDirection: "row",
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 4,
     marginBottom: 24,
@@ -340,31 +407,31 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
   },
   periodButtonActive: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   periodText: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    color: '#6B7280',
+    fontWeight: "600" as const,
+    color: "#6B7280",
   },
   periodTextActive: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
   },
   summaryGrid: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     marginBottom: 32,
   },
   summaryCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     padding: 12,
     borderRadius: 8,
-    alignItems: 'center',
-    shadowColor: '#000',
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -372,57 +439,57 @@ const styles = StyleSheet.create({
   },
   summaryValue: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 4,
   },
   summaryLabel: {
     fontSize: 10,
-    color: '#6B7280',
-    textAlign: 'center' as const,
+    color: "#6B7280",
+    textAlign: "center" as const,
   },
   section: {
     marginBottom: 32,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginBottom: 16,
   },
   kpiGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   kpiCard: {
     flex: 1,
-    minWidth: '45%',
-    backgroundColor: '#FFFFFF',
+    minWidth: "45%",
+    backgroundColor: "#FFFFFF",
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   kpiHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
     marginBottom: 12,
   },
   kpiInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     flex: 1,
   },
   kpiName: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     flex: 1,
   },
   statusIndicator: {
@@ -431,9 +498,9 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   kpiMetrics: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
     marginBottom: 12,
   },
   kpiValue: {
@@ -441,73 +508,73 @@ const styles = StyleSheet.create({
   },
   currentValue: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 2,
   },
   targetValue: {
     fontSize: 10,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   kpiChange: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   changeText: {
     fontSize: 12,
-    fontWeight: '600' as const,
+    fontWeight: "600" as const,
   },
   progressBar: {
     height: 4,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: "#E5E7EB",
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   progressFill: {
-    height: '100%',
+    height: "100%",
   },
   trendCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   trendHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 16,
   },
   trendTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
   },
   chartPlaceholder: {
     height: 150,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: "#F9FAFB",
     borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   chartPlaceholderText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   deptCard: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
     padding: 16,
     borderRadius: 12,
     marginBottom: 8,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -518,22 +585,22 @@ const styles = StyleSheet.create({
   },
   deptName: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginBottom: 2,
   },
   deptKpis: {
     fontSize: 12,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   deptMetrics: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
     gap: 8,
   },
   deptScore: {
     fontSize: 18,
-    fontWeight: 'bold' as const,
-    color: '#003F87',
+    fontWeight: "bold" as const,
+    color: "#003F87",
   },
   deptStatus: {
     paddingHorizontal: 8,
@@ -542,30 +609,30 @@ const styles = StyleSheet.create({
   },
   deptStatusText: {
     fontSize: 10,
-    fontWeight: '600' as const,
-    textTransform: 'capitalize' as const,
+    fontWeight: "600" as const,
+    textTransform: "capitalize" as const,
   },
   actionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   actionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   actionTitle: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     flex: 1,
   },
   priorityBadge: {
@@ -575,17 +642,17 @@ const styles = StyleSheet.create({
   },
   priorityText: {
     fontSize: 10,
-    fontWeight: '600' as const,
-    textTransform: 'uppercase' as const,
+    fontWeight: "600" as const,
+    textTransform: "uppercase" as const,
   },
   actionDescription: {
     fontSize: 14,
-    color: '#6B7280',
+    color: "#6B7280",
     marginBottom: 8,
   },
   actionDue: {
     fontSize: 12,
-    color: '#9CA3AF',
-    fontStyle: 'italic' as const,
+    color: "#9CA3AF",
+    fontStyle: "italic" as const,
   },
 });

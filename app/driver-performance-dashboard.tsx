@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -6,8 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   TrendingUp,
   Award,
@@ -19,10 +19,10 @@ import {
   Star,
   BarChart3,
   Activity,
-} from 'lucide-react-native';
-import { useAuth } from '@/providers/AuthProvider';
+} from "lucide-react-native";
+import { useAuth } from "@/providers/AuthProvider";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 interface PerformanceMetrics {
   deliveryRate: number;
@@ -55,7 +55,9 @@ interface DailyStats {
 
 export default function DriverPerformanceDashboard() {
   const { user } = useAuth();
-  const [selectedPeriod, setSelectedPeriod] = useState<'week' | 'month' | 'quarter'>('week');
+  const [selectedPeriod, setSelectedPeriod] = useState<
+    "week" | "month" | "quarter"
+  >("week");
   const [metrics] = useState<PerformanceMetrics>({
     deliveryRate: 98.5,
     onTimeDeliveries: 94.2,
@@ -66,102 +68,150 @@ export default function DriverPerformanceDashboard() {
     safetyScore: 96.8,
     weeklyTrend: 2.3,
   });
-  
+
   const [achievements] = useState<Achievement[]>([
     {
-      id: '1',
-      title: 'Perfect Week',
-      description: '100% on-time deliveries for a week',
-      icon: '🏆',
+      id: "1",
+      title: "Perfect Week",
+      description: "100% on-time deliveries for a week",
+      icon: "🏆",
       earned: true,
-      earnedDate: '2024-01-10',
+      earnedDate: "2024-01-10",
     },
     {
-      id: '2',
-      title: 'Speed Demon',
-      description: 'Deliver 200+ packages in a day',
-      icon: '⚡',
+      id: "2",
+      title: "Speed Demon",
+      description: "Deliver 200+ packages in a day",
+      icon: "⚡",
       earned: true,
-      earnedDate: '2024-01-08',
+      earnedDate: "2024-01-08",
     },
     {
-      id: '3',
-      title: 'Fuel Saver',
-      description: 'Achieve 10+ MPG for a month',
-      icon: '⛽',
+      id: "3",
+      title: "Fuel Saver",
+      description: "Achieve 10+ MPG for a month",
+      icon: "⛽",
       earned: false,
       progress: 75,
     },
     {
-      id: '4',
-      title: 'Customer Favorite',
-      description: 'Maintain 4.9+ rating for 30 days',
-      icon: '⭐',
+      id: "4",
+      title: "Customer Favorite",
+      description: "Maintain 4.9+ rating for 30 days",
+      icon: "⭐",
       earned: false,
       progress: 60,
     },
   ]);
 
   const [dailyStats] = useState<DailyStats[]>([
-    { date: '2024-01-15', deliveries: 45, miles: 142, fuelUsed: 17.3, onTimeRate: 96 },
-    { date: '2024-01-14', deliveries: 52, miles: 158, fuelUsed: 19.2, onTimeRate: 94 },
-    { date: '2024-01-13', deliveries: 38, miles: 128, fuelUsed: 15.6, onTimeRate: 98 },
-    { date: '2024-01-12', deliveries: 47, miles: 145, fuelUsed: 17.8, onTimeRate: 92 },
-    { date: '2024-01-11', deliveries: 41, miles: 135, fuelUsed: 16.4, onTimeRate: 95 },
-    { date: '2024-01-10', deliveries: 49, miles: 152, fuelUsed: 18.5, onTimeRate: 100 },
-    { date: '2024-01-09', deliveries: 44, miles: 139, fuelUsed: 16.9, onTimeRate: 93 },
+    {
+      date: "2024-01-15",
+      deliveries: 45,
+      miles: 142,
+      fuelUsed: 17.3,
+      onTimeRate: 96,
+    },
+    {
+      date: "2024-01-14",
+      deliveries: 52,
+      miles: 158,
+      fuelUsed: 19.2,
+      onTimeRate: 94,
+    },
+    {
+      date: "2024-01-13",
+      deliveries: 38,
+      miles: 128,
+      fuelUsed: 15.6,
+      onTimeRate: 98,
+    },
+    {
+      date: "2024-01-12",
+      deliveries: 47,
+      miles: 145,
+      fuelUsed: 17.8,
+      onTimeRate: 92,
+    },
+    {
+      date: "2024-01-11",
+      deliveries: 41,
+      miles: 135,
+      fuelUsed: 16.4,
+      onTimeRate: 95,
+    },
+    {
+      date: "2024-01-10",
+      deliveries: 49,
+      miles: 152,
+      fuelUsed: 18.5,
+      onTimeRate: 100,
+    },
+    {
+      date: "2024-01-09",
+      deliveries: 44,
+      miles: 139,
+      fuelUsed: 16.9,
+      onTimeRate: 93,
+    },
   ]);
 
   const getPerformanceColor = (value: number, threshold: number) => {
-    if (value >= threshold) return '#4CAF50';
-    if (value >= threshold * 0.8) return '#FF9800';
-    return '#F44336';
+    if (value >= threshold) return "#4CAF50";
+    if (value >= threshold * 0.8) return "#FF9800";
+    return "#F44336";
   };
 
   const getGradeFromScore = (score: number) => {
-    if (score >= 95) return 'A+';
-    if (score >= 90) return 'A';
-    if (score >= 85) return 'B+';
-    if (score >= 80) return 'B';
-    if (score >= 75) return 'C+';
-    if (score >= 70) return 'C';
-    return 'D';
+    if (score >= 95) return "A+";
+    if (score >= 90) return "A";
+    if (score >= 85) return "B+";
+    if (score >= 80) return "B";
+    if (score >= 75) return "C+";
+    if (score >= 70) return "C";
+    return "D";
   };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <View>
             <Text style={styles.headerTitle}>Performance Dashboard</Text>
-            <Text style={styles.headerSubtitle}>Welcome back, {user?.name || 'Driver'}!</Text>
+            <Text style={styles.headerSubtitle}>
+              Welcome back, {user?.name || "Driver"}!
+            </Text>
           </View>
           <View style={styles.overallGrade}>
-            <Text style={styles.gradeText}>{getGradeFromScore(metrics.deliveryRate)}</Text>
+            <Text style={styles.gradeText}>
+              {getGradeFromScore(metrics.deliveryRate)}
+            </Text>
             <Text style={styles.gradeLabel}>Overall</Text>
           </View>
         </View>
 
         {/* Period Selector */}
         <View style={styles.periodSelector}>
-          {(['week', 'month', 'quarter'] as const).map((period) => (
+          {(["week", "month", "quarter"] as const).map((period) => (
             <TouchableOpacity
               key={period}
               style={[
                 styles.periodButton,
-                selectedPeriod === period && styles.periodButtonActive
+                selectedPeriod === period && styles.periodButtonActive,
               ]}
               onPress={() => setSelectedPeriod(period)}
             >
-              <Text style={[
-                styles.periodButtonText,
-                selectedPeriod === period && styles.periodButtonTextActive
-              ]}>
+              <Text
+                style={[
+                  styles.periodButtonText,
+                  selectedPeriod === period && styles.periodButtonTextActive,
+                ]}
+              >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
               </Text>
             </TouchableOpacity>
@@ -185,18 +235,27 @@ export default function DriverPerformanceDashboard() {
           <View style={styles.metricCard}>
             <View style={styles.metricHeader}>
               <Clock size={24} color="#003F87" />
-              <Text style={styles.metricValue}>{metrics.onTimeDeliveries}%</Text>
+              <Text style={styles.metricValue}>
+                {metrics.onTimeDeliveries}%
+              </Text>
             </View>
             <Text style={styles.metricLabel}>On-Time</Text>
             <View style={styles.progressBar}>
-              <View style={[styles.progressFill, { width: `${metrics.onTimeDeliveries}%` }]} />
+              <View
+                style={[
+                  styles.progressFill,
+                  { width: `${metrics.onTimeDeliveries}%` },
+                ]}
+              />
             </View>
           </View>
 
           <View style={styles.metricCard}>
             <View style={styles.metricHeader}>
               <Star size={24} color="#003F87" />
-              <Text style={styles.metricValue}>{metrics.customerSatisfaction}</Text>
+              <Text style={styles.metricValue}>
+                {metrics.customerSatisfaction}
+              </Text>
             </View>
             <Text style={styles.metricLabel}>Rating</Text>
             <View style={styles.starsContainer}>
@@ -204,8 +263,16 @@ export default function DriverPerformanceDashboard() {
                 <Star
                   key={star}
                   size={12}
-                  color={star <= Math.floor(metrics.customerSatisfaction) ? '#FFD700' : '#E0E0E0'}
-                  fill={star <= Math.floor(metrics.customerSatisfaction) ? '#FFD700' : 'transparent'}
+                  color={
+                    star <= Math.floor(metrics.customerSatisfaction)
+                      ? "#FFD700"
+                      : "#E0E0E0"
+                  }
+                  fill={
+                    star <= Math.floor(metrics.customerSatisfaction)
+                      ? "#FFD700"
+                      : "transparent"
+                  }
                 />
               ))}
             </View>
@@ -217,8 +284,13 @@ export default function DriverPerformanceDashboard() {
               <Text style={styles.metricValue}>{metrics.fuelEfficiency}</Text>
             </View>
             <Text style={styles.metricLabel}>MPG</Text>
-            <Text style={[styles.efficiencyText, { color: getPerformanceColor(metrics.fuelEfficiency, 8) }]}>
-              {metrics.fuelEfficiency >= 8 ? 'Excellent' : 'Good'}
+            <Text
+              style={[
+                styles.efficiencyText,
+                { color: getPerformanceColor(metrics.fuelEfficiency, 8) },
+              ]}
+            >
+              {metrics.fuelEfficiency >= 8 ? "Excellent" : "Good"}
             </Text>
           </View>
         </View>
@@ -260,8 +332,11 @@ export default function DriverPerformanceDashboard() {
                       styles.barFill,
                       {
                         height: (day.deliveries / 60) * 100,
-                        backgroundColor: getPerformanceColor(day.onTimeRate, 90),
-                      }
+                        backgroundColor: getPerformanceColor(
+                          day.onTimeRate,
+                          90,
+                        ),
+                      },
                     ]}
                   />
                   <Text style={styles.barValue}>{day.deliveries}</Text>
@@ -280,14 +355,21 @@ export default function DriverPerformanceDashboard() {
           </View>
           <View style={styles.achievementsList}>
             {achievements.map((achievement) => (
-              <View key={achievement.id} style={[
-                styles.achievementItem,
-                achievement.earned && styles.achievementEarned
-              ]}>
+              <View
+                key={achievement.id}
+                style={[
+                  styles.achievementItem,
+                  achievement.earned && styles.achievementEarned,
+                ]}
+              >
                 <Text style={styles.achievementIcon}>{achievement.icon}</Text>
                 <View style={styles.achievementInfo}>
-                  <Text style={styles.achievementTitle}>{achievement.title}</Text>
-                  <Text style={styles.achievementDescription}>{achievement.description}</Text>
+                  <Text style={styles.achievementTitle}>
+                    {achievement.title}
+                  </Text>
+                  <Text style={styles.achievementDescription}>
+                    {achievement.description}
+                  </Text>
                   {achievement.earned ? (
                     <Text style={styles.achievementDate}>
                       Earned: {formatDate(achievement.earnedDate!)}
@@ -295,12 +377,16 @@ export default function DriverPerformanceDashboard() {
                   ) : (
                     <View style={styles.achievementProgress}>
                       <View style={styles.progressBarSmall}>
-                        <View style={[
-                          styles.progressFillSmall,
-                          { width: `${achievement.progress}%` }
-                        ]} />
+                        <View
+                          style={[
+                            styles.progressFillSmall,
+                            { width: `${achievement.progress}%` },
+                          ]}
+                        />
                       </View>
-                      <Text style={styles.progressText}>{achievement.progress}%</Text>
+                      <Text style={styles.progressText}>
+                        {achievement.progress}%
+                      </Text>
                     </View>
                   )}
                 </View>
@@ -319,11 +405,16 @@ export default function DriverPerformanceDashboard() {
                 <Text style={styles.goalTarget}>Target: 95%</Text>
               </View>
               <View style={styles.goalProgress}>
-                <Text style={[styles.goalValue, { color: getPerformanceColor(metrics.deliveryRate, 95) }]}>
+                <Text
+                  style={[
+                    styles.goalValue,
+                    { color: getPerformanceColor(metrics.deliveryRate, 95) },
+                  ]}
+                >
                   {metrics.deliveryRate}%
                 </Text>
                 <Text style={styles.goalStatus}>
-                  {metrics.deliveryRate >= 95 ? '✅ Met' : '⏳ In Progress'}
+                  {metrics.deliveryRate >= 95 ? "✅ Met" : "⏳ In Progress"}
                 </Text>
               </View>
             </View>
@@ -334,11 +425,23 @@ export default function DriverPerformanceDashboard() {
                 <Text style={styles.goalTarget}>Target: 4.5+</Text>
               </View>
               <View style={styles.goalProgress}>
-                <Text style={[styles.goalValue, { color: getPerformanceColor(metrics.customerSatisfaction * 20, 90) }]}>
+                <Text
+                  style={[
+                    styles.goalValue,
+                    {
+                      color: getPerformanceColor(
+                        metrics.customerSatisfaction * 20,
+                        90,
+                      ),
+                    },
+                  ]}
+                >
                   {metrics.customerSatisfaction}
                 </Text>
                 <Text style={styles.goalStatus}>
-                  {metrics.customerSatisfaction >= 4.5 ? '✅ Met' : '⏳ In Progress'}
+                  {metrics.customerSatisfaction >= 4.5
+                    ? "✅ Met"
+                    : "⏳ In Progress"}
                 </Text>
               </View>
             </View>
@@ -349,11 +452,16 @@ export default function DriverPerformanceDashboard() {
                 <Text style={styles.goalTarget}>Target: 8+ MPG</Text>
               </View>
               <View style={styles.goalProgress}>
-                <Text style={[styles.goalValue, { color: getPerformanceColor(metrics.fuelEfficiency, 8) }]}>
+                <Text
+                  style={[
+                    styles.goalValue,
+                    { color: getPerformanceColor(metrics.fuelEfficiency, 8) },
+                  ]}
+                >
                   {metrics.fuelEfficiency}
                 </Text>
                 <Text style={styles.goalStatus}>
-                  {metrics.fuelEfficiency >= 8 ? '✅ Met' : '⏳ In Progress'}
+                  {metrics.fuelEfficiency >= 8 ? "✅ Met" : "⏳ In Progress"}
                 </Text>
               </View>
             </View>
@@ -367,50 +475,50 @@ export default function DriverPerformanceDashboard() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   scrollContent: {
     paddingBottom: 20,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   headerTitle: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   overallGrade: {
-    alignItems: 'center',
-    backgroundColor: '#E8F1FF',
+    alignItems: "center",
+    backgroundColor: "#E8F1FF",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 12,
   },
   gradeText: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
   },
   gradeLabel: {
     fontSize: 12,
-    color: '#003F87',
+    color: "#003F87",
     marginTop: 2,
   },
   periodSelector: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginTop: 20,
     borderRadius: 12,
@@ -419,89 +527,89 @@ const styles = StyleSheet.create({
   periodButton: {
     flex: 1,
     paddingVertical: 8,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 8,
   },
   periodButtonActive: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   periodButtonText: {
     fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   periodButtonTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   metricsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     padding: 20,
     gap: 12,
   },
   metricCard: {
     width: (width - 52) / 2,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
   },
   metricHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   metricValue: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   metricLabel: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 8,
   },
   trendContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   trendText: {
     fontSize: 12,
-    color: '#4CAF50',
-    fontWeight: '500',
+    color: "#4CAF50",
+    fontWeight: "500",
   },
   progressBar: {
     height: 4,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: "#e0e0e0",
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   progressFill: {
-    height: '100%',
-    backgroundColor: '#4CAF50',
+    height: "100%",
+    backgroundColor: "#4CAF50",
     borderRadius: 2,
   },
   starsContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 2,
   },
   efficiencyText: {
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   summaryCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -509,54 +617,54 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   summaryGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
   },
   summaryItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   summaryValue: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginTop: 8,
   },
   summaryLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   chartCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
   },
   cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 16,
   },
   chartContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
     height: 120,
     paddingHorizontal: 10,
   },
   chartBar: {
-    alignItems: 'center',
+    alignItems: "center",
     marginHorizontal: 8,
     width: 40,
   },
@@ -567,21 +675,21 @@ const styles = StyleSheet.create({
   },
   barValue: {
     fontSize: 12,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 4,
   },
   barLabel: {
     fontSize: 10,
-    color: '#666',
+    color: "#666",
   },
   achievementsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -591,17 +699,17 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   achievementItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     padding: 12,
     borderRadius: 8,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
     gap: 12,
   },
   achievementEarned: {
-    backgroundColor: '#E8F5E8',
+    backgroundColor: "#E8F5E8",
     borderWidth: 1,
-    borderColor: '#4CAF50',
+    borderColor: "#4CAF50",
   },
   achievementIcon: {
     fontSize: 24,
@@ -611,49 +719,49 @@ const styles = StyleSheet.create({
   },
   achievementTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   achievementDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 2,
   },
   achievementDate: {
     fontSize: 12,
-    color: '#4CAF50',
+    color: "#4CAF50",
     marginTop: 4,
   },
   achievementProgress: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: 8,
     gap: 8,
   },
   progressBarSmall: {
     flex: 1,
     height: 4,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: "#e0e0e0",
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   progressFillSmall: {
-    height: '100%',
-    backgroundColor: '#003F87',
+    height: "100%",
+    backgroundColor: "#003F87",
     borderRadius: 2,
   },
   progressText: {
     fontSize: 12,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   goalsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -663,36 +771,36 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   goalItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: "#f0f0f0",
   },
   goalInfo: {
     flex: 1,
   },
   goalTitle: {
     fontSize: 16,
-    fontWeight: '500',
-    color: '#333',
+    fontWeight: "500",
+    color: "#333",
   },
   goalTarget: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 2,
   },
   goalProgress: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
   },
   goalValue: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   goalStatus: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 2,
   },
 });

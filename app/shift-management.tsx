@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,22 +7,29 @@ import {
   TouchableOpacity,
   Alert,
   Switch,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Clock, Play, Pause, Square, Coffee, AlertTriangle } from 'lucide-react-native';
-import { useStorage } from '@/providers/StorageProvider';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  Clock,
+  Play,
+  Pause,
+  Square,
+  Coffee,
+  AlertTriangle,
+} from "lucide-react-native";
+import { useStorage } from "@/providers/StorageProvider";
 
 interface ShiftData {
   id: string;
   startTime: Date;
   endTime?: Date;
-  breaks: Array<{
+  breaks: {
     id: string;
     startTime: Date;
     endTime?: Date;
-    type: 'lunch' | 'break' | 'emergency';
-  }>;
-  status: 'active' | 'on_break' | 'completed';
+    type: "lunch" | "break" | "emergency";
+  }[];
+  status: "active" | "on_break" | "completed";
   totalHours: number;
   overtimeHours: number;
 }
@@ -45,7 +52,7 @@ export default function ShiftManagementScreen() {
 
   const loadCurrentShift = async () => {
     try {
-      const shiftData = await getItem('current_shift');
+      const shiftData = await getItem("current_shift");
       if (shiftData) {
         const shift = JSON.parse(shiftData);
         shift.startTime = new Date(shift.startTime);
@@ -56,10 +63,10 @@ export default function ShiftManagementScreen() {
           endTime: b.endTime ? new Date(b.endTime) : undefined,
         }));
         setCurrentShift(shift);
-        setIsOnBreak(shift.status === 'on_break');
+        setIsOnBreak(shift.status === "on_break");
       }
     } catch (error) {
-      console.error('Failed to load shift data:', error);
+      console.error("Failed to load shift data:", error);
     }
   };
 
@@ -68,58 +75,58 @@ export default function ShiftManagementScreen() {
       id: Date.now().toString(),
       startTime: new Date(),
       breaks: [],
-      status: 'active',
+      status: "active",
       totalHours: 0,
       overtimeHours: 0,
     };
 
     setCurrentShift(newShift);
-    await setItem('current_shift', JSON.stringify(newShift));
-    console.log('✅ Shift started');
+    await setItem("current_shift", JSON.stringify(newShift));
+    console.log("✅ Shift started");
   };
 
   const endShift = async () => {
     if (!currentShift) return;
 
-    Alert.alert(
-      'End Shift',
-      'Are you sure you want to end your shift?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'End Shift',
-          style: 'destructive',
-          onPress: async () => {
-            const endTime = new Date();
-            const totalHours = (endTime.getTime() - currentShift.startTime.getTime()) / (1000 * 60 * 60);
-            const overtimeHours = Math.max(0, totalHours - 8);
+    Alert.alert("End Shift", "Are you sure you want to end your shift?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "End Shift",
+        style: "destructive",
+        onPress: async () => {
+          const endTime = new Date();
+          const totalHours =
+            (endTime.getTime() - currentShift.startTime.getTime()) /
+            (1000 * 60 * 60);
+          const overtimeHours = Math.max(0, totalHours - 8);
 
-            const completedShift = {
-              ...currentShift,
-              endTime,
-              status: 'completed' as const,
-              totalHours,
-              overtimeHours,
-            };
+          const completedShift = {
+            ...currentShift,
+            endTime,
+            status: "completed" as const,
+            totalHours,
+            overtimeHours,
+          };
 
-            // Save to shift history
-            const history = await getItem('shift_history');
-            const shiftHistory = history ? JSON.parse(history) : [];
-            shiftHistory.push(completedShift);
-            await setItem('shift_history', JSON.stringify(shiftHistory));
+          // Save to shift history
+          const history = await getItem("shift_history");
+          const shiftHistory = history ? JSON.parse(history) : [];
+          shiftHistory.push(completedShift);
+          await setItem("shift_history", JSON.stringify(shiftHistory));
 
-            // Clear current shift
-            await setItem('current_shift', '');
-            setCurrentShift(null);
-            setIsOnBreak(false);
-            console.log('✅ Shift ended');
-          },
+          // Clear current shift
+          await setItem("current_shift", "");
+          setCurrentShift(null);
+          setIsOnBreak(false);
+          console.log("✅ Shift ended");
         },
-      ]
-    );
+      },
+    ]);
   };
 
-  const startBreak = async (type: 'lunch' | 'break' | 'emergency' = 'break') => {
+  const startBreak = async (
+    type: "lunch" | "break" | "emergency" = "break",
+  ) => {
     if (!currentShift) return;
 
     const newBreak = {
@@ -131,19 +138,19 @@ export default function ShiftManagementScreen() {
     const updatedShift = {
       ...currentShift,
       breaks: [...currentShift.breaks, newBreak],
-      status: 'on_break' as const,
+      status: "on_break" as const,
     };
 
     setCurrentShift(updatedShift);
     setIsOnBreak(true);
-    await setItem('current_shift', JSON.stringify(updatedShift));
+    await setItem("current_shift", JSON.stringify(updatedShift));
     console.log(`✅ ${type} break started`);
   };
 
   const endBreak = async () => {
     if (!currentShift || !isOnBreak) return;
 
-    const currentBreakIndex = currentShift.breaks.findIndex(b => !b.endTime);
+    const currentBreakIndex = currentShift.breaks.findIndex((b) => !b.endTime);
     if (currentBreakIndex === -1) return;
 
     const updatedBreaks = [...currentShift.breaks];
@@ -155,17 +162,17 @@ export default function ShiftManagementScreen() {
     const updatedShift = {
       ...currentShift,
       breaks: updatedBreaks,
-      status: 'active' as const,
+      status: "active" as const,
     };
 
     setCurrentShift(updatedShift);
     setIsOnBreak(false);
-    await setItem('current_shift', JSON.stringify(updatedShift));
-    console.log('✅ Break ended');
+    await setItem("current_shift", JSON.stringify(updatedShift));
+    console.log("✅ Break ended");
   };
 
   const formatTime = (date: Date) => {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
   const formatDuration = (startTime: Date, endTime?: Date) => {
@@ -177,7 +184,7 @@ export default function ShiftManagementScreen() {
   };
 
   const getCurrentBreak = () => {
-    return currentShift?.breaks.find(b => !b.endTime);
+    return currentShift?.breaks.find((b) => !b.endTime);
   };
 
   return (
@@ -188,7 +195,7 @@ export default function ShiftManagementScreen() {
           <View style={styles.statusHeader}>
             <Clock size={24} color="#003F87" />
             <Text style={styles.statusTitle}>
-              {currentShift ? 'Shift Active' : 'No Active Shift'}
+              {currentShift ? "Shift Active" : "No Active Shift"}
             </Text>
           </View>
 
@@ -206,7 +213,9 @@ export default function ShiftManagementScreen() {
                     On {getCurrentBreak()?.type} break
                   </Text>
                   <Text style={styles.breakDuration}>
-                    Break duration: {getCurrentBreak() && formatDuration(getCurrentBreak()!.startTime)}
+                    Break duration:{" "}
+                    {getCurrentBreak() &&
+                      formatDuration(getCurrentBreak()!.startTime)}
                   </Text>
                 </View>
               )}
@@ -231,15 +240,15 @@ export default function ShiftManagementScreen() {
                 <>
                   <TouchableOpacity
                     style={styles.breakButton}
-                    onPress={() => startBreak('break')}
+                    onPress={() => startBreak("break")}
                   >
                     <Pause size={20} color="#fff" />
                     <Text style={styles.breakButtonText}>Take Break</Text>
                   </TouchableOpacity>
-                  
+
                   <TouchableOpacity
                     style={styles.lunchButton}
-                    onPress={() => startBreak('lunch')}
+                    onPress={() => startBreak("lunch")}
                   >
                     <Coffee size={20} color="#fff" />
                     <Text style={styles.lunchButtonText}>Lunch Break</Text>
@@ -257,7 +266,7 @@ export default function ShiftManagementScreen() {
 
               <TouchableOpacity
                 style={styles.emergencyButton}
-                onPress={() => startBreak('emergency')}
+                onPress={() => startBreak("emergency")}
               >
                 <AlertTriangle size={20} color="#fff" />
                 <Text style={styles.emergencyButtonText}>Emergency Break</Text>
@@ -279,7 +288,8 @@ export default function ShiftManagementScreen() {
               <View key={breakItem.id} style={styles.breakHistoryItem}>
                 <View style={styles.breakHistoryHeader}>
                   <Text style={styles.breakType}>
-                    {breakItem.type.charAt(0).toUpperCase() + breakItem.type.slice(1)}
+                    {breakItem.type.charAt(0).toUpperCase() +
+                      breakItem.type.slice(1)}
                   </Text>
                   <Text style={styles.breakTime}>
                     {formatTime(breakItem.startTime)}
@@ -287,7 +297,8 @@ export default function ShiftManagementScreen() {
                   </Text>
                 </View>
                 <Text style={styles.breakDurationText}>
-                  Duration: {formatDuration(breakItem.startTime, breakItem.endTime)}
+                  Duration:{" "}
+                  {formatDuration(breakItem.startTime, breakItem.endTime)}
                 </Text>
               </View>
             ))}
@@ -304,7 +315,7 @@ export default function ShiftManagementScreen() {
             <Switch
               value={autoBreakReminder}
               onValueChange={setAutoBreakReminder}
-              trackColor={{ false: '#ccc', true: '#003F87' }}
+              trackColor={{ false: "#ccc", true: "#003F87" }}
             />
           </View>
         </View>
@@ -316,32 +327,32 @@ export default function ShiftManagementScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   content: {
     flex: 1,
     padding: 16,
   },
   statusCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 20,
     marginBottom: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   statusHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 16,
   },
   statusTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginLeft: 12,
   },
   shiftInfo: {
@@ -349,130 +360,130 @@ const styles = StyleSheet.create({
   },
   shiftTime: {
     fontSize: 16,
-    color: '#333',
+    color: "#333",
   },
   shiftDuration: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
   },
   breakInfo: {
-    backgroundColor: '#FFF3CD',
+    backgroundColor: "#FFF3CD",
     padding: 12,
     borderRadius: 8,
     marginTop: 12,
   },
   breakText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#856404',
+    fontWeight: "600",
+    color: "#856404",
   },
   breakDuration: {
     fontSize: 14,
-    color: '#856404',
+    color: "#856404",
     marginTop: 4,
   },
   noShiftText: {
     fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   actionSection: {
     marginBottom: 24,
   },
   startButton: {
-    backgroundColor: '#28A745',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#28A745",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 16,
     borderRadius: 12,
     gap: 8,
   },
   startButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   shiftActions: {
     gap: 12,
   },
   breakButton: {
-    backgroundColor: '#FFC107',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#FFC107",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 14,
     borderRadius: 12,
     gap: 8,
   },
   breakButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   lunchButton: {
-    backgroundColor: '#17A2B8',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#17A2B8",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 14,
     borderRadius: 12,
     gap: 8,
   },
   lunchButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   resumeButton: {
-    backgroundColor: '#28A745',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#28A745",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 16,
     borderRadius: 12,
     gap: 8,
   },
   resumeButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   emergencyButton: {
-    backgroundColor: '#DC3545',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#DC3545",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 14,
     borderRadius: 12,
     gap: 8,
   },
   emergencyButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   endButton: {
-    backgroundColor: '#6C757D',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#6C757D",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 14,
     borderRadius: 12,
     gap: 8,
   },
   endButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   historySection: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 20,
     marginBottom: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -480,40 +491,40 @@ const styles = StyleSheet.create({
   },
   historyTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 16,
   },
   breakHistoryItem: {
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
     paddingBottom: 12,
     marginBottom: 12,
   },
   breakHistoryHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 4,
   },
   breakType: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   breakTime: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   breakDurationText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   settingsSection: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -521,18 +532,18 @@ const styles = StyleSheet.create({
   },
   settingsTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 16,
   },
   settingItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   settingLabel: {
     fontSize: 16,
-    color: '#333',
+    color: "#333",
     flex: 1,
   },
 });

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-10-08T19:48:14.685Z",
+  "duration": 0,
+  "phase": "FAILED",
+  "status": "FAILED",
+  "services": {},
+  "errors": [
+    "Pre-deployment checks failed: 60.0% passed (minimum 80% required)",
+    "Rollback failed: No rollback plan available"
+  ],
+  "rollbackPlan": null
+}

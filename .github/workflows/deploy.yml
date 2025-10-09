@@ -1,0 +1,120 @@
+name: Deploy All Platforms
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    name: Test Backend Infrastructure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Start backend servers
+        run: |
+          node fixed-backend-server.js &
+          sleep 10
+      
+      - name: Test all 37 roles
+        run: node test-all-roles-comprehensive.js
+      
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: comprehensive-role-test-results.json
+
+  build-web:
+    runs-on: ubuntu-latest
+    name: Build and Deploy Web
+    needs: test-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Build web
+        run: npx expo export --platform web
+      
+      - name: Deploy to Netlify
+        uses: nwtgck/actions-netlify@v2.0
+        with:
+          publish-dir: './dist'
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "Deploy from GitHub Actions"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      
+      - name: Upload web build
+        uses: actions/upload-artifact@v3
+        with:
+          name: web-build
+          path: dist/
+
+  build-mobile:
+    runs-on: ubuntu-latest
+    name: Build Mobile Apps
+    needs: test-backend
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Setup Expo and EAS
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Build iOS
+        run: eas build --platform ios --profile production --non-interactive
+      
+      - name: Build Android
+        run: eas build --platform android --profile production --non-interactive
+      
+      - name: Comment build status
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🚀 Mobile builds completed! Check EAS dashboard for download links.'
+            })
+
+  deploy-status:
+    runs-on: ubuntu-latest
+    name: Deployment Status
+    needs: [test-backend, build-web, build-mobile]
+    if: always()
+    steps:
+      - name: Deployment Summary
+        run: |
+          echo "🎉 DEPLOYMENT SUMMARY"
+          echo "===================="
+          echo "✅ Backend Tests: ${{ needs.test-backend.result }}"
+          echo "✅ Web Deployment: ${{ needs.build-web.result }}"
+          echo "✅ Mobile Builds: ${{ needs.build-mobile.result }}"
+          echo ""
+          echo "🚀 Platform Status: Ready for Global Operations!"

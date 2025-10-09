@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,8 +7,8 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   Brain,
   TrendingUp,
@@ -22,15 +22,15 @@ import {
   BarChart3,
   PieChart,
   Calendar,
-} from 'lucide-react-native';
-import { useRoute } from '@/providers/RouteProvider';
+} from "lucide-react-native";
+import { useRoute } from "@/providers/RouteProvider";
 
 interface DeliveryInsight {
   id: string;
-  type: 'optimization' | 'prediction' | 'alert' | 'recommendation';
+  type: "optimization" | "prediction" | "alert" | "recommendation";
   title: string;
   description: string;
-  impact: 'high' | 'medium' | 'low';
+  impact: "high" | "medium" | "low";
   actionable: boolean;
   data?: any;
 }
@@ -55,9 +55,10 @@ export default function SmartDeliveryInsights() {
   const { currentRoute, stats } = useRoute();
   const [insights, setInsights] = useState<DeliveryInsight[]>([]);
   const [analytics, setAnalytics] = useState<PredictiveAnalytics | null>(null);
-  const [optimization, setOptimization] = useState<RouteOptimizationSuggestion | null>(null);
+  const [optimization, setOptimization] =
+    useState<RouteOptimizationSuggestion | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedInsightType, setSelectedInsightType] = useState<string>('all');
+  const [selectedInsightType, setSelectedInsightType] = useState<string>("all");
 
   useEffect(() => {
     generateInsights();
@@ -65,62 +66,68 @@ export default function SmartDeliveryInsights() {
 
   const generateInsights = async () => {
     setLoading(true);
-    
+
     // Simulate AI analysis
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
     const mockInsights: DeliveryInsight[] = [
       {
-        id: '1',
-        type: 'optimization',
-        title: 'Route Optimization Available',
-        description: 'Reordering stops 3-5 could save 15 minutes and reduce fuel consumption by 8%',
-        impact: 'high',
+        id: "1",
+        type: "optimization",
+        title: "Route Optimization Available",
+        description:
+          "Reordering stops 3-5 could save 15 minutes and reduce fuel consumption by 8%",
+        impact: "high",
         actionable: true,
         data: { timeSaved: 15, fuelSaved: 8 },
       },
       {
-        id: '2',
-        type: 'prediction',
-        title: 'Traffic Delay Expected',
-        description: 'Heavy traffic on Route 95 between 2-4 PM. Consider delivering stops 6-8 first.',
-        impact: 'medium',
+        id: "2",
+        type: "prediction",
+        title: "Traffic Delay Expected",
+        description:
+          "Heavy traffic on Route 95 between 2-4 PM. Consider delivering stops 6-8 first.",
+        impact: "medium",
         actionable: true,
         data: { delayMinutes: 25, affectedStops: [6, 7, 8] },
       },
       {
-        id: '3',
-        type: 'alert',
-        title: 'Weather Alert',
-        description: 'Rain expected at 3 PM. Prioritize outdoor deliveries before then.',
-        impact: 'medium',
+        id: "3",
+        type: "alert",
+        title: "Weather Alert",
+        description:
+          "Rain expected at 3 PM. Prioritize outdoor deliveries before then.",
+        impact: "medium",
         actionable: true,
-        data: { weatherType: 'rain', startTime: '15:00' },
+        data: { weatherType: "rain", startTime: "15:00" },
       },
       {
-        id: '4',
-        type: 'recommendation',
-        title: 'Customer Availability Pattern',
-        description: 'Mrs. Johnson (Stop 4) is typically available after 2 PM on weekdays.',
-        impact: 'low',
+        id: "4",
+        type: "recommendation",
+        title: "Customer Availability Pattern",
+        description:
+          "Mrs. Johnson (Stop 4) is typically available after 2 PM on weekdays.",
+        impact: "low",
         actionable: false,
-        data: { customerName: 'Mrs. Johnson', availableAfter: '14:00' },
+        data: { customerName: "Mrs. Johnson", availableAfter: "14:00" },
       },
       {
-        id: '5',
-        type: 'optimization',
-        title: 'Fuel Efficiency Tip',
-        description: 'Maintaining 45-50 mph on highway segments could improve fuel efficiency by 12%',
-        impact: 'medium',
+        id: "5",
+        type: "optimization",
+        title: "Fuel Efficiency Tip",
+        description:
+          "Maintaining 45-50 mph on highway segments could improve fuel efficiency by 12%",
+        impact: "medium",
         actionable: true,
-        data: { speedRange: '45-50 mph', efficiency: 12 },
+        data: { speedRange: "45-50 mph", efficiency: 12 },
       },
       {
-        id: '6',
-        type: 'prediction',
-        title: 'Delivery Success Probability',
-        description: 'Stop 7 has 85% success rate based on historical data and current conditions.',
-        impact: 'low',
+        id: "6",
+        type: "prediction",
+        title: "Delivery Success Probability",
+        description:
+          "Stop 7 has 85% success rate based on historical data and current conditions.",
+        impact: "low",
         actionable: false,
         data: { successRate: 85, stopNumber: 7 },
       },
@@ -139,7 +146,7 @@ export default function SmartDeliveryInsights() {
       suggestedOrder: [1, 2, 4, 3, 6, 5, 7, 8],
       timeSaved: 18,
       fuelSaved: 2.3,
-      reason: 'Minimize backtracking and avoid traffic congestion',
+      reason: "Minimize backtracking and avoid traffic congestion",
     };
 
     setInsights(mockInsights);
@@ -150,56 +157,71 @@ export default function SmartDeliveryInsights() {
 
   const getInsightIcon = (type: string) => {
     switch (type) {
-      case 'optimization': return Zap;
-      case 'prediction': return Brain;
-      case 'alert': return AlertTriangle;
-      case 'recommendation': return Target;
-      default: return Brain;
+      case "optimization":
+        return Zap;
+      case "prediction":
+        return Brain;
+      case "alert":
+        return AlertTriangle;
+      case "recommendation":
+        return Target;
+      default:
+        return Brain;
     }
   };
 
   const getInsightColor = (impact: string) => {
     switch (impact) {
-      case 'high': return '#F44336';
-      case 'medium': return '#FF9800';
-      case 'low': return '#4CAF50';
-      default: return '#666';
+      case "high":
+        return "#F44336";
+      case "medium":
+        return "#FF9800";
+      case "low":
+        return "#4CAF50";
+      default:
+        return "#666";
     }
   };
 
   const getInsightTypeColor = (type: string) => {
     switch (type) {
-      case 'optimization': return '#2196F3';
-      case 'prediction': return '#9C27B0';
-      case 'alert': return '#F44336';
-      case 'recommendation': return '#4CAF50';
-      default: return '#666';
+      case "optimization":
+        return "#2196F3";
+      case "prediction":
+        return "#9C27B0";
+      case "alert":
+        return "#F44336";
+      case "recommendation":
+        return "#4CAF50";
+      default:
+        return "#666";
     }
   };
 
   const applyOptimization = () => {
     Alert.alert(
-      'Apply Route Optimization',
+      "Apply Route Optimization",
       `This will reorder your stops to save ${optimization?.timeSaved} minutes and $${optimization?.fuelSaved.toFixed(2)} in fuel. Continue?`,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Apply',
+          text: "Apply",
           onPress: () => {
-            Alert.alert('Success', 'Route has been optimized!');
+            Alert.alert("Success", "Route has been optimized!");
           },
         },
-      ]
+      ],
     );
   };
 
-  const filteredInsights = selectedInsightType === 'all' 
-    ? insights 
-    : insights.filter(insight => insight.type === selectedInsightType);
+  const filteredInsights =
+    selectedInsightType === "all"
+      ? insights
+      : insights.filter((insight) => insight.type === selectedInsightType);
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={["bottom"]}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#003F87" />
           <Text style={styles.loadingText}>Analyzing delivery data...</Text>
@@ -210,7 +232,7 @@ export default function SmartDeliveryInsights() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={["bottom"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <View style={styles.headerIcon}>
@@ -218,7 +240,9 @@ export default function SmartDeliveryInsights() {
           </View>
           <View>
             <Text style={styles.headerTitle}>Smart Delivery Insights</Text>
-            <Text style={styles.headerSubtitle}>AI-powered delivery optimization</Text>
+            <Text style={styles.headerSubtitle}>
+              AI-powered delivery optimization
+            </Text>
           </View>
         </View>
 
@@ -229,22 +253,30 @@ export default function SmartDeliveryInsights() {
             <View style={styles.analyticsGrid}>
               <View style={styles.analyticsItem}>
                 <Clock size={20} color="#003F87" />
-                <Text style={styles.analyticsValue}>{analytics.deliveryTimeEstimate}h</Text>
+                <Text style={styles.analyticsValue}>
+                  {analytics.deliveryTimeEstimate}h
+                </Text>
                 <Text style={styles.analyticsLabel}>Est. Completion</Text>
               </View>
               <View style={styles.analyticsItem}>
                 <TrendingUp size={20} color="#003F87" />
-                <Text style={styles.analyticsValue}>{analytics.routeEfficiency}%</Text>
+                <Text style={styles.analyticsValue}>
+                  {analytics.routeEfficiency}%
+                </Text>
                 <Text style={styles.analyticsLabel}>Route Efficiency</Text>
               </View>
               <View style={styles.analyticsItem}>
                 <CheckCircle size={20} color="#003F87" />
-                <Text style={styles.analyticsValue}>{analytics.customerAvailability}%</Text>
+                <Text style={styles.analyticsValue}>
+                  {analytics.customerAvailability}%
+                </Text>
                 <Text style={styles.analyticsLabel}>Availability</Text>
               </View>
               <View style={styles.analyticsItem}>
                 <AlertTriangle size={20} color="#FF9800" />
-                <Text style={styles.analyticsValue}>{analytics.trafficImpact}min</Text>
+                <Text style={styles.analyticsValue}>
+                  {analytics.trafficImpact}min
+                </Text>
                 <Text style={styles.analyticsLabel}>Traffic Delay</Text>
               </View>
             </View>
@@ -259,14 +291,18 @@ export default function SmartDeliveryInsights() {
               <Zap size={20} color="#2196F3" />
             </View>
             <Text style={styles.optimizationReason}>{optimization.reason}</Text>
-            
+
             <View style={styles.optimizationStats}>
               <View style={styles.optimizationStat}>
-                <Text style={styles.optimizationValue}>-{optimization.timeSaved} min</Text>
+                <Text style={styles.optimizationValue}>
+                  -{optimization.timeSaved} min
+                </Text>
                 <Text style={styles.optimizationLabel}>Time Saved</Text>
               </View>
               <View style={styles.optimizationStat}>
-                <Text style={styles.optimizationValue}>${optimization.fuelSaved.toFixed(2)}</Text>
+                <Text style={styles.optimizationValue}>
+                  ${optimization.fuelSaved.toFixed(2)}
+                </Text>
                 <Text style={styles.optimizationLabel}>Fuel Saved</Text>
               </View>
             </View>
@@ -283,19 +319,28 @@ export default function SmartDeliveryInsights() {
         {/* Insight Type Filter */}
         <View style={styles.filterContainer}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {['all', 'optimization', 'prediction', 'alert', 'recommendation'].map((type) => (
+            {[
+              "all",
+              "optimization",
+              "prediction",
+              "alert",
+              "recommendation",
+            ].map((type) => (
               <TouchableOpacity
                 key={type}
                 style={[
                   styles.filterButton,
-                  selectedInsightType === type && styles.filterButtonActive
+                  selectedInsightType === type && styles.filterButtonActive,
                 ]}
                 onPress={() => setSelectedInsightType(type)}
               >
-                <Text style={[
-                  styles.filterButtonText,
-                  selectedInsightType === type && styles.filterButtonTextActive
-                ]}>
+                <Text
+                  style={[
+                    styles.filterButtonText,
+                    selectedInsightType === type &&
+                      styles.filterButtonTextActive,
+                  ]}
+                >
                   {type.charAt(0).toUpperCase() + type.slice(1)}
                 </Text>
               </TouchableOpacity>
@@ -308,36 +353,51 @@ export default function SmartDeliveryInsights() {
           <Text style={styles.sectionTitle}>
             Smart Insights ({filteredInsights.length})
           </Text>
-          
+
           {filteredInsights.map((insight) => {
             const IconComponent = getInsightIcon(insight.type);
             return (
               <View key={insight.id} style={styles.insightCard}>
                 <View style={styles.insightHeader}>
                   <View style={styles.insightIconContainer}>
-                    <IconComponent size={20} color={getInsightTypeColor(insight.type)} />
+                    <IconComponent
+                      size={20}
+                      color={getInsightTypeColor(insight.type)}
+                    />
                   </View>
                   <View style={styles.insightInfo}>
                     <Text style={styles.insightTitle}>{insight.title}</Text>
                     <View style={styles.insightMeta}>
-                      <View style={[
-                        styles.impactBadge,
-                        { backgroundColor: getInsightColor(insight.impact) }
-                      ]}>
-                        <Text style={styles.impactText}>{insight.impact.toUpperCase()}</Text>
+                      <View
+                        style={[
+                          styles.impactBadge,
+                          { backgroundColor: getInsightColor(insight.impact) },
+                        ]}
+                      >
+                        <Text style={styles.impactText}>
+                          {insight.impact.toUpperCase()}
+                        </Text>
                       </View>
-                      <View style={[
-                        styles.typeBadge,
-                        { backgroundColor: getInsightTypeColor(insight.type) }
-                      ]}>
-                        <Text style={styles.typeText}>{insight.type.toUpperCase()}</Text>
+                      <View
+                        style={[
+                          styles.typeBadge,
+                          {
+                            backgroundColor: getInsightTypeColor(insight.type),
+                          },
+                        ]}
+                      >
+                        <Text style={styles.typeText}>
+                          {insight.type.toUpperCase()}
+                        </Text>
                       </View>
                     </View>
                   </View>
                 </View>
-                
-                <Text style={styles.insightDescription}>{insight.description}</Text>
-                
+
+                <Text style={styles.insightDescription}>
+                  {insight.description}
+                </Text>
+
                 {insight.actionable && (
                   <TouchableOpacity style={styles.actionButton}>
                     <Text style={styles.actionButtonText}>Take Action</Text>
@@ -354,7 +414,7 @@ export default function SmartDeliveryInsights() {
             <Text style={styles.cardTitle}>Today&apos;s Performance</Text>
             <BarChart3 size={20} color="#003F87" />
           </View>
-          
+
           <View style={styles.metricsGrid}>
             <View style={styles.metricItem}>
               <Package size={16} color="#4CAF50" />
@@ -386,60 +446,60 @@ export default function SmartDeliveryInsights() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   scrollContent: {
     paddingBottom: 20,
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: 40,
   },
   loadingText: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginTop: 16,
   },
   loadingSubtext: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 8,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   headerIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E8F1FF',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#E8F1FF",
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: 12,
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   analyticsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     margin: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -447,88 +507,88 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   analyticsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
   },
   analyticsItem: {
-    width: '48%',
-    alignItems: 'center',
+    width: "48%",
+    alignItems: "center",
     padding: 12,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: "#f8f9fa",
     borderRadius: 8,
     marginBottom: 12,
   },
   analyticsValue: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginTop: 8,
   },
   analyticsLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   optimizationCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
     borderLeftWidth: 4,
-    borderLeftColor: '#2196F3',
+    borderLeftColor: "#2196F3",
   },
   cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 12,
   },
   optimizationReason: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 16,
     lineHeight: 20,
   },
   optimizationStats: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
     marginBottom: 20,
   },
   optimizationStat: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   optimizationValue: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2196F3',
+    fontWeight: "bold",
+    color: "#2196F3",
   },
   optimizationLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   applyButton: {
-    backgroundColor: '#2196F3',
+    backgroundColor: "#2196F3",
     paddingVertical: 12,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
   },
   applyButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   filterContainer: {
     paddingHorizontal: 20,
@@ -538,55 +598,55 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginRight: 8,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
   },
   filterButtonActive: {
-    backgroundColor: '#003F87',
-    borderColor: '#003F87',
+    backgroundColor: "#003F87",
+    borderColor: "#003F87",
   },
   filterButtonText: {
     fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   filterButtonTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   insightsContainer: {
     paddingHorizontal: 20,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   insightCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
     elevation: 2,
   },
   insightHeader: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     marginBottom: 12,
   },
   insightIconContainer: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#f8f9fa',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#f8f9fa",
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: 12,
   },
   insightInfo: {
@@ -594,12 +654,12 @@ const styles = StyleSheet.create({
   },
   insightTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 8,
   },
   insightMeta: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
   },
   impactBadge: {
@@ -609,8 +669,8 @@ const styles = StyleSheet.create({
   },
   impactText: {
     fontSize: 10,
-    color: '#fff',
-    fontWeight: 'bold',
+    color: "#fff",
+    fontWeight: "bold",
   },
   typeBadge: {
     paddingHorizontal: 8,
@@ -619,55 +679,55 @@ const styles = StyleSheet.create({
   },
   typeText: {
     fontSize: 10,
-    color: '#fff',
-    fontWeight: 'bold',
+    color: "#fff",
+    fontWeight: "bold",
   },
   insightDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
     marginBottom: 12,
   },
   actionButton: {
-    backgroundColor: '#E8F1FF',
+    backgroundColor: "#E8F1FF",
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 6,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   actionButtonText: {
-    color: '#003F87',
+    color: "#003F87",
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   metricsCard: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginTop: 20,
     borderRadius: 16,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
   },
   metricsGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
   },
   metricItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   metricValue: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginTop: 8,
   },
   metricLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
 });

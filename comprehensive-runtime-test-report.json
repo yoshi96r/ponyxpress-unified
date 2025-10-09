@@ -1,0 +1,69 @@
+{
+  "timestamp": "2025-10-08T19:39:41.669Z",
+  "totalDuration": 240067,
+  "summary": {
+    "passed": 4,
+    "failed": 5,
+    "warnings": 0,
+    "total": 9
+  },
+  "tests": [
+    {
+      "test": "Service Navigation Tests",
+      "status": "passed",
+      "message": "Completed in 30ms"
+    },
+    {
+      "test": "FairFlow AI Services",
+      "status": "passed",
+      "message": "Completed in 66ms"
+    },
+    {
+      "test": "Bulk Upload Service Tests",
+      "status": "passed",
+      "message": "Completed in 5051ms"
+    },
+    {
+      "test": "FairFlow Mobile App Tests",
+      "status": "failed",
+      "message": "Exit code 1"
+    },
+    {
+      "test": "FairFlow App Functionality",
+      "status": "passed",
+      "message": "Completed in 6524ms"
+    },
+    {
+      "test": "Jest Unit Tests",
+      "status": "failed",
+      "message": "Exit code 1"
+    },
+    {
+      "test": "FairFlow Backend Integration",
+      "status": "failed",
+      "message": "Test timeout"
+    },
+    {
+      "test": "FairFlow Backend Integration",
+      "status": "failed",
+      "message": "Exit code null"
+    },
+    {
+      "test": "FairFlow End-to-End Scenarios",
+      "status": "failed",
+      "message": "Test timeout"
+    }
+  ],
+  "platforms": {
+    "fairflow": {
+      "passed": 2,
+      "total": 6,
+      "status": "PARTIAL"
+    },
+    "ponyxpress": {
+      "passed": 1,
+      "total": 2,
+      "status": "PARTIAL"
+    }
+  }
+}

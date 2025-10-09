@@ -1,0 +1,60 @@
+# EAS Build Ignore File
+# Files and directories listed here will not be uploaded to EAS Build
+
+# Backend (not needed for mobile app builds)
+backend/
+backend/**/*
+
+# Node modules (will be reinstalled)
+node_modules/
+
+# Build outputs
+builds/
+dist/
+.expo/
+.expo-shared/
+
+# Development files
+.git/
+.github/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+
+# Scripts
+scripts/
+deploy-to-stores.sh
+test-admin-api.sh
+generate-*.py
+generate-*.html
+
+# Screenshots and assets not needed for build
+app-store-screenshots/
+ipad-screenshots/
+
+# Deployment guides
+DEPLOYMENT*.md
+RELEASE_NOTES*.md
+QUICK_START*.md
+ADMIN_CRUD*.md
+CHANGES_SUMMARY.md
+IMPLEMENTATION_CHECKLIST.md
+COMPLETE_APP_STORE_REQUIREMENTS.md
+UPLOAD_SCREENSHOTS_NOW.md
+

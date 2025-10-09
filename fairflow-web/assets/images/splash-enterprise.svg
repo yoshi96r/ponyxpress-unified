@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1242" height="2688" viewBox="0 0 1242 2688" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Gradient -->
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007AFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0056CC;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1242" height="2688" fill="url(#backgroundGradient)"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="1050" cy="400" r="80" fill="#007AFF" opacity="0.08"/>
+  <circle cx="200" cy="1800" r="60" fill="#10b981" opacity="0.08"/>
+  <circle cx="1000" cy="2000" r="100" fill="#8b5cf6" opacity="0.08"/>
+  
+  <!-- Main Logo Container -->
+  <g transform="translate(621, 1000)">
+    <!-- Logo Symbol -->
+    <g transform="translate(-120, -120)">
+      <!-- Package/Box -->
+      <rect x="40" y="40" width="80" height="80" rx="12" fill="url(#logoGradient)" filter="url(#shadow)"/>
+      
+      <!-- Truck -->
+      <rect x="140" y="80" width="70" height="40" rx="8" fill="#1e40af" filter="url(#shadow)"/>
+      <rect x="200" y="85" width="15" height="30" rx="4" fill="#1e40af"/>
+      
+      <!-- Route/Path -->
+      <rect x="60" y="160" width="120" height="8" rx="4" fill="#10b981"/>
+      <circle cx="80" r="4" cy="164" fill="#10b981"/>
+      <circle cx="160" r="4" cy="164" fill="#10b981"/>
+      
+      <!-- Connecting Lines -->
+      <line x1="80" y1="120" x2="140" y2="100" stroke="#64748b" stroke-width="2" opacity="0.5"/>
+      <line x1="175" y1="120" x2="120" y2="160" stroke="#64748b" stroke-width="2" opacity="0.5"/>
+    </g>
+  </g>
+  
+  <!-- Brand Name -->
+  <text x="621" y="1200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="700" fill="#007AFF">FairFlow</text>
+  
+  <!-- Tagline -->
+  <text x="621" y="1260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="500" fill="#475569">Complete Logistics Ecosystem</text>
+  
+  <!-- Feature List -->
+  <g transform="translate(621, 1320)">
+    <!-- Warehouse Operations -->
+    <g transform="translate(-150, 0)">
+      <circle cx="0" cy="0" r="6" fill="#007AFF"/>
+      <text x="20" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#64748b">Warehouse Operations</text>
+    </g>
+    
+    <!-- Fleet Management -->
+    <g transform="translate(-150, 50)">
+      <circle cx="0" cy="0" r="6" fill="#007AFF"/>
+      <text x="20" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#64748b">Fleet Management</text>
+    </g>
+    
+    <!-- Route Optimization -->
+    <g transform="translate(-150, 100)">
+      <circle cx="0" cy="0" r="6" fill="#007AFF"/>
+      <text x="20" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#64748b">Route Optimization</text>
+    </g>
+    
+    <!-- Returns Processing -->
+    <g transform="translate(-150, 150)">
+      <circle cx="0" cy="0" r="6" fill="#007AFF"/>
+      <text x="20" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#64748b">Returns Processing</text>
+    </g>
+  </g>
+  
+  <!-- Progress Bar -->
+  <g transform="translate(621, 1600)">
+    <rect x="-200" y="0" width="400" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="-200" y="0" width="320" height="8" rx="4" fill="#007AFF"/>
+  </g>
+  
+  <!-- Loading Text -->
+  <text x="621" y="1660" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="500" fill="#475569">Initializing Platform...</text>
+  
+  <!-- Version Info -->
+  <g transform="translate(621, 2400)">
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="#007AFF">Enterprise Edition v2.0</text>
+    <text x="0" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" fill="#94a3b8">© 2024 FairFlow Logistics</text>
+  </g>
+  
+  <!-- Additional Enterprise Elements -->
+  <!-- Security Badge -->
+  <g transform="translate(100, 2500)">
+    <rect x="0" y="0" width="120" height="40" rx="20" fill="#10b981" opacity="0.1"/>
+    <text x="60" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#10b981">SECURE</text>
+  </g>
+  
+  <!-- Enterprise Badge -->
+  <g transform="translate(1022, 2500)">
+    <rect x="0" y="0" width="120" height="40" rx="20" fill="#8b5cf6" opacity="0.1"/>
+    <text x="60" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#8b5cf6">ENTERPRISE</text>
+  </g>
+</svg>

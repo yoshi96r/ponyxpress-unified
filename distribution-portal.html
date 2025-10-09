@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pony-Xpress Logistics - Download</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .download-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .platform {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .platform:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-icon {
+            font-size: 3rem;
+            margin-right: 20px;
+        }
+        
+        .platform h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .platform p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .version-info {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .download-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        
+        .status.ready {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.building {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .credentials {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .credentials h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .cred-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .cred-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .cred-value {
+            font-family: 'Courier New', monospace;
+            background: #f1f3f4;
+            padding: 8px 12px;
+            border-radius: 4px;
+            color: #333;
+            user-select: all;
+        }
+        
+        .instructions {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .instruction-steps {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .instruction-steps ol {
+            margin-left: 20px;
+        }
+        
+        .instruction-steps li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .qr-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            color: #666;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Pony-Xpress Logistics</h1>
+            <p>Professional Logistics Management Platform</p>
+        </div>
+        
+        <div class="download-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">📱 Download App</h2>
+            
+            <!-- Android Platform -->
+            <div class="platform">
+                <div style="display: flex; align-items: center; flex: 1;">
+                    <div class="platform-icon">🤖</div>
+                    <div class="platform-info">
+                        <h3>Android</h3>
+                        <p>Direct APK installation for Android devices</p>
+                        <div class="version-info">
+                            Version 1.0.0 (7) • Size: ~65MB • Updated: Today
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="pony-xpress-logistics-v7.apk" class="download-btn" id="android-btn" download>
+                        Download APK
+                    </a>
+                    <span class="status ready" id="android-status">Ready</span>
+                </div>
+            </div>
+            
+            <!-- iOS Platform -->
+            <div class="platform">
+                <div style="display: flex; align-items: center; flex: 1;">
+                    <div class="platform-icon">🍏</div>
+                    <div class="platform-info">
+                        <h3>iOS (TestFlight)</h3>
+                        <p>Beta testing via Apple TestFlight</p>
+                        <div class="version-info">
+                            Version 1.0.0 (9) • Size: ~55MB • Updated: Today
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="pony-xpress-logistics-v9.ipa" class="download-btn" id="ios-btn" download>
+                        Download IPA
+                    </a>
+                    <span class="status ready" id="ios-status">Ready</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QR Codes Section -->
+        <div class="download-section">
+            <h3 style="text-align: center; margin-bottom: 20px;">📱 QR Code Downloads</h3>
+            <div class="qr-section">
+                <div class="qr-placeholder">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http://localhost:8000/pony-xpress-logistics-v7.apk" alt="Android QR Code" style="max-width: 180px; border-radius: 8px;">
+                    <br><small>Android APK</small>
+                </div>
+                <div class="qr-placeholder">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http://localhost:8000/pony-xpress-logistics-v9.ipa" alt="iOS QR Code" style="max-width: 180px; border-radius: 8px;">
+                    <br><small>iOS IPA</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Credentials -->
+        <div class="credentials">
+            <h3>🔐 Admin Access Credentials</h3>
+            <div class="cred-item">
+                <div class="cred-label">Username:</div>
+                <div class="cred-value">admin@ponyxpress.com</div>
+            </div>
+            <div class="cred-item">
+                <div class="cred-label">Password:</div>
+                <div class="cred-value">ReviewAccess2024!</div>
+            </div>
+            <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
+                Use these credentials to access the full admin dashboard with all logistics management features.
+            </p>
+        </div>
+        
+        <!-- Installation Instructions -->
+        <div class="instructions">
+            <h3>📋 Installation Instructions</h3>
+            
+            <h4 style="color: #333; margin: 20px 0 10px 0;">🤖 Android Installation:</h4>
+            <div class="instruction-steps">
+                <ol>
+                    <li>Download the APK file to your Android device</li>
+                    <li>Go to <strong>Settings → Security → Enable "Unknown Sources"</strong></li>
+                    <li>Open your <strong>Downloads</strong> folder</li>
+                    <li>Tap the <strong>pony-xpress-logistics.apk</strong> file</li>
+                    <li>Tap <strong>"Install"</strong> then <strong>"Open"</strong></li>
+                    <li>Launch Pony-Xpress Logistics and log in with admin credentials</li>
+                </ol>
+            </div>
+            
+            <h4 style="color: #333; margin: 20px 0 10px 0;">🍏 iOS Installation (TestFlight):</h4>
+            <div class="instruction-steps">
+                <ol>
+                    <li>Install <strong>TestFlight</strong> app from the App Store (if not already installed)</li>
+                    <li>Open the TestFlight invitation link</li>
+                    <li>Tap <strong>"Accept"</strong> to join the beta</li>
+                    <li>Tap <strong>"Install"</strong> to download the app</li>
+                    <li>Launch Pony-Xpress Logistics from your home screen</li>
+                    <li>Log in with the admin credentials provided above</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Pony-Xpress Logistics • Professional Logistics Management Platform</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                For support, contact: joshrotgersyoshi@icloud.com
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Simulate build completion (replace with actual build status checking)
+        function updateBuildStatus() {
+            // This would normally check actual build status via API
+            // For demo purposes, we'll simulate completion after 30 seconds
+            
+            setTimeout(() => {
+                // Android ready
+                document.getElementById('android-btn').disabled = false;
+                document.getElementById('android-btn').textContent = 'Download APK';
+                document.getElementById('android-btn').onclick = () => {
+                    window.open('pony-xpress-logistics-v7.apk', '_blank');
+                };
+                document.getElementById('android-status').textContent = 'Ready';
+                document.getElementById('android-status').className = 'status ready';
+            }, 30000);
+            
+            setTimeout(() => {
+                // iOS ready
+                document.getElementById('ios-btn').disabled = false;
+                document.getElementById('ios-btn').textContent = 'Join TestFlight';
+                document.getElementById('ios-btn').onclick = () => {
+                    window.open('https://testflight.apple.com/join/YOUR_TESTFLIGHT_CODE', '_blank');
+                };
+                document.getElementById('ios-status').textContent = 'Ready';
+                document.getElementById('ios-status').className = 'status ready';
+            }, 45000);
+        }
+        
+        // Start checking build status
+        updateBuildStatus();
+        
+        // Copy credentials to clipboard
+        document.querySelectorAll('.cred-value').forEach(element => {
+            element.addEventListener('click', () => {
+                navigator.clipboard.writeText(element.textContent);
+                element.style.background = '#d4edda';
+                setTimeout(() => {
+                    element.style.background = '#f1f3f4';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

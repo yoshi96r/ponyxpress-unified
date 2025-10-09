@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,12 +8,12 @@ import {
   TextInput,
   Modal,
   Dimensions,
-} from 'react-native';
-import { 
-  Package, 
-  MapPin, 
-  Clock, 
-  CheckCircle, 
+} from "react-native";
+import {
+  Package,
+  MapPin,
+  Clock,
+  CheckCircle,
   AlertCircle,
   Truck,
   Search,
@@ -21,9 +21,9 @@ import {
   Camera,
   FileText,
   Phone,
-  Navigation
-} from 'lucide-react-native';
-import { useStorage } from '@/providers/StorageProvider';
+  Navigation,
+} from "lucide-react-native";
+import { useStorage } from "@/providers/StorageProvider";
 
 interface DeliveryItem {
   id: string;
@@ -35,9 +35,15 @@ interface DeliveryItem {
     lat: number;
     lng: number;
   };
-  status: 'pending' | 'in_transit' | 'out_for_delivery' | 'delivered' | 'failed' | 'returned';
-  priority: 'standard' | 'priority' | 'express' | 'overnight';
-  packageType: 'envelope' | 'box' | 'tube' | 'irregular';
+  status:
+    | "pending"
+    | "in_transit"
+    | "out_for_delivery"
+    | "delivered"
+    | "failed"
+    | "returned";
+  priority: "standard" | "priority" | "express" | "overnight";
+  packageType: "envelope" | "box" | "tube" | "irregular";
   weight: number;
   dimensions?: {
     length: number;
@@ -68,19 +74,26 @@ interface DeliveryItem {
   };
 }
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 export default function DeliveryTrackingScreen() {
   const { getItem, setItem } = useStorage();
   const [deliveries, setDeliveries] = useState<DeliveryItem[]>([]);
-  const [filteredDeliveries, setFilteredDeliveries] = useState<DeliveryItem[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedStatus, setSelectedStatus] = useState<string>('all');
-  const [selectedPriority, setSelectedPriority] = useState<string>('all');
+  const [filteredDeliveries, setFilteredDeliveries] = useState<DeliveryItem[]>(
+    [],
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState<string>("all");
+  const [selectedPriority, setSelectedPriority] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
-  const [selectedDelivery, setSelectedDelivery] = useState<DeliveryItem | null>(null);
+  const [selectedDelivery, setSelectedDelivery] = useState<DeliveryItem | null>(
+    null,
+  );
   const [showDeliveryModal, setShowDeliveryModal] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [currentLocation, setCurrentLocation] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
 
   useEffect(() => {
     loadDeliveryData();
@@ -93,7 +106,7 @@ export default function DeliveryTrackingScreen() {
 
   const loadDeliveryData = async () => {
     try {
-      const deliveryData = await getItem('delivery_tracking');
+      const deliveryData = await getItem("delivery_tracking");
       if (deliveryData) {
         const parsedDeliveries = JSON.parse(deliveryData);
         parsedDeliveries.forEach((delivery: any) => {
@@ -105,92 +118,92 @@ export default function DeliveryTrackingScreen() {
       } else {
         const mockDeliveries = generateMockDeliveries();
         setDeliveries(mockDeliveries);
-        await setItem('delivery_tracking', JSON.stringify(mockDeliveries));
+        await setItem("delivery_tracking", JSON.stringify(mockDeliveries));
       }
     } catch (error) {
-      console.error('Failed to load delivery data:', error);
+      console.error("Failed to load delivery data:", error);
     }
   };
 
   const getCurrentLocation = () => {
     // Mock current location
-    setCurrentLocation({ lat: 40.7128, lng: -74.0060 });
+    setCurrentLocation({ lat: 40.7128, lng: -74.006 });
   };
 
   const generateMockDeliveries = (): DeliveryItem[] => [
     {
-      id: '1',
-      trackingNumber: '1Z999AA1234567890',
-      recipientName: 'John Smith',
-      recipientPhone: '+1-555-0123',
-      address: '123 Main St, New York, NY 10001',
-      coordinates: { lat: 40.7128, lng: -74.0060 },
-      status: 'out_for_delivery',
-      priority: 'standard',
-      packageType: 'box',
+      id: "1",
+      trackingNumber: "1Z999AA1234567890",
+      recipientName: "John Smith",
+      recipientPhone: "+1-555-0123",
+      address: "123 Main St, New York, NY 10001",
+      coordinates: { lat: 40.7128, lng: -74.006 },
+      status: "out_for_delivery",
+      priority: "standard",
+      packageType: "box",
       weight: 2.5,
       dimensions: { length: 12, width: 8, height: 6 },
-      specialInstructions: 'Leave at front door if no answer',
-      deliveryWindow: { start: '09:00', end: '17:00' },
+      specialInstructions: "Leave at front door if no answer",
+      deliveryWindow: { start: "09:00", end: "17:00" },
       attempts: 0,
       maxAttempts: 3,
-      estimatedDeliveryTime: '2:30 PM',
+      estimatedDeliveryTime: "2:30 PM",
     },
     {
-      id: '2',
-      trackingNumber: '1Z999AA1234567891',
-      recipientName: 'Jane Doe',
-      recipientPhone: '+1-555-0124',
-      address: '456 Oak Ave, Brooklyn, NY 11201',
+      id: "2",
+      trackingNumber: "1Z999AA1234567891",
+      recipientName: "Jane Doe",
+      recipientPhone: "+1-555-0124",
+      address: "456 Oak Ave, Brooklyn, NY 11201",
       coordinates: { lat: 40.6892, lng: -73.9442 },
-      status: 'delivered',
-      priority: 'priority',
-      packageType: 'envelope',
+      status: "delivered",
+      priority: "priority",
+      packageType: "envelope",
       weight: 0.5,
       attempts: 1,
       maxAttempts: 3,
-      estimatedDeliveryTime: '11:00 AM',
-      actualDeliveryTime: '10:45 AM',
+      estimatedDeliveryTime: "11:00 AM",
+      actualDeliveryTime: "10:45 AM",
       deliveryTime: new Date(Date.now() - 2 * 60 * 60 * 1000),
-      signature: 'J. Doe',
+      signature: "J. Doe",
       customerRating: 5,
       proofOfDelivery: {
-        signature: 'J. Doe',
+        signature: "J. Doe",
         location: { lat: 40.6892, lng: -73.9442 },
       },
     },
     {
-      id: '3',
-      trackingNumber: '1Z999AA1234567892',
-      recipientName: 'Bob Johnson',
-      address: '789 Pine St, Queens, NY 11375',
+      id: "3",
+      trackingNumber: "1Z999AA1234567892",
+      recipientName: "Bob Johnson",
+      address: "789 Pine St, Queens, NY 11375",
       coordinates: { lat: 40.7282, lng: -73.7949 },
-      status: 'failed',
-      priority: 'express',
-      packageType: 'box',
+      status: "failed",
+      priority: "express",
+      packageType: "box",
       weight: 5.0,
       dimensions: { length: 16, width: 12, height: 8 },
       attempts: 2,
       maxAttempts: 3,
-      estimatedDeliveryTime: '4:00 PM',
-      notes: 'Customer not available, will retry tomorrow',
+      estimatedDeliveryTime: "4:00 PM",
+      notes: "Customer not available, will retry tomorrow",
     },
     {
-      id: '4',
-      trackingNumber: '1Z999AA1234567893',
-      recipientName: 'Alice Wilson',
-      recipientPhone: '+1-555-0126',
-      address: '321 Elm Dr, Manhattan, NY 10016',
+      id: "4",
+      trackingNumber: "1Z999AA1234567893",
+      recipientName: "Alice Wilson",
+      recipientPhone: "+1-555-0126",
+      address: "321 Elm Dr, Manhattan, NY 10016",
       coordinates: { lat: 40.7505, lng: -73.9934 },
-      status: 'pending',
-      priority: 'overnight',
-      packageType: 'tube',
+      status: "pending",
+      priority: "overnight",
+      packageType: "tube",
       weight: 1.2,
-      deliveryWindow: { start: '08:00', end: '10:00' },
+      deliveryWindow: { start: "08:00", end: "10:00" },
       attempts: 0,
       maxAttempts: 3,
-      estimatedDeliveryTime: '9:00 AM',
-      specialInstructions: 'Signature required, business address',
+      estimatedDeliveryTime: "9:00 AM",
+      specialInstructions: "Signature required, business address",
     },
   ];
 
@@ -198,30 +211,39 @@ export default function DeliveryTrackingScreen() {
     let filtered = deliveries;
 
     if (searchQuery) {
-      filtered = filtered.filter(delivery =>
-        delivery.trackingNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        delivery.recipientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        delivery.address.toLowerCase().includes(searchQuery.toLowerCase())
+      filtered = filtered.filter(
+        (delivery) =>
+          delivery.trackingNumber
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          delivery.recipientName
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          delivery.address.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
-    if (selectedStatus !== 'all') {
-      filtered = filtered.filter(delivery => delivery.status === selectedStatus);
+    if (selectedStatus !== "all") {
+      filtered = filtered.filter(
+        (delivery) => delivery.status === selectedStatus,
+      );
     }
 
-    if (selectedPriority !== 'all') {
-      filtered = filtered.filter(delivery => delivery.priority === selectedPriority);
+    if (selectedPriority !== "all") {
+      filtered = filtered.filter(
+        (delivery) => delivery.priority === selectedPriority,
+      );
     }
 
     setFilteredDeliveries(filtered);
   };
 
   const updateDeliveryStatus = async (
-    deliveryId: string, 
-    newStatus: DeliveryItem['status'], 
-    additionalData?: Partial<DeliveryItem>
+    deliveryId: string,
+    newStatus: DeliveryItem["status"],
+    additionalData?: Partial<DeliveryItem>,
   ) => {
-    const updatedDeliveries = deliveries.map(delivery => {
+    const updatedDeliveries = deliveries.map((delivery) => {
       if (delivery.id === deliveryId) {
         const updated = {
           ...delivery,
@@ -229,13 +251,13 @@ export default function DeliveryTrackingScreen() {
           ...additionalData,
         };
 
-        if (newStatus === 'delivered') {
+        if (newStatus === "delivered") {
           updated.deliveryTime = new Date();
-          updated.actualDeliveryTime = new Date().toLocaleTimeString([], { 
-            hour: '2-digit', 
-            minute: '2-digit' 
+          updated.actualDeliveryTime = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
           });
-        } else if (newStatus === 'failed') {
+        } else if (newStatus === "failed") {
           updated.attempts = delivery.attempts + 1;
         }
 
@@ -245,58 +267,85 @@ export default function DeliveryTrackingScreen() {
     });
 
     setDeliveries(updatedDeliveries);
-    await setItem('delivery_tracking', JSON.stringify(updatedDeliveries));
+    await setItem("delivery_tracking", JSON.stringify(updatedDeliveries));
     console.log(`✅ Delivery ${deliveryId} status updated to ${newStatus}`);
   };
 
-  const calculateDistance = (coord1: { lat: number; lng: number }, coord2: { lat: number; lng: number }): number => {
+  const calculateDistance = (
+    coord1: { lat: number; lng: number },
+    coord2: { lat: number; lng: number },
+  ): number => {
     const R = 3959; // Earth's radius in miles
-    const dLat = (coord2.lat - coord1.lat) * Math.PI / 180;
-    const dLng = (coord2.lng - coord1.lng) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(coord1.lat * Math.PI / 180) * Math.cos(coord2.lat * Math.PI / 180) *
-      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const dLat = ((coord2.lat - coord1.lat) * Math.PI) / 180;
+    const dLng = ((coord2.lng - coord1.lng) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((coord1.lat * Math.PI) / 180) *
+        Math.cos((coord2.lat * Math.PI) / 180) *
+        Math.sin(dLng / 2) *
+        Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
   };
 
-  const getStatusColor = (status: DeliveryItem['status']) => {
+  const getStatusColor = (status: DeliveryItem["status"]) => {
     switch (status) {
-      case 'pending': return '#6C757D';
-      case 'in_transit': return '#17A2B8';
-      case 'out_for_delivery': return '#FFC107';
-      case 'delivered': return '#28A745';
-      case 'failed': return '#DC3545';
-      case 'returned': return '#6F42C1';
-      default: return '#6C757D';
+      case "pending":
+        return "#6C757D";
+      case "in_transit":
+        return "#17A2B8";
+      case "out_for_delivery":
+        return "#FFC107";
+      case "delivered":
+        return "#28A745";
+      case "failed":
+        return "#DC3545";
+      case "returned":
+        return "#6F42C1";
+      default:
+        return "#6C757D";
     }
   };
 
-  const getStatusIcon = (status: DeliveryItem['status']) => {
+  const getStatusIcon = (status: DeliveryItem["status"]) => {
     switch (status) {
-      case 'pending': return <Clock size={16} color={getStatusColor(status)} />;
-      case 'in_transit': return <Truck size={16} color={getStatusColor(status)} />;
-      case 'out_for_delivery': return <Navigation size={16} color={getStatusColor(status)} />;
-      case 'delivered': return <CheckCircle size={16} color={getStatusColor(status)} />;
-      case 'failed': return <AlertCircle size={16} color={getStatusColor(status)} />;
-      case 'returned': return <Package size={16} color={getStatusColor(status)} />;
-      default: return <Package size={16} color={getStatusColor(status)} />;
+      case "pending":
+        return <Clock size={16} color={getStatusColor(status)} />;
+      case "in_transit":
+        return <Truck size={16} color={getStatusColor(status)} />;
+      case "out_for_delivery":
+        return <Navigation size={16} color={getStatusColor(status)} />;
+      case "delivered":
+        return <CheckCircle size={16} color={getStatusColor(status)} />;
+      case "failed":
+        return <AlertCircle size={16} color={getStatusColor(status)} />;
+      case "returned":
+        return <Package size={16} color={getStatusColor(status)} />;
+      default:
+        return <Package size={16} color={getStatusColor(status)} />;
     }
   };
 
-  const getPriorityColor = (priority: DeliveryItem['priority']) => {
+  const getPriorityColor = (priority: DeliveryItem["priority"]) => {
     switch (priority) {
-      case 'overnight': return '#DC3545';
-      case 'express': return '#FD7E14';
-      case 'priority': return '#FFC107';
-      case 'standard': return '#28A745';
-      default: return '#6C757D';
+      case "overnight":
+        return "#DC3545";
+      case "express":
+        return "#FD7E14";
+      case "priority":
+        return "#FFC107";
+      case "standard":
+        return "#28A745";
+      default:
+        return "#6C757D";
     }
   };
 
   const renderDeliveryItem = (delivery: DeliveryItem) => {
-    const distance = currentLocation ? calculateDistance(currentLocation, delivery.coordinates) : 0;
-    
+    const distance = currentLocation
+      ? calculateDistance(currentLocation, delivery.coordinates)
+      : 0;
+
     return (
       <TouchableOpacity
         key={delivery.id}
@@ -311,41 +360,56 @@ export default function DeliveryTrackingScreen() {
             <Text style={styles.trackingNumber}>{delivery.trackingNumber}</Text>
             <Text style={styles.recipientName}>{delivery.recipientName}</Text>
           </View>
-          
+
           <View style={styles.deliveryStatus}>
             {getStatusIcon(delivery.status)}
-            <View style={[styles.priorityBadge, { backgroundColor: getPriorityColor(delivery.priority) }]}>
-              <Text style={styles.priorityText}>{delivery.priority.toUpperCase()}</Text>
+            <View
+              style={[
+                styles.priorityBadge,
+                { backgroundColor: getPriorityColor(delivery.priority) },
+              ]}
+            >
+              <Text style={styles.priorityText}>
+                {delivery.priority.toUpperCase()}
+              </Text>
             </View>
           </View>
         </View>
-        
+
         <View style={styles.deliveryDetails}>
           <View style={styles.addressRow}>
             <MapPin size={14} color="#666" />
-            <Text style={styles.address} numberOfLines={1}>{delivery.address}</Text>
+            <Text style={styles.address} numberOfLines={1}>
+              {delivery.address}
+            </Text>
             {currentLocation && (
               <Text style={styles.distance}>{distance.toFixed(1)} mi</Text>
             )}
           </View>
-          
+
           <View style={styles.timeRow}>
             <Clock size={14} color="#666" />
-            <Text style={styles.estimatedTime}>Est: {delivery.estimatedDeliveryTime}</Text>
+            <Text style={styles.estimatedTime}>
+              Est: {delivery.estimatedDeliveryTime}
+            </Text>
             {delivery.actualDeliveryTime && (
-              <Text style={styles.actualTime}>Actual: {delivery.actualDeliveryTime}</Text>
+              <Text style={styles.actualTime}>
+                Actual: {delivery.actualDeliveryTime}
+              </Text>
             )}
           </View>
-          
+
           <View style={styles.packageInfo}>
-            <Text style={styles.packageType}>{delivery.packageType.toUpperCase()}</Text>
+            <Text style={styles.packageType}>
+              {delivery.packageType.toUpperCase()}
+            </Text>
             <Text style={styles.weight}>{delivery.weight} lbs</Text>
             <Text style={styles.attempts}>
               Attempts: {delivery.attempts}/{delivery.maxAttempts}
             </Text>
           </View>
         </View>
-        
+
         {delivery.specialInstructions && (
           <View style={styles.instructionsRow}>
             <FileText size={12} color="#FFC107" />
@@ -377,7 +441,7 @@ export default function DeliveryTrackingScreen() {
               <Text style={styles.closeButtonText}>Close</Text>
             </TouchableOpacity>
           </View>
-          
+
           <ScrollView style={styles.modalContent}>
             {/* Tracking Info */}
             <View style={styles.detailSection}>
@@ -388,64 +452,76 @@ export default function DeliveryTrackingScreen() {
               <View style={styles.statusRow}>
                 {getStatusIcon(selectedDelivery.status)}
                 <Text style={styles.statusText}>
-                  {selectedDelivery.status.replace('_', ' ').toUpperCase()}
+                  {selectedDelivery.status.replace("_", " ").toUpperCase()}
                 </Text>
               </View>
               <Text style={styles.detailText}>
                 Priority: {selectedDelivery.priority.toUpperCase()}
               </Text>
             </View>
-            
+
             {/* Recipient Info */}
             <View style={styles.detailSection}>
               <Text style={styles.detailTitle}>Recipient</Text>
-              <Text style={styles.detailText}>{selectedDelivery.recipientName}</Text>
+              <Text style={styles.detailText}>
+                {selectedDelivery.recipientName}
+              </Text>
               <Text style={styles.detailText}>{selectedDelivery.address}</Text>
               {selectedDelivery.recipientPhone && (
                 <TouchableOpacity style={styles.phoneRow}>
                   <Phone size={16} color="#003F87" />
-                  <Text style={styles.phoneText}>{selectedDelivery.recipientPhone}</Text>
+                  <Text style={styles.phoneText}>
+                    {selectedDelivery.recipientPhone}
+                  </Text>
                 </TouchableOpacity>
               )}
             </View>
-            
+
             {/* Package Details */}
             <View style={styles.detailSection}>
               <Text style={styles.detailTitle}>Package Details</Text>
               <Text style={styles.detailText}>
                 Type: {selectedDelivery.packageType.toUpperCase()}
               </Text>
-              <Text style={styles.detailText}>Weight: {selectedDelivery.weight} lbs</Text>
+              <Text style={styles.detailText}>
+                Weight: {selectedDelivery.weight} lbs
+              </Text>
               {selectedDelivery.dimensions && (
                 <Text style={styles.detailText}>
-                  Dimensions: {selectedDelivery.dimensions.length}&quot; × {selectedDelivery.dimensions.width}&quot; × {selectedDelivery.dimensions.height}&quot;
+                  Dimensions: {selectedDelivery.dimensions.length}&quot; ×{" "}
+                  {selectedDelivery.dimensions.width}&quot; ×{" "}
+                  {selectedDelivery.dimensions.height}&quot;
                 </Text>
               )}
             </View>
-            
+
             {/* Delivery Window */}
             {selectedDelivery.deliveryWindow && (
               <View style={styles.detailSection}>
                 <Text style={styles.detailTitle}>Delivery Window</Text>
                 <Text style={styles.detailText}>
-                  {selectedDelivery.deliveryWindow.start} - {selectedDelivery.deliveryWindow.end}
+                  {selectedDelivery.deliveryWindow.start} -{" "}
+                  {selectedDelivery.deliveryWindow.end}
                 </Text>
               </View>
             )}
-            
+
             {/* Special Instructions */}
             {selectedDelivery.specialInstructions && (
               <View style={styles.detailSection}>
                 <Text style={styles.detailTitle}>Special Instructions</Text>
-                <Text style={styles.detailText}>{selectedDelivery.specialInstructions}</Text>
+                <Text style={styles.detailText}>
+                  {selectedDelivery.specialInstructions}
+                </Text>
               </View>
             )}
-            
+
             {/* Delivery History */}
             <View style={styles.detailSection}>
               <Text style={styles.detailTitle}>Delivery History</Text>
               <Text style={styles.detailText}>
-                Attempts: {selectedDelivery.attempts}/{selectedDelivery.maxAttempts}
+                Attempts: {selectedDelivery.attempts}/
+                {selectedDelivery.maxAttempts}
               </Text>
               {selectedDelivery.deliveryTime && (
                 <Text style={styles.detailText}>
@@ -458,21 +534,26 @@ export default function DeliveryTrackingScreen() {
                 </Text>
               )}
               {selectedDelivery.notes && (
-                <Text style={styles.detailText}>Notes: {selectedDelivery.notes}</Text>
+                <Text style={styles.detailText}>
+                  Notes: {selectedDelivery.notes}
+                </Text>
               )}
             </View>
-            
+
             {/* Action Buttons */}
             <View style={styles.actionButtons}>
-              {selectedDelivery.status === 'out_for_delivery' && (
+              {selectedDelivery.status === "out_for_delivery" && (
                 <>
                   <TouchableOpacity
-                    style={[styles.actionButton, { backgroundColor: '#28A745' }]}
+                    style={[
+                      styles.actionButton,
+                      { backgroundColor: "#28A745" },
+                    ]}
                     onPress={() => {
-                      updateDeliveryStatus(selectedDelivery.id, 'delivered', {
-                        signature: 'Digital Signature',
+                      updateDeliveryStatus(selectedDelivery.id, "delivered", {
+                        signature: "Digital Signature",
                         proofOfDelivery: {
-                          signature: 'Digital Signature',
+                          signature: "Digital Signature",
                           location: currentLocation || undefined,
                         },
                       });
@@ -482,23 +563,29 @@ export default function DeliveryTrackingScreen() {
                     <CheckCircle size={20} color="#fff" />
                     <Text style={styles.actionButtonText}>Mark Delivered</Text>
                   </TouchableOpacity>
-                  
+
                   <TouchableOpacity
-                    style={[styles.actionButton, { backgroundColor: '#FFC107' }]}
+                    style={[
+                      styles.actionButton,
+                      { backgroundColor: "#FFC107" },
+                    ]}
                     onPress={() => {
                       // Open camera for proof of delivery
-                      console.log('Opening camera for proof of delivery');
+                      console.log("Opening camera for proof of delivery");
                     }}
                   >
                     <Camera size={20} color="#fff" />
                     <Text style={styles.actionButtonText}>Take Photo</Text>
                   </TouchableOpacity>
-                  
+
                   <TouchableOpacity
-                    style={[styles.actionButton, { backgroundColor: '#DC3545' }]}
+                    style={[
+                      styles.actionButton,
+                      { backgroundColor: "#DC3545" },
+                    ]}
                     onPress={() => {
-                      updateDeliveryStatus(selectedDelivery.id, 'failed', {
-                        notes: 'Delivery attempt failed',
+                      updateDeliveryStatus(selectedDelivery.id, "failed", {
+                        notes: "Delivery attempt failed",
                       });
                       setShowDeliveryModal(false);
                     }}
@@ -508,12 +595,15 @@ export default function DeliveryTrackingScreen() {
                   </TouchableOpacity>
                 </>
               )}
-              
-              {selectedDelivery.status === 'pending' && (
+
+              {selectedDelivery.status === "pending" && (
                 <TouchableOpacity
-                  style={[styles.actionButton, { backgroundColor: '#17A2B8' }]}
+                  style={[styles.actionButton, { backgroundColor: "#17A2B8" }]}
                   onPress={() => {
-                    updateDeliveryStatus(selectedDelivery.id, 'out_for_delivery');
+                    updateDeliveryStatus(
+                      selectedDelivery.id,
+                      "out_for_delivery",
+                    );
                     setShowDeliveryModal(false);
                   }}
                 >
@@ -521,12 +611,15 @@ export default function DeliveryTrackingScreen() {
                   <Text style={styles.actionButtonText}>Start Delivery</Text>
                 </TouchableOpacity>
               )}
-              
+
               {selectedDelivery.recipientPhone && (
                 <TouchableOpacity
-                  style={[styles.actionButton, { backgroundColor: '#003F87' }]}
+                  style={[styles.actionButton, { backgroundColor: "#003F87" }]}
                   onPress={() => {
-                    console.log('Calling customer:', selectedDelivery.recipientPhone);
+                    console.log(
+                      "Calling customer:",
+                      selectedDelivery.recipientPhone,
+                    );
                   }}
                 >
                   <Phone size={20} color="#fff" />
@@ -553,7 +646,7 @@ export default function DeliveryTrackingScreen() {
             onChangeText={setSearchQuery}
           />
         </View>
-        
+
         <TouchableOpacity
           style={styles.filterButton}
           onPress={() => setShowFilters(!showFilters)}
@@ -568,46 +661,61 @@ export default function DeliveryTrackingScreen() {
           <View style={styles.filterRow}>
             <Text style={styles.filterLabel}>Status:</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {['all', 'pending', 'in_transit', 'out_for_delivery', 'delivered', 'failed', 'returned'].map(status => (
+              {[
+                "all",
+                "pending",
+                "in_transit",
+                "out_for_delivery",
+                "delivered",
+                "failed",
+                "returned",
+              ].map((status) => (
                 <TouchableOpacity
                   key={status}
                   style={[
                     styles.filterChip,
-                    selectedStatus === status && styles.filterChipActive
+                    selectedStatus === status && styles.filterChipActive,
                   ]}
                   onPress={() => setSelectedStatus(status)}
                 >
-                  <Text style={[
-                    styles.filterChipText,
-                    selectedStatus === status && styles.filterChipTextActive
-                  ]}>
-                    {status.replace('_', ' ').toUpperCase()}
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      selectedStatus === status && styles.filterChipTextActive,
+                    ]}
+                  >
+                    {status.replace("_", " ").toUpperCase()}
                   </Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
           </View>
-          
+
           <View style={styles.filterRow}>
             <Text style={styles.filterLabel}>Priority:</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {['all', 'standard', 'priority', 'express', 'overnight'].map(priority => (
-                <TouchableOpacity
-                  key={priority}
-                  style={[
-                    styles.filterChip,
-                    selectedPriority === priority && styles.filterChipActive
-                  ]}
-                  onPress={() => setSelectedPriority(priority)}
-                >
-                  <Text style={[
-                    styles.filterChipText,
-                    selectedPriority === priority && styles.filterChipTextActive
-                  ]}>
-                    {priority.toUpperCase()}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+              {["all", "standard", "priority", "express", "overnight"].map(
+                (priority) => (
+                  <TouchableOpacity
+                    key={priority}
+                    style={[
+                      styles.filterChip,
+                      selectedPriority === priority && styles.filterChipActive,
+                    ]}
+                    onPress={() => setSelectedPriority(priority)}
+                  >
+                    <Text
+                      style={[
+                        styles.filterChipText,
+                        selectedPriority === priority &&
+                          styles.filterChipTextActive,
+                      ]}
+                    >
+                      {priority.toUpperCase()}
+                    </Text>
+                  </TouchableOpacity>
+                ),
+              )}
             </ScrollView>
           </View>
         </View>
@@ -617,28 +725,31 @@ export default function DeliveryTrackingScreen() {
       <View style={styles.summaryContainer}>
         <View style={styles.summaryItem}>
           <Text style={styles.summaryNumber}>
-            {filteredDeliveries.filter(d => d.status === 'delivered').length}
+            {filteredDeliveries.filter((d) => d.status === "delivered").length}
           </Text>
           <Text style={styles.summaryLabel}>Delivered</Text>
         </View>
-        
+
         <View style={styles.summaryItem}>
           <Text style={styles.summaryNumber}>
-            {filteredDeliveries.filter(d => d.status === 'out_for_delivery').length}
+            {
+              filteredDeliveries.filter((d) => d.status === "out_for_delivery")
+                .length
+            }
           </Text>
           <Text style={styles.summaryLabel}>Out for Delivery</Text>
         </View>
-        
+
         <View style={styles.summaryItem}>
           <Text style={styles.summaryNumber}>
-            {filteredDeliveries.filter(d => d.status === 'pending').length}
+            {filteredDeliveries.filter((d) => d.status === "pending").length}
           </Text>
           <Text style={styles.summaryLabel}>Pending</Text>
         </View>
-        
+
         <View style={styles.summaryItem}>
           <Text style={styles.summaryNumber}>
-            {filteredDeliveries.filter(d => d.status === 'failed').length}
+            {filteredDeliveries.filter((d) => d.status === "failed").length}
           </Text>
           <Text style={styles.summaryLabel}>Failed</Text>
         </View>
@@ -658,21 +769,21 @@ export default function DeliveryTrackingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   searchContainer: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f8f9fa',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f8f9fa",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -687,78 +798,78 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   filterContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     paddingHorizontal: 16,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   filterRow: {
     marginBottom: 12,
   },
   filterLabel: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
     marginBottom: 8,
   },
   filterChip: {
-    backgroundColor: '#f8f9fa',
+    backgroundColor: "#f8f9fa",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
     marginRight: 8,
   },
   filterChipActive: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   filterChipText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   filterChipTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   summaryContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    backgroundColor: "#fff",
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   summaryItem: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: "center",
   },
   summaryNumber: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 4,
   },
   summaryLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   deliveryList: {
     flex: 1,
   },
   deliveryItem: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 16,
     marginVertical: 4,
     borderRadius: 8,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
   },
   deliveryHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
     marginBottom: 12,
   },
   deliveryInfo: {
@@ -766,16 +877,16 @@ const styles = StyleSheet.create({
   },
   trackingNumber: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#003F87',
+    fontWeight: "600",
+    color: "#003F87",
     marginBottom: 4,
   },
   recipientName: {
     fontSize: 14,
-    color: '#333',
+    color: "#333",
   },
   deliveryStatus: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
     gap: 8,
   },
   priorityBadge: {
@@ -785,97 +896,97 @@ const styles = StyleSheet.create({
   },
   priorityText: {
     fontSize: 10,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: "bold",
+    color: "#fff",
   },
   deliveryDetails: {
     gap: 8,
     marginBottom: 8,
   },
   addressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   address: {
     flex: 1,
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   distance: {
     fontSize: 12,
-    color: '#003F87',
-    fontWeight: '600',
+    color: "#003F87",
+    fontWeight: "600",
   },
   timeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   estimatedTime: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   actualTime: {
     fontSize: 14,
-    color: '#28A745',
-    fontWeight: '600',
+    color: "#28A745",
+    fontWeight: "600",
   },
   packageInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 16,
   },
   packageType: {
     fontSize: 12,
-    color: '#666',
-    fontWeight: '600',
+    color: "#666",
+    fontWeight: "600",
   },
   weight: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   attempts: {
     fontSize: 12,
-    color: '#FFC107',
-    fontWeight: '600',
+    color: "#FFC107",
+    fontWeight: "600",
   },
   instructionsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
-    backgroundColor: '#FFF3CD',
+    backgroundColor: "#FFF3CD",
     padding: 8,
     borderRadius: 4,
   },
   instructions: {
     flex: 1,
     fontSize: 12,
-    color: '#856404',
+    color: "#856404",
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
   },
   closeButton: {
     padding: 8,
   },
   closeButtonText: {
     fontSize: 16,
-    color: '#003F87',
+    color: "#003F87",
   },
   modalContent: {
     flex: 1,
@@ -886,52 +997,52 @@ const styles = StyleSheet.create({
   },
   detailTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontWeight: "bold",
+    color: "#003F87",
     marginBottom: 8,
   },
   detailText: {
     fontSize: 14,
-    color: '#333',
+    color: "#333",
     marginBottom: 4,
   },
   statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 4,
   },
   statusText: {
     fontSize: 14,
-    color: '#333',
-    fontWeight: '600',
+    color: "#333",
+    fontWeight: "600",
   },
   phoneRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginTop: 8,
   },
   phoneText: {
     fontSize: 14,
-    color: '#003F87',
-    textDecorationLine: 'underline',
+    color: "#003F87",
+    textDecorationLine: "underline",
   },
   actionButtons: {
     gap: 12,
     marginTop: 24,
   },
   actionButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     padding: 16,
     borderRadius: 8,
     gap: 8,
   },
   actionButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

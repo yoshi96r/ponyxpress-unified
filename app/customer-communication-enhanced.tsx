@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,29 +8,29 @@ import {
   TextInput,
   Alert,
   Modal,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { 
-  MessageSquare, 
-  Phone, 
-  Mail, 
-  Send, 
-  Clock, 
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  MessageSquare,
+  Phone,
+  Mail,
+  Send,
+  Clock,
   CheckCircle,
   AlertCircle,
   User,
   Package,
-  X
-} from 'lucide-react-native';
+  X,
+} from "lucide-react-native";
 
 interface Message {
   id: string;
-  type: 'sms' | 'email' | 'call' | 'notification';
+  type: "sms" | "email" | "call" | "notification";
   recipient: string;
   subject?: string;
   content: string;
   timestamp: string;
-  status: 'sent' | 'delivered' | 'failed';
+  status: "sent" | "delivered" | "failed";
   packageId?: string;
 }
 
@@ -46,9 +46,13 @@ interface Customer {
 export default function CustomerCommunicationScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
-  const [messageType, setMessageType] = useState<'sms' | 'email' | 'call'>('sms');
-  const [messageContent, setMessageContent] = useState('');
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
+    null,
+  );
+  const [messageType, setMessageType] = useState<"sms" | "email" | "call">(
+    "sms",
+  );
+  const [messageContent, setMessageContent] = useState("");
   const [showComposeModal, setShowComposeModal] = useState(false);
   const [templates, setTemplates] = useState<string[]>([]);
 
@@ -60,51 +64,52 @@ export default function CustomerCommunicationScreen() {
     // Mock data
     const mockCustomers: Customer[] = [
       {
-        id: '1',
-        name: 'John Smith',
-        phone: '+1 (555) 123-4567',
-        email: 'john.smith@email.com',
-        address: '123 Main St, Anytown, ST 12345',
-        packages: ['1Z999AA1234567890', '1Z999BB1234567891'],
+        id: "1",
+        name: "John Smith",
+        phone: "+1 (555) 123-4567",
+        email: "john.smith@email.com",
+        address: "123 Main St, Anytown, ST 12345",
+        packages: ["1Z999AA1234567890", "1Z999BB1234567891"],
       },
       {
-        id: '2',
-        name: 'Sarah Johnson',
-        phone: '+1 (555) 987-6543',
-        email: 'sarah.j@email.com',
-        address: '456 Oak Ave, Anytown, ST 12345',
-        packages: ['1Z999CC1234567892'],
+        id: "2",
+        name: "Sarah Johnson",
+        phone: "+1 (555) 987-6543",
+        email: "sarah.j@email.com",
+        address: "456 Oak Ave, Anytown, ST 12345",
+        packages: ["1Z999CC1234567892"],
       },
     ];
 
     const mockMessages: Message[] = [
       {
-        id: '1',
-        type: 'sms',
-        recipient: 'John Smith',
-        content: 'Your package will be delivered between 2-4 PM today.',
-        timestamp: '2024-01-15 10:30',
-        status: 'delivered',
-        packageId: '1Z999AA1234567890',
+        id: "1",
+        type: "sms",
+        recipient: "John Smith",
+        content: "Your package will be delivered between 2-4 PM today.",
+        timestamp: "2024-01-15 10:30",
+        status: "delivered",
+        packageId: "1Z999AA1234567890",
       },
       {
-        id: '2',
-        type: 'email',
-        recipient: 'Sarah Johnson',
-        subject: 'Delivery Attempt Notice',
-        content: 'We attempted delivery but no one was home. Package is available for pickup.',
-        timestamp: '2024-01-15 15:45',
-        status: 'sent',
-        packageId: '1Z999CC1234567892',
+        id: "2",
+        type: "email",
+        recipient: "Sarah Johnson",
+        subject: "Delivery Attempt Notice",
+        content:
+          "We attempted delivery but no one was home. Package is available for pickup.",
+        timestamp: "2024-01-15 15:45",
+        status: "sent",
+        packageId: "1Z999CC1234567892",
       },
     ];
 
     const mockTemplates = [
-      'Your package will be delivered between [TIME] today.',
-      'We attempted delivery but no one was home. Please contact us to reschedule.',
-      'Your package has been delivered and left at [LOCATION].',
-      'Delivery requires signature. Please be available between [TIME].',
-      'Package is out for delivery. Track at usps.com with tracking number [TRACKING].',
+      "Your package will be delivered between [TIME] today.",
+      "We attempted delivery but no one was home. Please contact us to reschedule.",
+      "Your package has been delivered and left at [LOCATION].",
+      "Delivery requires signature. Please be available between [TIME].",
+      "Package is out for delivery. Track at usps.com with tracking number [TRACKING].",
     ];
 
     setCustomers(mockCustomers);
@@ -114,7 +119,7 @@ export default function CustomerCommunicationScreen() {
 
   const sendMessage = async () => {
     if (!selectedCustomer || !messageContent.trim()) {
-      Alert.alert('Error', 'Please select a customer and enter a message.');
+      Alert.alert("Error", "Please select a customer and enter a message.");
       return;
     }
 
@@ -124,15 +129,18 @@ export default function CustomerCommunicationScreen() {
       recipient: selectedCustomer.name,
       content: messageContent,
       timestamp: new Date().toLocaleString(),
-      status: 'sent',
-      subject: messageType === 'email' ? 'USPS Delivery Update' : undefined,
+      status: "sent",
+      subject: messageType === "email" ? "USPS Delivery Update" : undefined,
     };
 
-    setMessages(prev => [newMessage, ...prev]);
-    setMessageContent('');
+    setMessages((prev) => [newMessage, ...prev]);
+    setMessageContent("");
     setShowComposeModal(false);
-    
-    Alert.alert('Success', `${messageType.toUpperCase()} sent to ${selectedCustomer.name}`);
+
+    Alert.alert(
+      "Success",
+      `${messageType.toUpperCase()} sent to ${selectedCustomer.name}`,
+    );
   };
 
   const useTemplate = (template: string) => {
@@ -141,28 +149,40 @@ export default function CustomerCommunicationScreen() {
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'delivered': return CheckCircle;
-      case 'sent': return Send;
-      case 'failed': return AlertCircle;
-      default: return Clock;
+      case "delivered":
+        return CheckCircle;
+      case "sent":
+        return Send;
+      case "failed":
+        return AlertCircle;
+      default:
+        return Clock;
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'delivered': return '#4CAF50';
-      case 'sent': return '#2196F3';
-      case 'failed': return '#F44336';
-      default: return '#FF9800';
+      case "delivered":
+        return "#4CAF50";
+      case "sent":
+        return "#2196F3";
+      case "failed":
+        return "#F44336";
+      default:
+        return "#FF9800";
     }
   };
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'sms': return MessageSquare;
-      case 'email': return Mail;
-      case 'call': return Phone;
-      default: return MessageSquare;
+      case "sms":
+        return MessageSquare;
+      case "email":
+        return Mail;
+      case "call":
+        return Phone;
+      default:
+        return MessageSquare;
     }
   };
 
@@ -181,13 +201,16 @@ export default function CustomerCommunicationScreen() {
       </View>
 
       {/* Message History */}
-      <ScrollView style={styles.messagesContainer} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.messagesContainer}
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={styles.sectionTitle}>Recent Communications</Text>
-        
+
         {messages.map((message) => {
           const StatusIcon = getStatusIcon(message.status);
           const TypeIcon = getTypeIcon(message.type);
-          
+
           return (
             <View key={message.id} style={styles.messageItem}>
               <View style={styles.messageHeader}>
@@ -196,19 +219,27 @@ export default function CustomerCommunicationScreen() {
                   <Text style={styles.recipient}>{message.recipient}</Text>
                 </View>
                 <View style={styles.messageStatus}>
-                  <StatusIcon size={16} color={getStatusColor(message.status)} />
-                  <Text style={[styles.status, { color: getStatusColor(message.status) }]}>
+                  <StatusIcon
+                    size={16}
+                    color={getStatusColor(message.status)}
+                  />
+                  <Text
+                    style={[
+                      styles.status,
+                      { color: getStatusColor(message.status) },
+                    ]}
+                  >
                     {message.status}
                   </Text>
                 </View>
               </View>
-              
+
               {message.subject && (
                 <Text style={styles.subject}>{message.subject}</Text>
               )}
-              
+
               <Text style={styles.content}>{message.content}</Text>
-              
+
               <View style={styles.messageFooter}>
                 <Text style={styles.timestamp}>{message.timestamp}</Text>
                 {message.packageId && (
@@ -240,19 +271,21 @@ export default function CustomerCommunicationScreen() {
           <ScrollView style={styles.modalContent}>
             {/* Message Type Selector */}
             <View style={styles.typeSelector}>
-              {(['sms', 'email', 'call'] as const).map((type) => (
+              {(["sms", "email", "call"] as const).map((type) => (
                 <TouchableOpacity
                   key={type}
                   style={[
                     styles.typeButton,
-                    messageType === type && styles.typeButtonActive
+                    messageType === type && styles.typeButtonActive,
                   ]}
                   onPress={() => setMessageType(type)}
                 >
-                  <Text style={[
-                    styles.typeButtonText,
-                    messageType === type && styles.typeButtonTextActive
-                  ]}>
+                  <Text
+                    style={[
+                      styles.typeButtonText,
+                      messageType === type && styles.typeButtonTextActive,
+                    ]}
+                  >
                     {type.toUpperCase()}
                   </Text>
                 </TouchableOpacity>
@@ -267,7 +300,8 @@ export default function CustomerCommunicationScreen() {
                   key={customer.id}
                   style={[
                     styles.customerItem,
-                    selectedCustomer?.id === customer.id && styles.customerItemSelected
+                    selectedCustomer?.id === customer.id &&
+                      styles.customerItemSelected,
                   ]}
                   onPress={() => setSelectedCustomer(customer)}
                 >
@@ -276,13 +310,17 @@ export default function CustomerCommunicationScreen() {
                     <View style={styles.customerDetails}>
                       <Text style={styles.customerName}>{customer.name}</Text>
                       <Text style={styles.customerContact}>
-                        {messageType === 'email' ? customer.email : customer.phone}
+                        {messageType === "email"
+                          ? customer.email
+                          : customer.phone}
                       </Text>
                     </View>
                   </View>
                   <View style={styles.packageCount}>
                     <Package size={14} color="#666" />
-                    <Text style={styles.packageCountText}>{customer.packages.length}</Text>
+                    <Text style={styles.packageCountText}>
+                      {customer.packages.length}
+                    </Text>
                   </View>
                 </TouchableOpacity>
               ))}
@@ -296,9 +334,13 @@ export default function CustomerCommunicationScreen() {
                   <TouchableOpacity
                     key={index}
                     style={styles.templateButton}
-                    onPress={() => useTemplate(template)}
+                    onPress={() => {
+                      setMessage(template);
+                    }}
                   >
-                    <Text style={styles.templateText}>{template.substring(0, 30)}...</Text>
+                    <Text style={styles.templateText}>
+                      {template.substring(0, 30)}...
+                    </Text>
                   </TouchableOpacity>
                 ))}
               </ScrollView>
@@ -316,18 +358,26 @@ export default function CustomerCommunicationScreen() {
                 numberOfLines={4}
                 textAlignVertical="top"
               />
-              <Text style={styles.characterCount}>{messageContent.length}/160</Text>
+              <Text style={styles.characterCount}>
+                {messageContent.length}/160
+              </Text>
             </View>
           </ScrollView>
 
           <View style={styles.modalActions}>
             <TouchableOpacity
-              style={[styles.sendButton, (!selectedCustomer || !messageContent.trim()) && styles.sendButtonDisabled]}
+              style={[
+                styles.sendButton,
+                (!selectedCustomer || !messageContent.trim()) &&
+                  styles.sendButtonDisabled,
+              ]}
               onPress={sendMessage}
               disabled={!selectedCustomer || !messageContent.trim()}
             >
               <Send size={20} color="#fff" />
-              <Text style={styles.sendButtonText}>Send {messageType.toUpperCase()}</Text>
+              <Text style={styles.sendButtonText}>
+                Send {messageType.toUpperCase()}
+              </Text>
             </TouchableOpacity>
           </View>
         </SafeAreaView>
@@ -339,34 +389,34 @@ export default function CustomerCommunicationScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#003F87',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#003F87",
     paddingHorizontal: 20,
     paddingVertical: 16,
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: "bold",
+    color: "#fff",
   },
   composeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#4CAF50',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#4CAF50",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
     gap: 6,
   },
   composeButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   messagesContainer: {
     flex: 1,
@@ -374,103 +424,103 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginVertical: 20,
   },
   messageItem: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   messageHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   messageInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   recipient: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   messageStatus: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   status: {
     fontSize: 12,
-    fontWeight: '500',
-    textTransform: 'uppercase',
+    fontWeight: "500",
+    textTransform: "uppercase",
   },
   subject: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#666',
+    fontWeight: "600",
+    color: "#666",
     marginBottom: 4,
   },
   content: {
     fontSize: 14,
-    color: '#333',
+    color: "#333",
     lineHeight: 20,
     marginBottom: 12,
   },
   messageFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   timestamp: {
     fontSize: 12,
-    color: '#999',
+    color: "#999",
   },
   packageInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   packageId: {
     fontSize: 12,
-    color: '#666',
-    fontFamily: 'monospace',
+    color: "#666",
+    fontFamily: "monospace",
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
+    borderBottomColor: "#E0E0E0",
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   modalContent: {
     flex: 1,
     paddingHorizontal: 20,
   },
   typeSelector: {
-    flexDirection: 'row',
-    backgroundColor: '#f5f5f5',
+    flexDirection: "row",
+    backgroundColor: "#f5f5f5",
     borderRadius: 8,
     padding: 4,
     marginVertical: 20,
@@ -478,46 +528,46 @@ const styles = StyleSheet.create({
   typeButton: {
     flex: 1,
     paddingVertical: 8,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 6,
   },
   typeButtonActive: {
-    backgroundColor: '#003F87',
+    backgroundColor: "#003F87",
   },
   typeButtonText: {
     fontSize: 14,
-    color: '#666',
-    fontWeight: '500',
+    color: "#666",
+    fontWeight: "500",
   },
   typeButtonTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   section: {
     marginBottom: 24,
   },
   sectionLabel: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 12,
   },
   customerItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#f5f5f5",
     padding: 12,
     borderRadius: 8,
     marginBottom: 8,
   },
   customerItemSelected: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: "#E3F2FD",
     borderWidth: 2,
-    borderColor: '#003F87',
+    borderColor: "#003F87",
   },
   customerInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     flex: 1,
   },
@@ -526,24 +576,24 @@ const styles = StyleSheet.create({
   },
   customerName: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   customerContact: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   packageCount: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   packageCountText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   templateButton: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: "#E3F2FD",
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 16,
@@ -551,11 +601,11 @@ const styles = StyleSheet.create({
   },
   templateText: {
     fontSize: 12,
-    color: '#003F87',
+    color: "#003F87",
   },
   messageInput: {
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: "#E0E0E0",
     borderRadius: 8,
     padding: 12,
     fontSize: 14,
@@ -563,30 +613,30 @@ const styles = StyleSheet.create({
   },
   characterCount: {
     fontSize: 12,
-    color: '#999',
-    textAlign: 'right',
+    color: "#999",
+    textAlign: "right",
     marginTop: 4,
   },
   modalActions: {
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: '#E0E0E0',
+    borderTopColor: "#E0E0E0",
   },
   sendButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#4CAF50',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#4CAF50",
     paddingVertical: 16,
     borderRadius: 8,
     gap: 8,
   },
   sendButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: "#ccc",
   },
   sendButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });

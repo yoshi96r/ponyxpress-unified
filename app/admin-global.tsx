@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -6,68 +6,75 @@ import {
   ScrollView,
   TouchableOpacity,
   Switch,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Globe, Settings, Shield, Bell, Database, Users } from 'lucide-react-native';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  Globe,
+  Settings,
+  Shield,
+  Bell,
+  Database,
+  Users,
+} from "lucide-react-native";
 
 interface GlobalSetting {
   id: string;
   category: string;
   name: string;
   value: string | boolean;
-  type: 'toggle' | 'text' | 'select';
+  type: "toggle" | "text" | "select";
   description: string;
 }
 
 const mockGlobalSettings: GlobalSetting[] = [
   {
-    id: '1',
-    category: 'System',
-    name: 'Maintenance Mode',
+    id: "1",
+    category: "System",
+    name: "Maintenance Mode",
     value: false,
-    type: 'toggle',
-    description: 'Enable system-wide maintenance mode'
+    type: "toggle",
+    description: "Enable system-wide maintenance mode",
   },
   {
-    id: '2',
-    category: 'System',
-    name: 'Auto Backup',
+    id: "2",
+    category: "System",
+    name: "Auto Backup",
     value: true,
-    type: 'toggle',
-    description: 'Automatically backup system data daily'
+    type: "toggle",
+    description: "Automatically backup system data daily",
   },
   {
-    id: '3',
-    category: 'Notifications',
-    name: 'Email Alerts',
+    id: "3",
+    category: "Notifications",
+    name: "Email Alerts",
     value: true,
-    type: 'toggle',
-    description: 'Send email notifications for critical events'
+    type: "toggle",
+    description: "Send email notifications for critical events",
   },
   {
-    id: '4',
-    category: 'Notifications',
-    name: 'SMS Alerts',
+    id: "4",
+    category: "Notifications",
+    name: "SMS Alerts",
     value: false,
-    type: 'toggle',
-    description: 'Send SMS notifications for urgent issues'
+    type: "toggle",
+    description: "Send SMS notifications for urgent issues",
   },
   {
-    id: '5',
-    category: 'Security',
-    name: 'Two-Factor Auth',
+    id: "5",
+    category: "Security",
+    name: "Two-Factor Auth",
     value: true,
-    type: 'toggle',
-    description: 'Require 2FA for admin accounts'
+    type: "toggle",
+    description: "Require 2FA for admin accounts",
   },
   {
-    id: '6',
-    category: 'Security',
-    name: 'Session Timeout',
-    value: '30 minutes',
-    type: 'select',
-    description: 'Automatic logout after inactivity'
-  }
+    id: "6",
+    category: "Security",
+    name: "Session Timeout",
+    value: "30 minutes",
+    type: "select",
+    description: "Automatic logout after inactivity",
+  },
 ];
 
 export default function AdminGlobalScreen() {
@@ -75,35 +82,38 @@ export default function AdminGlobalScreen() {
   const [settings, setSettings] = useState<GlobalSetting[]>(mockGlobalSettings);
 
   const toggleSetting = (id: string) => {
-    setSettings(prev => 
-      prev.map(setting => 
-        setting.id === id && setting.type === 'toggle' 
-          ? { ...setting, value: !setting.value } 
-          : setting
-      )
+    setSettings((prev) =>
+      prev.map((setting) =>
+        setting.id === id && setting.type === "toggle"
+          ? { ...setting, value: !setting.value }
+          : setting,
+      ),
     );
   };
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'System':
+      case "System":
         return <Settings size={20} color="#003F87" />;
-      case 'Notifications':
+      case "Notifications":
         return <Bell size={20} color="#F59E0B" />;
-      case 'Security':
+      case "Security":
         return <Shield size={20} color="#EF4444" />;
       default:
         return <Globe size={20} color="#6B7280" />;
     }
   };
 
-  const groupedSettings = settings.reduce((acc, setting) => {
-    if (!acc[setting.category]) {
-      acc[setting.category] = [];
-    }
-    acc[setting.category].push(setting);
-    return acc;
-  }, {} as Record<string, GlobalSetting[]>);
+  const groupedSettings = settings.reduce(
+    (acc, setting) => {
+      if (!acc[setting.category]) {
+        acc[setting.category] = [];
+      }
+      acc[setting.category].push(setting);
+      return acc;
+    },
+    {} as Record<string, GlobalSetting[]>,
+  );
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -137,32 +147,36 @@ export default function AdminGlobalScreen() {
               {getCategoryIcon(category)}
               <Text style={styles.sectionTitle}>{category}</Text>
             </View>
-            
+
             <View style={styles.settingsCard}>
               {categorySettings.map((setting, index) => (
                 <View key={setting.id}>
                   <View style={styles.settingItem}>
                     <View style={styles.settingInfo}>
                       <Text style={styles.settingName}>{setting.name}</Text>
-                      <Text style={styles.settingDescription}>{setting.description}</Text>
+                      <Text style={styles.settingDescription}>
+                        {setting.description}
+                      </Text>
                     </View>
-                    
+
                     <View style={styles.settingControl}>
-                      {setting.type === 'toggle' ? (
+                      {setting.type === "toggle" ? (
                         <Switch
                           value={setting.value as boolean}
                           onValueChange={() => toggleSetting(setting.id)}
-                          trackColor={{ false: '#767577', true: '#003F87' }}
-                          thumbColor={setting.value ? '#fff' : '#f4f3f4'}
+                          trackColor={{ false: "#767577", true: "#003F87" }}
+                          thumbColor={setting.value ? "#fff" : "#f4f3f4"}
                         />
                       ) : (
                         <TouchableOpacity style={styles.selectButton}>
-                          <Text style={styles.selectText}>{setting.value as string}</Text>
+                          <Text style={styles.selectText}>
+                            {setting.value as string}
+                          </Text>
                         </TouchableOpacity>
                       )}
                     </View>
                   </View>
-                  
+
                   {index < categorySettings.length - 1 && (
                     <View style={styles.settingDivider} />
                   )}
@@ -177,7 +191,7 @@ export default function AdminGlobalScreen() {
             <Database size={20} color="#003F87" />
             <Text style={styles.sectionTitle}>System Information</Text>
           </View>
-          
+
           <View style={styles.infoCard}>
             <View style={styles.infoItem}>
               <Text style={styles.infoLabel}>System Version</Text>
@@ -203,7 +217,7 @@ export default function AdminGlobalScreen() {
             <Shield size={20} color="#003F87" />
             <Text style={styles.sectionTitle}>System Actions</Text>
           </View>
-          
+
           <View style={styles.actionsCard}>
             <TouchableOpacity style={styles.actionButton}>
               <Text style={styles.actionText}>Backup System</Text>
@@ -214,8 +228,12 @@ export default function AdminGlobalScreen() {
             <TouchableOpacity style={styles.actionButton}>
               <Text style={styles.actionText}>Export Logs</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, styles.dangerButton]}>
-              <Text style={[styles.actionText, { color: '#EF4444' }]}>Reset System</Text>
+            <TouchableOpacity
+              style={[styles.actionButton, styles.dangerButton]}
+            >
+              <Text style={[styles.actionText, { color: "#EF4444" }]}>
+                Reset System
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -225,30 +243,36 @@ export default function AdminGlobalScreen() {
             <Globe size={20} color="#003F87" />
             <Text style={styles.sectionTitle}>Regional Settings</Text>
           </View>
-          
+
           <View style={styles.regionCard}>
             {[
-              { region: 'North America', status: 'active', users: 1245 },
-              { region: 'Europe', status: 'active', users: 892 },
-              { region: 'Asia Pacific', status: 'maintenance', users: 567 }
+              { region: "North America", status: "active", users: 1245 },
+              { region: "Europe", status: "active", users: 892 },
+              { region: "Asia Pacific", status: "maintenance", users: 567 },
             ].map((region, index) => (
               <View key={`region-${index}`} style={styles.regionItem}>
                 <View style={styles.regionInfo}>
                   <Text style={styles.regionName}>{region.region}</Text>
                   <Text style={styles.regionUsers}>{region.users} users</Text>
                 </View>
-                <View style={[
-                  styles.regionStatus,
-                  {
-                    backgroundColor: region.status === 'active' ? '#D1FAE5' : '#FEF3C7'
-                  }
-                ]}>
-                  <Text style={[
-                    styles.regionStatusText,
+                <View
+                  style={[
+                    styles.regionStatus,
                     {
-                      color: region.status === 'active' ? '#065F46' : '#92400E'
-                    }
-                  ]}>
+                      backgroundColor:
+                        region.status === "active" ? "#D1FAE5" : "#FEF3C7",
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.regionStatusText,
+                      {
+                        color:
+                          region.status === "active" ? "#065F46" : "#92400E",
+                      },
+                    ]}
+                  >
                     {region.status}
                   </Text>
                 </View>
@@ -264,7 +288,7 @@ export default function AdminGlobalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
   },
   content: {
     flex: 1,
@@ -275,26 +299,26 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   overviewGrid: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     marginBottom: 32,
   },
   overviewCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     padding: 16,
     borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -302,44 +326,44 @@ const styles = StyleSheet.create({
   },
   overviewValue: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginTop: 8,
     marginBottom: 4,
   },
   overviewLabel: {
     fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center' as const,
+    color: "#6B7280",
+    textAlign: "center" as const,
   },
   section: {
     marginBottom: 32,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 16,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
   },
   settingsCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   settingItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
   },
   settingInfo: {
@@ -348,65 +372,65 @@ const styles = StyleSheet.create({
   },
   settingName: {
     fontSize: 16,
-    fontWeight: '500' as const,
-    color: '#1F2937',
+    fontWeight: "500" as const,
+    color: "#1F2937",
     marginBottom: 4,
   },
   settingDescription: {
     fontSize: 14,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   settingControl: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
   },
   selectButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
     borderRadius: 8,
   },
   selectText: {
     fontSize: 14,
-    color: '#1F2937',
-    fontWeight: '500' as const,
+    color: "#1F2937",
+    fontWeight: "500" as const,
   },
   settingDivider: {
     height: 1,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: "#E5E7EB",
     marginVertical: 4,
   },
   infoCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   infoItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: "#F3F4F6",
   },
   infoLabel: {
     fontSize: 14,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   infoValue: {
     fontSize: 14,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
   },
   actionsCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -416,48 +440,48 @@ const styles = StyleSheet.create({
   actionButton: {
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
   },
   dangerButton: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: "#FEE2E2",
   },
   actionText: {
     fontSize: 14,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
   },
   regionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   regionItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: "#F3F4F6",
   },
   regionInfo: {
     flex: 1,
   },
   regionName: {
     fontSize: 16,
-    fontWeight: '500' as const,
-    color: '#1F2937',
+    fontWeight: "500" as const,
+    color: "#1F2937",
     marginBottom: 2,
   },
   regionUsers: {
     fontSize: 12,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   regionStatus: {
     paddingHorizontal: 8,
@@ -466,7 +490,7 @@ const styles = StyleSheet.create({
   },
   regionStatusText: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    textTransform: 'capitalize' as const,
+    fontWeight: "600" as const,
+    textTransform: "capitalize" as const,
   },
 });

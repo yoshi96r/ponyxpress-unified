@@ -1,0 +1,304 @@
+// Pony-Xpress Logistics Database Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Management
+model User {
+  id              String   @id @default(cuid())
+  employeeId      String   @unique
+  email           String   @unique
+  name            String
+  password        String
+  role            UserRole
+  isActive        Boolean  @default(true)
+  pushToken       String?  // For push notifications
+  devicePlatform  String?  // ios, android, web
+  deviceId        String?  // Device identifier
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relationships
+  routes              Route[]
+  deliveries          Delivery[]
+  vehicles            Vehicle[]
+  sessions            UserSession[]
+  analytics           UserAnalytics[]
+  sentNotifications   NotificationLog[] @relation("NotificationSender")
+
+  @@map("users")
+}
+
+model UserSession {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  isActive  Boolean  @default(true)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+// Package Management
+model Package {
+  id                    String        @id @default(cuid())
+  trackingNumber        String        @unique
+  recipientName         String
+  recipientPhone        String?
+  recipientEmail        String?
+  address               String
+  city                  String
+  state                 String
+  zipCode               String
+  coordinates           Json? // {lat: number, lng: number}
+  
+  // Package Details
+  weight                Float
+  dimensions            Json // {length: number, width: number, height: number}
+  priority              PackagePriority
+  status                PackageStatus
+  packageType           String?
+  specialInstructions   String?
+  requiresSignature     Boolean       @default(false)
+  
+  // Delivery Information
+  estimatedDeliveryDate DateTime?
+  actualDeliveryDate    DateTime?
+  deliveryWindow        Json? // {start: string, end: string}
+  attempts              Int           @default(0)
+  maxAttempts           Int           @default(3)
+  
+  // Metadata
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  
+  // Relationships
+  routeId               String?
+  route                 Route?        @relation(fields: [routeId], references: [id])
+  deliveries            Delivery[]
+  trackingEvents        TrackingEvent[]
+  notifications         NotificationLog[]
+
+  @@map("packages")
+}
+
+model TrackingEvent {
+  id          String   @id @default(cuid())
+  packageId   String
+  status      PackageStatus
+  location    String?
+  coordinates Json? // {lat: number, lng: number}
+  description String?
+  timestamp   DateTime @default(now())
+  
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@map("tracking_events")
+}
+
+// Route Management
+model Route {
+  id              String      @id @default(cuid())
+  name            String
+  driverId        String
+  vehicleId       String?
+  date            DateTime
+  status          RouteStatus @default(PLANNED)
+  
+  // Route Optimization
+  optimizedOrder  Json? // Array of package IDs in optimized order
+  totalDistance   Float?
+  estimatedDuration Int? // in minutes
+  fuelEstimate    Float?
+  
+  // Metadata
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  // Relationships
+  driver          User        @relation(fields: [driverId], references: [id])
+  vehicle         Vehicle?    @relation(fields: [vehicleId], references: [id])
+  packages        Package[]
+  deliveries      Delivery[]
+
+  @@map("routes")
+}
+
+// Delivery Management
+model Delivery {
+  id                String         @id @default(cuid())
+  packageId         String
+  routeId           String
+  driverId          String
+  
+  // Delivery Details
+  status            DeliveryStatus
+  attemptNumber     Int            @default(1)
+  deliveryDate      DateTime?
+  deliveryTime      DateTime?
+  signature         String? // Base64 encoded signature
+  photo             String? // File path or URL
+  notes             String?
+  
+  // Location Data
+  deliveryLocation  Json? // {lat: number, lng: number}
+  
+  // Metadata
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  
+  // Relationships
+  package           Package        @relation(fields: [packageId], references: [id])
+  route             Route          @relation(fields: [routeId], references: [id])
+  driver            User           @relation(fields: [driverId], references: [id])
+
+  @@map("deliveries")
+}
+
+// Vehicle Management
+model Vehicle {
+  id              String   @id @default(cuid())
+  vehicleNumber   String   @unique
+  make            String
+  model           String
+  year            Int
+  licensePlate    String   @unique
+  driverId        String?
+  
+  // Vehicle Status
+  status          VehicleStatus @default(AVAILABLE)
+  currentLocation Json? // {lat: number, lng: number}
+  fuelLevel       Float?
+  mileage         Float?
+  
+  // Metadata
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relationships
+  driver          User?    @relation(fields: [driverId], references: [id])
+  routes          Route[]
+  fuelEntries     FuelEntry[]
+
+  @@map("vehicles")
+}
+
+model FuelEntry {
+  id          String   @id @default(cuid())
+  vehicleId   String
+  gallons     Float
+  cost        Float
+  odometer    Float
+  location    String?
+  date        DateTime @default(now())
+  
+  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id])
+
+  @@map("fuel_entries")
+}
+
+// Analytics and Reporting
+model UserAnalytics {
+  id              String   @id @default(cuid())
+  userId          String
+  date            DateTime @default(now())
+  
+  // Performance Metrics
+  packagesDelivered Int    @default(0)
+  deliverySuccess   Float  @default(0) // Success rate percentage
+  avgDeliveryTime   Float? // Average delivery time in minutes
+  totalDistance     Float  @default(0)
+  fuelUsed          Float  @default(0)
+  
+  user            User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, date])
+  @@map("user_analytics")
+}
+
+// Enums
+enum UserRole {
+  SUPER_ADMIN
+  LOGISTICS_MANAGER
+  OPERATIONS_MANAGER
+  ROUTE_SUPERVISOR
+  DISPATCHER
+  DRIVER
+  WAREHOUSE_MANAGER
+  CUSTOMER_SERVICE
+  FLEET_MANAGER
+  ANALYTICS_MANAGER
+  QUALITY_ASSURANCE
+  TRAINING_COORDINATOR
+  MAINTENANCE_SUPERVISOR
+  SECURITY_OFFICER
+  CUSTOMER
+  VENDOR
+}
+
+enum PackagePriority {
+  EXPRESS
+  PRIORITY
+  STANDARD
+  GROUND
+}
+
+enum PackageStatus {
+  PENDING
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+  RETURNED
+  CANCELLED
+}
+
+enum RouteStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DeliveryStatus {
+  PENDING
+  IN_PROGRESS
+  DELIVERED
+  FAILED
+  RESCHEDULED
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  IN_USE
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+// Notification Management
+model NotificationLog {
+  id          String   @id @default(cuid())
+  type        String   // SMS, EMAIL, PUSH
+  recipient   String   // Phone number, email, or user ID
+  content     String   // Message content or subject
+  packageId   String?  // Related package if applicable
+  sentById    String   // User who sent the notification
+  status      String   // SENT, FAILED, PENDING
+  externalId  String?  // External service message ID
+  createdAt   DateTime @default(now())
+
+  // Relationships
+  sentBy      User     @relation("NotificationSender", fields: [sentById], references: [id])
+  package     Package? @relation(fields: [packageId], references: [id])
+
+  @@map("notification_logs")
+}

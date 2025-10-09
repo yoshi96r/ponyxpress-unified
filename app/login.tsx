@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,109 +8,258 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-  Image,
   SafeAreaView,
-} from 'react-native';
-import { router } from 'expo-router';
-import { Mail, Lock, Truck } from 'lucide-react-native';
-import { useAuth } from '@/providers/AuthProvider';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+  ScrollView,
+  ActivityIndicator,
+} from "react-native";
+import { router } from "expo-router";
+import {
+  Mail,
+  Lock,
+  Truck,
+  Server,
+  ChevronDown,
+  Zap,
+} from "lucide-react-native";
+import { useAuth } from "@/providers/AuthProvider";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { multiServerApiService } from "@/services/MultiServerApiService";
+import { SERVER_CONFIGS, ServerConfig, getApiBaseUrl } from "@/config/servers";
 
 export default function LoginScreen() {
-  const [employeeId, setEmployeeId] = useState('');
-  const [password, setPassword] = useState('');
+  const [primaryField, setPrimaryField] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showServerSelector, setShowServerSelector] = useState(false);
+  const [selectedServer, setSelectedServer] = useState<string>("usps");
+  const [serverConfig, setServerConfig] = useState<ServerConfig>(
+    SERVER_CONFIGS.usps,
+  );
   const { setUser } = useAuth();
 
+  useEffect(() => {
+    loadLastUsedServer();
+  }, []);
+
+  const loadLastUsedServer = async () => {
+    try {
+      const lastServer = await AsyncStorage.getItem("last_successful_server");
+      if (lastServer && SERVER_CONFIGS[lastServer]) {
+        setSelectedServer(lastServer);
+        setServerConfig(SERVER_CONFIGS[lastServer]);
+      }
+    } catch (error) {
+      console.error("Failed to load last used server:", error);
+    }
+  };
+
+  const handleServerSelect = (serverId: string) => {
+    setSelectedServer(serverId);
+    setServerConfig(SERVER_CONFIGS[serverId]);
+    setShowServerSelector(false);
+    setPrimaryField(""); // Clear field when switching servers
+  };
+
   const handleLogin = async () => {
-    if (!employeeId || !password) {
-      Alert.alert('Error', 'Please enter your Employee ID and password');
+    if (!primaryField || !password) {
+      Alert.alert(
+        "Error",
+        `Please enter your ${serverConfig.loginFields.primary.label} and password`,
+      );
       return;
     }
 
     setLoading(true);
     try {
-      // Mock authentication - replace with real API
-      const mockUser = {
-        id: '1',
-        employeeId,
-        name: 'John Driver',
-        route: 'Route 42',
-        vehicleId: 'USPS-2847',
+      // Prepare credentials based on server type
+      const credentials = {
+        [serverConfig.loginFields.primary.key]: primaryField,
+        password,
       };
 
-      await AsyncStorage.setItem('auth_token', 'mock-jwt-token');
-      await AsyncStorage.setItem('user_data', JSON.stringify(mockUser));
-      
-      setUser(mockUser);
-      router.replace('/dashboard');
-    } catch (error) {
-      Alert.alert('Login Failed', 'Invalid credentials. Please try again.');
+      // Attempt login using multi-server API service
+      const result = await multiServerApiService.login(credentials);
+
+      if (result.success && result.user && result.token) {
+        // Store user data and server info
+        await AsyncStorage.setItem("auth_token", result.token);
+        await AsyncStorage.setItem("user_data", JSON.stringify(result.user));
+        await AsyncStorage.setItem(
+          "current_server",
+          result.serverId || selectedServer,
+        );
+
+        setUser({
+          ...result.user,
+          serverInfo: {
+            id: result.serverId || selectedServer,
+            name: SERVER_CONFIGS[result.serverId || selectedServer].displayName,
+          },
+        });
+
+        router.replace("/dashboard");
+      } else {
+        Alert.alert(
+          "Login Failed",
+          result.error || "Invalid credentials. Please try again.",
+        );
+      }
+    } catch (error: any) {
+      console.error("Login error:", error);
+      Alert.alert(
+        "Login Failed",
+        error.message ||
+          "Network error. Please check your connection and try again.",
+      );
     } finally {
       setLoading(false);
     }
   };
 
+  
+
   return (
     <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView 
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={styles.keyboardView}
       >
-        <View style={styles.logoContainer}>
-          <View style={styles.logoCircle}>
-            <Truck size={48} color="#fff" />
-          </View>
-          <Text style={styles.title}>USPS Driver</Text>
-          <Text style={styles.subtitle}>Delivery Management System</Text>
-        </View>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          {/* Server Selector */}
+          <View style={styles.serverSelector}>
+            <TouchableOpacity
+              style={[
+                styles.serverButton,
+                { backgroundColor: serverConfig.color },
+              ]}
+              onPress={() => setShowServerSelector(!showServerSelector)}
+            >
+              <Text style={styles.serverIcon}>{serverConfig.logo}</Text>
+              <View style={styles.serverInfo}>
+                <Text style={styles.serverName}>
+                  {serverConfig.displayName}
+                </Text>
+                <Text style={styles.serverDescription}>
+                  {serverConfig.description}
+                </Text>
+              </View>
+              <ChevronDown size={20} color="#fff" />
+            </TouchableOpacity>
 
-        <View style={styles.formContainer}>
-          <View style={styles.inputContainer}>
-            <Mail size={20} color="#666" style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Employee ID"
-              value={employeeId}
-              onChangeText={setEmployeeId}
-              autoCapitalize="none"
-              autoCorrect={false}
-              testID="employee-id-input"
-            />
+            {showServerSelector && (
+              <View style={styles.serverDropdown}>
+                {Object.entries(SERVER_CONFIGS).map(([id, config]) => (
+                  <TouchableOpacity
+                    key={id}
+                    style={[
+                      styles.serverOption,
+                      selectedServer === id && styles.serverOptionSelected,
+                    ]}
+                    onPress={() => handleServerSelect(id)}
+                  >
+                    <Text style={styles.serverOptionIcon}>{config.logo}</Text>
+                    <View style={styles.serverOptionInfo}>
+                      <Text style={styles.serverOptionName}>
+                        {config.displayName}
+                      </Text>
+                      <Text style={styles.serverOptionDescription}>
+                        {config.description}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
           </View>
 
-          <View style={styles.inputContainer}>
-            <Lock size={20} color="#666" style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Password"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              testID="password-input"
-            />
-          </View>
-
-          <TouchableOpacity
-            style={[styles.loginButton, loading && styles.loginButtonDisabled]}
-            onPress={handleLogin}
-            disabled={loading}
-            testID="login-button"
-          >
-            <Text style={styles.loginButtonText}>
-              {loading ? 'Signing In...' : 'Sign In'}
+          <View style={styles.logoContainer}>
+            <View
+              style={[
+                styles.logoCircle,
+                { backgroundColor: serverConfig.color },
+              ]}
+            >
+              <Text style={styles.logoEmoji}>{serverConfig.logo}</Text>
+            </View>
+            <Text style={[styles.title, { color: serverConfig.color }]}>
+              {serverConfig.displayName}
             </Text>
-          </TouchableOpacity>
+            <Text style={styles.subtitle}>{serverConfig.description}</Text>
+          </View>
 
-          <TouchableOpacity style={styles.forgotPassword}>
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-          </TouchableOpacity>
-        </View>
+          <View style={styles.formContainer}>
+            <View style={styles.inputContainer}>
+              {serverConfig.loginFields.primary.type === "email" ? (
+                <Mail size={20} color="#666" style={styles.inputIcon} />
+              ) : (
+                <Server size={20} color="#666" style={styles.inputIcon} />
+              )}
+              <TextInput
+                style={styles.input}
+                placeholder={serverConfig.loginFields.primary.placeholder}
+                value={primaryField}
+                onChangeText={setPrimaryField}
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType={
+                  serverConfig.loginFields.primary.type === "email"
+                    ? "email-address"
+                    : "default"
+                }
+                testID="primary-field-input"
+              />
+            </View>
 
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>USPS © 2025</Text>
-          <Text style={styles.versionText}>Version 1.0.0</Text>
-        </View>
+            <View style={styles.inputContainer}>
+              <Lock size={20} color="#666" style={styles.inputIcon} />
+              <TextInput
+                style={styles.input}
+                placeholder={serverConfig.loginFields.secondary.placeholder}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+                testID="password-input"
+              />
+            </View>
+
+            <TouchableOpacity
+              style={[
+                styles.loginButton,
+                { backgroundColor: serverConfig.color },
+                loading && styles.loginButtonDisabled,
+              ]}
+              onPress={handleLogin}
+              disabled={loading}
+              testID="login-button"
+            >
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.loginButtonText}>
+                  Sign In to {serverConfig.displayName}
+                </Text>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.forgotPassword}>
+              <Text
+                style={[
+                  styles.forgotPasswordText,
+                  { color: serverConfig.color },
+                ]}
+              >
+                Forgot Password?
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              {selectedServer === "usps" ? "USPS" : "FairFlow"} © 2025
+            </Text>
+            <Text style={styles.versionText}>Unified Platform v2.0.0</Text>
+          </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -119,52 +268,128 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   keyboardView: {
     flex: 1,
   },
+  scrollContent: {
+    flexGrow: 1,
+    paddingBottom: 20,
+  },
+  serverSelector: {
+    marginHorizontal: 20,
+    marginTop: 20,
+    marginBottom: 20,
+  },
+  serverButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    borderRadius: 12,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  serverIcon: {
+    fontSize: 24,
+    marginRight: 12,
+  },
+  serverInfo: {
+    flex: 1,
+  },
+  serverName: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#fff",
+  },
+  serverDescription: {
+    fontSize: 12,
+    color: "#fff",
+    opacity: 0.9,
+  },
+  serverDropdown: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    marginTop: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  serverOption: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0f0f0",
+  },
+  serverOptionSelected: {
+    backgroundColor: "#f8f9fa",
+  },
+  serverOptionIcon: {
+    fontSize: 20,
+    marginRight: 12,
+  },
+  serverOptionInfo: {
+    flex: 1,
+  },
+  serverOptionName: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#333",
+  },
+  serverOptionDescription: {
+    fontSize: 12,
+    color: "#666",
+  },
   logoContainer: {
-    alignItems: 'center',
-    marginTop: 60,
+    alignItems: "center",
+    marginTop: 20,
     marginBottom: 40,
   },
   logoCircle: {
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: '#003F87',
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 5,
   },
+  logoEmoji: {
+    fontSize: 48,
+  },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#003F87',
+    fontSize: 28,
+    fontWeight: "bold",
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#666',
+    fontSize: 14,
+    color: "#666",
+    textAlign: "center",
+    paddingHorizontal: 20,
   },
   formContainer: {
     paddingHorizontal: 30,
   },
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
     borderRadius: 12,
     marginBottom: 16,
     paddingHorizontal: 16,
     height: 56,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
@@ -176,16 +401,15 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: '#333',
+    color: "#333",
   },
   loginButton: {
-    backgroundColor: '#003F87',
     borderRadius: 12,
     height: 56,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginTop: 8,
-    shadowColor: '#003F87',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -195,32 +419,31 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   loginButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   forgotPassword: {
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 20,
   },
   forgotPasswordText: {
-    color: '#003F87',
     fontSize: 14,
   },
   footer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 30,
     left: 0,
     right: 0,
-    alignItems: 'center',
+    alignItems: "center",
   },
   footerText: {
-    color: '#999',
+    color: "#999",
     fontSize: 12,
     marginBottom: 4,
   },
   versionText: {
-    color: '#999',
+    color: "#999",
     fontSize: 10,
   },
 });

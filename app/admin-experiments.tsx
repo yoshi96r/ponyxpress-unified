@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,21 +8,21 @@ import {
   Alert,
   Switch,
   ActivityIndicator,
-  Dimensions
-} from 'react-native';
-import { Stack } from 'expo-router';
-import { experimentService, Experiment } from '@/services/ExperimentService';
-import { 
-  FlaskConical, 
-  TrendingUp, 
-  TrendingDown, 
-  Users, 
+  Dimensions,
+} from "react-native";
+import { Stack } from "expo-router";
+import { experimentService, Experiment } from "@/services/ExperimentService";
+import {
+  FlaskConical,
+  TrendingUp,
+  TrendingDown,
+  Users,
   AlertTriangle,
   CheckCircle,
   XCircle,
   BarChart3,
-  Settings
-} from 'lucide-react-native';
+  Settings,
+} from "lucide-react-native";
 
 interface ExperimentCardProps {
   experiment: Experiment;
@@ -30,22 +30,30 @@ interface ExperimentCardProps {
   onUpdateRollout: (key: string, percentage: number) => void;
 }
 
-function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCardProps) {
-  const [rolloutInput, setRolloutInput] = useState(experiment.rolloutPercentage.toString());
+function ExperimentCard({
+  experiment,
+  onToggle,
+  onUpdateRollout,
+}: ExperimentCardProps) {
+  const [rolloutInput, setRolloutInput] = useState(
+    experiment.rolloutPercentage.toString(),
+  );
   const [analysis, setAnalysis] = useState<any>(null);
-  
+
   useEffect(() => {
     const loadAnalysis = async () => {
       try {
-        const analysisData = await experimentService.getExperimentAnalysis(experiment.key);
+        const analysisData = await experimentService.getExperimentAnalysis(
+          experiment.key,
+        );
         setAnalysis(analysisData);
       } catch (error) {
-        console.error('Failed to load experiment analysis:', error);
+        console.error("Failed to load experiment analysis:", error);
       }
     };
     loadAnalysis();
   }, [experiment.key]);
-  
+
   const handleRolloutUpdate = () => {
     const newPercentage = parseInt(rolloutInput) || 0;
     if (newPercentage !== experiment.rolloutPercentage) {
@@ -54,16 +62,20 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
   };
 
   const getStatusColor = () => {
-    if (!experiment.active) return '#666';
-    if (analysis?.lift.timeSaved && analysis.lift.timeSaved > 0) return '#34C759';
-    if (analysis?.lift.timeSaved && analysis.lift.timeSaved < -5) return '#FF3B30';
-    return '#FF9500';
+    if (!experiment.active) return "#666";
+    if (analysis?.lift.timeSaved && analysis.lift.timeSaved > 0)
+      return "#34C759";
+    if (analysis?.lift.timeSaved && analysis.lift.timeSaved < -5)
+      return "#FF3B30";
+    return "#FF9500";
   };
 
   const getStatusIcon = () => {
     if (!experiment.active) return <XCircle size={16} color="#666" />;
-    if (analysis?.lift.timeSaved && analysis.lift.timeSaved > 0) return <TrendingUp size={16} color="#34C759" />;
-    if (analysis?.lift.timeSaved && analysis.lift.timeSaved < -5) return <TrendingDown size={16} color="#FF3B30" />;
+    if (analysis?.lift.timeSaved && analysis.lift.timeSaved > 0)
+      return <TrendingUp size={16} color="#34C759" />;
+    if (analysis?.lift.timeSaved && analysis.lift.timeSaved < -5)
+      return <TrendingDown size={16} color="#FF3B30" />;
     return <AlertTriangle size={16} color="#FF9500" />;
   };
 
@@ -75,22 +87,22 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
           <Text style={styles.experimentName}>{experiment.name}</Text>
           {getStatusIcon()}
         </View>
-        
+
         <Switch
           value={experiment.active}
           onValueChange={(active) => onToggle(experiment.key, active)}
-          trackColor={{ false: '#ccc', true: '#34C759' }}
+          trackColor={{ false: "#ccc", true: "#34C759" }}
         />
       </View>
-      
+
       <Text style={styles.experimentDescription}>{experiment.description}</Text>
-      
+
       <View style={styles.experimentStats}>
         <View style={styles.statItem}>
           <Text style={styles.statLabel}>Rollout</Text>
           <Text style={styles.statValue}>{experiment.rolloutPercentage}%</Text>
         </View>
-        
+
         {analysis && (
           <>
             <View style={styles.statItem}>
@@ -99,30 +111,40 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
                 {analysis.control.count + analysis.treatment.count}
               </Text>
             </View>
-            
+
             <View style={styles.statItem}>
               <Text style={styles.statLabel}>Time Saved</Text>
-              <Text style={[
-                styles.statValue,
-                { color: (analysis.lift.timeSaved ?? 0) > 0 ? '#34C759' : '#FF3B30' }
-              ]}>
-                {(analysis.lift.timeSaved ?? 0) > 0 ? '+' : ''}{(analysis.lift.timeSaved ?? 0).toFixed(1)}min
+              <Text
+                style={[
+                  styles.statValue,
+                  {
+                    color:
+                      (analysis.lift.timeSaved ?? 0) > 0
+                        ? "#34C759"
+                        : "#FF3B30",
+                  },
+                ]}
+              >
+                {(analysis.lift.timeSaved ?? 0) > 0 ? "+" : ""}
+                {(analysis.lift.timeSaved ?? 0).toFixed(1)}min
               </Text>
             </View>
-            
+
             <View style={styles.statItem}>
               <Text style={styles.statLabel}>Significance</Text>
-              <Text style={[
-                styles.statValue,
-                { color: analysis.significance ? '#34C759' : '#FF9500' }
-              ]}>
-                {analysis.significance ? 'Yes' : 'No'}
+              <Text
+                style={[
+                  styles.statValue,
+                  { color: analysis.significance ? "#34C759" : "#FF9500" },
+                ]}
+              >
+                {analysis.significance ? "Yes" : "No"}
               </Text>
             </View>
           </>
         )}
       </View>
-      
+
       {analysis && (
         <View style={styles.variantComparison}>
           <View style={styles.variantItem}>
@@ -134,9 +156,9 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
               {analysis.control.count} routes
             </Text>
           </View>
-          
+
           <View style={styles.variantDivider} />
-          
+
           <View style={styles.variantItem}>
             <Text style={styles.variantLabel}>Treatment</Text>
             <Text style={styles.variantValue}>
@@ -148,20 +170,22 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
           </View>
         </View>
       )}
-      
+
       <View style={styles.safetyGate}>
         <Text style={styles.safetyTitle}>Safety Gates</Text>
         <Text style={styles.safetyText}>
-          Max travel time increase: {experiment.safetyGate.maxTravelTimeIncrease}%
+          Max travel time increase:{" "}
+          {experiment.safetyGate.maxTravelTimeIncrease}%
         </Text>
         <Text style={styles.safetyText}>
-          Auto-disable threshold: {(experiment.safetyGate.autoDisableThreshold * 100).toFixed(0)}%
+          Auto-disable threshold:{" "}
+          {(experiment.safetyGate.autoDisableThreshold * 100).toFixed(0)}%
         </Text>
         <Text style={styles.safetyText}>
           Min sample size: {experiment.safetyGate.minSampleSize}
         </Text>
       </View>
-      
+
       <View style={styles.rolloutControls}>
         <Text style={styles.rolloutLabel}>Adjust Rollout:</Text>
         <View style={styles.rolloutInputContainer}>
@@ -175,9 +199,11 @@ function ExperimentCard({ experiment, onToggle, onUpdateRollout }: ExperimentCar
           >
             <Text style={styles.rolloutButtonText}>-5%</Text>
           </TouchableOpacity>
-          
-          <Text style={styles.rolloutDisplay}>{experiment.rolloutPercentage}%</Text>
-          
+
+          <Text style={styles.rolloutDisplay}>
+            {experiment.rolloutPercentage}%
+          </Text>
+
           <TouchableOpacity
             style={styles.rolloutButton}
             onPress={() => {
@@ -208,7 +234,7 @@ export default function AdminExperimentsScreen() {
       const allExperiments = await experimentService.getAllExperiments();
       setExperiments(allExperiments);
     } catch (error) {
-      Alert.alert('Error', 'Failed to load experiments');
+      Alert.alert("Error", "Failed to load experiments");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -217,22 +243,22 @@ export default function AdminExperimentsScreen() {
 
   const handleToggleExperiment = async (key: string, active: boolean) => {
     try {
-      const experiment = experiments.find(e => e.key === key);
+      const experiment = experiments.find((e) => e.key === key);
       if (experiment) {
         experiment.active = active;
         experiment.updatedAt = new Date().toISOString();
-        
+
         // In a real app, this would make an API call
         // For now, we'll just update the local state
         setExperiments([...experiments]);
-        
+
         Alert.alert(
-          'Success',
-          `Experiment ${active ? 'activated' : 'deactivated'} successfully`
+          "Success",
+          `Experiment ${active ? "activated" : "deactivated"} successfully`,
         );
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to update experiment');
+      Alert.alert("Error", "Failed to update experiment");
     }
   };
 
@@ -241,30 +267,34 @@ export default function AdminExperimentsScreen() {
       const success = await experimentService.updateRollout(key, percentage);
       if (success) {
         await loadExperiments();
-        Alert.alert('Success', `Rollout updated to ${percentage}%`);
+        Alert.alert("Success", `Rollout updated to ${percentage}%`);
       } else {
-        Alert.alert('Error', 'Failed to update rollout');
+        Alert.alert("Error", "Failed to update rollout");
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to update rollout');
+      Alert.alert("Error", "Failed to update rollout");
     }
   };
 
   const showOverallStats = async () => {
     try {
-      const activeExperiments = experiments.filter(e => e.active);
+      const activeExperiments = experiments.filter((e) => e.active);
       const totalMetrics = await experimentService.getMetrics();
-      
+
       Alert.alert(
-        'Experiment Overview',
+        "Experiment Overview",
         `Active Experiments: ${activeExperiments.length}\n` +
-        `Total Metrics Recorded: ${totalMetrics.length}\n` +
-        `Last 24h Metrics: ${totalMetrics.filter(m => 
-          Date.now() - new Date(m.timestamp).getTime() < 24 * 60 * 60 * 1000
-        ).length}`
+          `Total Metrics Recorded: ${totalMetrics.length}\n` +
+          `Last 24h Metrics: ${
+            totalMetrics.filter(
+              (m) =>
+                Date.now() - new Date(m.timestamp).getTime() <
+                24 * 60 * 60 * 1000,
+            ).length
+          }`,
       );
     } catch (error) {
-      Alert.alert('Error', 'Failed to load metrics');
+      Alert.alert("Error", "Failed to load metrics");
     }
   };
 
@@ -279,18 +309,18 @@ export default function AdminExperimentsScreen() {
 
   return (
     <>
-      <Stack.Screen 
-        options={{ 
-          title: 'A/B Testing Dashboard',
+      <Stack.Screen
+        options={{
+          title: "A/B Testing Dashboard",
           headerRight: () => (
             <TouchableOpacity onPress={showOverallStats}>
               <BarChart3 size={24} color="white" />
             </TouchableOpacity>
-          )
-        }} 
+          ),
+        }}
       />
-      
-      <ScrollView 
+
+      <ScrollView
         style={styles.container}
         onScroll={() => {
           if (refreshing) {
@@ -324,7 +354,7 @@ export default function AdminExperimentsScreen() {
             />
           ))
         )}
-        
+
         <View style={styles.footer}>
           <Text style={styles.footerText}>
             💡 Experiments automatically disable if safety gates are triggered
@@ -338,196 +368,196 @@ export default function AdminExperimentsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f5f5f5",
   },
   loadingText: {
     marginTop: 16,
     fontSize: 16,
-    color: '#666',
+    color: "#666",
   },
   header: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   headerTitle: {
     fontSize: 24,
-    fontWeight: 'bold' as const,
-    color: '#333',
+    fontWeight: "bold" as const,
+    color: "#333",
     marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   experimentCard: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     margin: 16,
     padding: 16,
     borderRadius: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   experimentHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   experimentTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     flex: 1,
   },
   experimentName: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#333',
+    fontWeight: "600" as const,
+    color: "#333",
     marginLeft: 8,
     marginRight: 8,
     flex: 1,
   },
   experimentDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginBottom: 16,
   },
   experimentStats: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginBottom: 16,
   },
   statItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   statLabel: {
     fontSize: 12,
-    color: '#888',
+    color: "#888",
     marginBottom: 4,
   },
   statValue: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#333',
+    fontWeight: "600" as const,
+    color: "#333",
   },
   variantComparison: {
-    flexDirection: 'row',
-    backgroundColor: '#f8f8f8',
+    flexDirection: "row",
+    backgroundColor: "#f8f8f8",
     borderRadius: 8,
     padding: 12,
     marginBottom: 16,
   },
   variantItem: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: "center",
   },
   variantDivider: {
     width: 1,
-    backgroundColor: '#ddd',
+    backgroundColor: "#ddd",
     marginHorizontal: 12,
   },
   variantLabel: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    color: '#666',
+    fontWeight: "600" as const,
+    color: "#666",
     marginBottom: 4,
   },
   variantValue: {
     fontSize: 14,
-    fontWeight: '600' as const,
-    color: '#333',
+    fontWeight: "600" as const,
+    color: "#333",
     marginBottom: 2,
   },
   variantCount: {
     fontSize: 11,
-    color: '#888',
+    color: "#888",
   },
   safetyGate: {
-    backgroundColor: '#FFF9E6',
+    backgroundColor: "#FFF9E6",
     borderRadius: 8,
     padding: 12,
     marginBottom: 16,
   },
   safetyTitle: {
     fontSize: 12,
-    fontWeight: '600' as const,
-    color: '#B8860B',
+    fontWeight: "600" as const,
+    color: "#B8860B",
     marginBottom: 6,
   },
   safetyText: {
     fontSize: 11,
-    color: '#B8860B',
+    color: "#B8860B",
     marginBottom: 2,
   },
   rolloutControls: {
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: "#eee",
     paddingTop: 16,
   },
   rolloutLabel: {
     fontSize: 14,
-    fontWeight: '500' as const,
-    color: '#333',
+    fontWeight: "500" as const,
+    color: "#333",
     marginBottom: 8,
   },
   rolloutInputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
   },
   rolloutButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: "#007AFF",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
     marginHorizontal: 8,
   },
   rolloutButtonText: {
-    color: 'white',
-    fontWeight: '600' as const,
+    color: "white",
+    fontWeight: "600" as const,
     fontSize: 14,
   },
   rolloutDisplay: {
     fontSize: 18,
-    fontWeight: 'bold' as const,
-    color: '#333',
+    fontWeight: "bold" as const,
+    color: "#333",
     minWidth: 60,
-    textAlign: 'center',
+    textAlign: "center",
   },
   emptyState: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 60,
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '600' as const,
-    color: '#333',
+    fontWeight: "600" as const,
+    color: "#333",
     marginTop: 16,
     marginBottom: 8,
   },
   emptySubtitle: {
     fontSize: 14,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   footer: {
     padding: 20,
-    alignItems: 'center',
+    alignItems: "center",
   },
   footerText: {
     fontSize: 12,
-    color: '#888',
-    textAlign: 'center',
+    color: "#888",
+    textAlign: "center",
   },
 });

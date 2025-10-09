@@ -126,3 +126,15 @@ expect.extend({
 });
 
 export { render, screen, fireEvent, waitFor };
+
+// Placeholder test to prevent "Your test suite must contain at least one test" error
+describe('Test Utils', () => {
+  it('should export test utilities', () => {
+    expect(createTestQueryClient).toBeDefined();
+    expect(TestWrapper).toBeDefined();
+    expect(renderWithProviders).toBeDefined();
+    expect(mockDriver).toBeDefined();
+    expect(mockRoute).toBeDefined();
+    expect(mockLocation).toBeDefined();
+  });
+});

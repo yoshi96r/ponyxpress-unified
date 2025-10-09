@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pony-Xpress Screenshot Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .screenshot-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .device-frame {
+            width: 1284px;
+            height: 2778px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 60px;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            transform: scale(0.3);
+            transform-origin: top left;
+        }
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .status-bar {
+            height: 88px;
+            background: #1a1a1a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            font-size: 32px;
+        }
+        .content {
+            flex: 1;
+            padding: 40px;
+            overflow: hidden;
+        }
+        .header {
+            font-size: 72px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 48px;
+            color: #666;
+            margin-bottom: 60px;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+        .icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            margin-right: 40px;
+        }
+        .feature-text h3 {
+            font-size: 52px;
+            margin: 0 0 15px 0;
+            color: #1a1a1a;
+        }
+        .feature-text p {
+            font-size: 40px;
+            margin: 0;
+            color: #666;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px;
+            border-radius: 20px;
+            color: white;
+        }
+        .stat-value {
+            font-size: 96px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 40px;
+            opacity: 0.9;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .screenshot-list {
+            margin-top: 20px;
+        }
+        .screenshot-item {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .screenshot-item img {
+            max-width: 200px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h1>🍎 Pony-Xpress Screenshot Generator</h1>
+        <p>Generate App Store screenshots (1284 x 2778 pixels for 6.5" iPhone)</p>
+        <button onclick="generateScreenshot(1)">Screenshot 1: Dashboard</button>
+        <button onclick="generateScreenshot(2)">Screenshot 2: Tracking</button>
+        <button onclick="generateScreenshot(3)">Screenshot 3: Features</button>
+        <button onclick="generateScreenshot(4)">Screenshot 4: Analytics</button>
+        <button onclick="generateScreenshot(5)">Screenshot 5: Dark Mode</button>
+        <button onclick="generateAll()">Generate All 5</button>
+        <div class="screenshot-list" id="screenshots"></div>
+    </div>
+
+    <div class="screenshot-container" id="screenshot-container">
+        <div class="device-frame">
+            <div class="screen" id="screen">
+                <!-- Content will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const screenshots = {
+            1: {
+                title: "Pony-Xpress",
+                subtitle: "Logistics Management Platform",
+                content: `
+                    <div class="feature">
+                        <div class="icon">📦</div>
+                        <div class="feature-text">
+                            <h3>Real-time Tracking</h3>
+                            <p>Track every package with live GPS updates</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🚚</div>
+                        <div class="feature-text">
+                            <h3>Smart Routing</h3>
+                            <p>AI-powered route optimization</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🔔</div>
+                        <div class="feature-text">
+                            <h3>Auto Notifications</h3>
+                            <p>SMS, email, and push alerts</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📊</div>
+                        <div class="feature-text">
+                            <h3>Analytics Dashboard</h3>
+                            <p>Real-time business insights</p>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                title: "Live Package Tracking",
+                subtitle: "Know where every package is, always",
+                content: `
+                    <div class="feature">
+                        <div class="icon">🗺️</div>
+                        <div class="feature-text">
+                            <h3>GPS Map View</h3>
+                            <p>See all deliveries on interactive map</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">⏱️</div>
+                        <div class="feature-text">
+                            <h3>ETA Predictions</h3>
+                            <p>Accurate delivery time estimates</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📍</div>
+                        <div class="feature-text">
+                            <h3>Geofencing</h3>
+                            <p>Automatic alerts when packages arrive</p>
+                        </div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">On-Time Delivery</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">4.8★</div>
+                            <div class="stat-label">Customer Rating</div>
+                        </div>
+                    </div>
+                `
+            },
+            3: {
+                title: "Enterprise Features",
+                subtitle: "Everything you need to manage deliveries",
+                content: `
+                    <div class="feature">
+                        <div class="icon">🤖</div>
+                        <div class="feature-text">
+                            <h3>AI Route Optimization</h3>
+                            <p>Save time and fuel with smart routing</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">👥</div>
+                        <div class="feature-text">
+                            <h3>Team Management</h3>
+                            <p>Manage drivers and assignments</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📸</div>
+                        <div class="feature-text">
+                            <h3>Proof of Delivery</h3>
+                            <p>Photos and digital signatures</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🌐</div>
+                        <div class="feature-text">
+                            <h3>Multi-Platform</h3>
+                            <p>iOS, Android, and Web support</p>
+                        </div>
+                    </div>
+                `
+            },
+            4: {
+                title: "Business Analytics",
+                subtitle: "Data-driven delivery management",
+                content: `
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-label">Deliveries This Month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Active Drivers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">$48K</div>
+                            <div class="stat-label">Monthly Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">96%</div>
+                            <div class="stat-label">Customer Satisfaction</div>
+                        </div>
+                    </div>
+                    <div class="feature" style="margin-top: 60px;">
+                        <div class="icon">📈</div>
+                        <div class="feature-text">
+                            <h3>Real-time Reports</h3>
+                            <p>Track performance and optimize operations</p>
+                        </div>
+                    </div>
+                `
+            },
+            5: {
+                title: "Beautiful Design",
+                subtitle: "Dark mode and responsive interface",
+                content: `
+                    <div class="feature">
+                        <div class="icon">🌙</div>
+                        <div class="feature-text">
+                            <h3>Dark Mode Support</h3>
+                            <p>Easy on the eyes, day or night</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📱</div>
+                        <div class="feature-text">
+                            <h3>Responsive Design</h3>
+                            <p>Works perfectly on any device</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">⚡</div>
+                        <div class="feature-text">
+                            <h3>Offline Mode</h3>
+                            <p>Keep working without internet</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🔒</div>
+                        <div class="feature-text">
+                            <h3>Secure & Private</h3>
+                            <p>Enterprise-grade security</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function generateScreenshot(num) {
+            const screen = document.getElementById('screen');
+            const data = screenshots[num];
+            
+            screen.innerHTML = `
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <span>📶 🔋</span>
+                </div>
+                <div class="content">
+                    <div class="header">${data.title}</div>
+                    <div class="subtitle">${data.subtitle}</div>
+                    ${data.content}
+                </div>
+            `;
+
+            setTimeout(() => {
+                const deviceFrame = document.querySelector('.device-frame');
+                html2canvas(deviceFrame, {
+                    width: 1284,
+                    height: 2778,
+                    scale: 1,
+                    backgroundColor: '#FFFFFF'
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `pony-xpress-screenshot-${num}.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+
+                    // Add to preview
+                    const screenshotList = document.getElementById('screenshots');
+                    const item = document.createElement('div');
+                    item.className = 'screenshot-item';
+                    item.innerHTML = `
+                        <img src="${canvas.toDataURL()}" alt="Screenshot ${num}">
+                        <p>Screenshot ${num}</p>
+                    `;
+                    screenshotList.appendChild(item);
+                });
+            }, 100);
+        }
+
+        function generateAll() {
+            for (let i = 1; i <= 5; i++) {
+                setTimeout(() => generateScreenshot(i), i * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
+

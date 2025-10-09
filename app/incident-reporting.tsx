@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,32 +8,32 @@ import {
   Alert,
   Modal,
   TextInput,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { 
-  Shield, 
-  AlertTriangle, 
-  CheckCircle, 
-  Clock, 
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  Shield,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
   FileText,
   Camera,
   MapPin,
   User,
   Calendar,
   X,
-  Plus
-} from 'lucide-react-native';
+  Plus,
+} from "lucide-react-native";
 
 interface IncidentReport {
   id: string;
-  type: 'accident' | 'theft' | 'damage' | 'safety' | 'other';
-  severity: 'low' | 'medium' | 'high' | 'critical';
+  type: "accident" | "theft" | "damage" | "safety" | "other";
+  severity: "low" | "medium" | "high" | "critical";
   title: string;
   description: string;
   location: string;
   timestamp: string;
   reportedBy: string;
-  status: 'open' | 'investigating' | 'resolved' | 'closed';
+  status: "open" | "investigating" | "resolved" | "closed";
   photos?: string[];
   witnesses?: string[];
   followUpRequired: boolean;
@@ -43,22 +43,23 @@ interface SafetyMetric {
   label: string;
   value: number;
   unit: string;
-  trend: 'up' | 'down' | 'stable';
+  trend: "up" | "down" | "stable";
   color: string;
 }
 
 export default function IncidentReportingScreen() {
   const [incidents, setIncidents] = useState<IncidentReport[]>([]);
   const [showReportModal, setShowReportModal] = useState(false);
-  const [selectedIncident, setSelectedIncident] = useState<IncidentReport | null>(null);
+  const [selectedIncident, setSelectedIncident] =
+    useState<IncidentReport | null>(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [safetyMetrics, setSafetyMetrics] = useState<SafetyMetric[]>([]);
   const [newReport, setNewReport] = useState({
-    type: 'other' as IncidentReport['type'],
-    severity: 'low' as IncidentReport['severity'],
-    title: '',
-    description: '',
-    location: '',
+    type: "other" as IncidentReport["type"],
+    severity: "low" as IncidentReport["severity"],
+    title: "",
+    description: "",
+    location: "",
   });
 
   useEffect(() => {
@@ -69,48 +70,73 @@ export default function IncidentReportingScreen() {
     // Mock incident data
     const mockIncidents: IncidentReport[] = [
       {
-        id: '1',
-        type: 'accident',
-        severity: 'high',
-        title: 'Minor Vehicle Collision',
-        description: 'Rear-ended at traffic light. No injuries reported.',
-        location: '123 Main St, Anytown, ST',
-        timestamp: '2024-01-15 14:30',
-        reportedBy: 'John Smith',
-        status: 'investigating',
+        id: "1",
+        type: "accident",
+        severity: "high",
+        title: "Minor Vehicle Collision",
+        description: "Rear-ended at traffic light. No injuries reported.",
+        location: "123 Main St, Anytown, ST",
+        timestamp: "2024-01-15 14:30",
+        reportedBy: "John Smith",
+        status: "investigating",
         followUpRequired: true,
       },
       {
-        id: '2',
-        type: 'theft',
-        severity: 'medium',
-        title: 'Package Theft from Vehicle',
-        description: 'Two packages stolen from unlocked vehicle during delivery.',
-        location: '456 Oak Ave, Anytown, ST',
-        timestamp: '2024-01-14 16:45',
-        reportedBy: 'Sarah Johnson',
-        status: 'open',
+        id: "2",
+        type: "theft",
+        severity: "medium",
+        title: "Package Theft from Vehicle",
+        description:
+          "Two packages stolen from unlocked vehicle during delivery.",
+        location: "456 Oak Ave, Anytown, ST",
+        timestamp: "2024-01-14 16:45",
+        reportedBy: "Sarah Johnson",
+        status: "open",
         followUpRequired: true,
       },
       {
-        id: '3',
-        type: 'safety',
-        severity: 'low',
-        title: 'Slip and Fall',
-        description: 'Driver slipped on icy walkway. Minor bruising.',
-        location: '789 Pine Rd, Anytown, ST',
-        timestamp: '2024-01-13 09:15',
-        reportedBy: 'Mike Davis',
-        status: 'resolved',
+        id: "3",
+        type: "safety",
+        severity: "low",
+        title: "Slip and Fall",
+        description: "Driver slipped on icy walkway. Minor bruising.",
+        location: "789 Pine Rd, Anytown, ST",
+        timestamp: "2024-01-13 09:15",
+        reportedBy: "Mike Davis",
+        status: "resolved",
         followUpRequired: false,
       },
     ];
 
     const mockMetrics: SafetyMetric[] = [
-      { label: 'Days Without Incident', value: 12, unit: 'days', trend: 'up', color: '#4CAF50' },
-      { label: 'Total Incidents', value: 3, unit: 'this month', trend: 'down', color: '#FF9800' },
-      { label: 'Safety Score', value: 94, unit: '%', trend: 'up', color: '#2196F3' },
-      { label: 'Response Time', value: 2.5, unit: 'hours', trend: 'down', color: '#9C27B0' },
+      {
+        label: "Days Without Incident",
+        value: 12,
+        unit: "days",
+        trend: "up",
+        color: "#4CAF50",
+      },
+      {
+        label: "Total Incidents",
+        value: 3,
+        unit: "this month",
+        trend: "down",
+        color: "#FF9800",
+      },
+      {
+        label: "Safety Score",
+        value: 94,
+        unit: "%",
+        trend: "up",
+        color: "#2196F3",
+      },
+      {
+        label: "Response Time",
+        value: 2.5,
+        unit: "hours",
+        trend: "down",
+        color: "#9C27B0",
+      },
     ];
 
     setIncidents(mockIncidents);
@@ -119,47 +145,67 @@ export default function IncidentReportingScreen() {
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'accident': return AlertTriangle;
-      case 'theft': return Shield;
-      case 'damage': return FileText;
-      case 'safety': return Shield;
-      default: return FileText;
+      case "accident":
+        return AlertTriangle;
+      case "theft":
+        return Shield;
+      case "damage":
+        return FileText;
+      case "safety":
+        return Shield;
+      default:
+        return FileText;
     }
   };
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'critical': return '#D32F2F';
-      case 'high': return '#F44336';
-      case 'medium': return '#FF9800';
-      case 'low': return '#4CAF50';
-      default: return '#666';
+      case "critical":
+        return "#D32F2F";
+      case "high":
+        return "#F44336";
+      case "medium":
+        return "#FF9800";
+      case "low":
+        return "#4CAF50";
+      default:
+        return "#666";
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'open': return '#F44336';
-      case 'investigating': return '#FF9800';
-      case 'resolved': return '#4CAF50';
-      case 'closed': return '#666';
-      default: return '#666';
+      case "open":
+        return "#F44336";
+      case "investigating":
+        return "#FF9800";
+      case "resolved":
+        return "#4CAF50";
+      case "closed":
+        return "#666";
+      default:
+        return "#666";
     }
   };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'open': return AlertTriangle;
-      case 'investigating': return Clock;
-      case 'resolved': return CheckCircle;
-      case 'closed': return CheckCircle;
-      default: return Clock;
+      case "open":
+        return AlertTriangle;
+      case "investigating":
+        return Clock;
+      case "resolved":
+        return CheckCircle;
+      case "closed":
+        return CheckCircle;
+      default:
+        return Clock;
     }
   };
 
   const submitReport = () => {
     if (!newReport.title.trim() || !newReport.description.trim()) {
-      Alert.alert('Error', 'Please fill in all required fields.');
+      Alert.alert("Error", "Please fill in all required fields.");
       return;
     }
 
@@ -167,22 +213,23 @@ export default function IncidentReportingScreen() {
       id: Date.now().toString(),
       ...newReport,
       timestamp: new Date().toLocaleString(),
-      reportedBy: 'Current User',
-      status: 'open',
-      followUpRequired: newReport.severity === 'high' || newReport.severity === 'critical',
+      reportedBy: "Current User",
+      status: "open",
+      followUpRequired:
+        newReport.severity === "high" || newReport.severity === "critical",
     };
 
-    setIncidents(prev => [report, ...prev]);
+    setIncidents((prev) => [report, ...prev]);
     setNewReport({
-      type: 'other',
-      severity: 'low',
-      title: '',
-      description: '',
-      location: '',
+      type: "other",
+      severity: "low",
+      title: "",
+      description: "",
+      location: "",
     });
     setShowReportModal(false);
-    
-    Alert.alert('Success', 'Incident report submitted successfully.');
+
+    Alert.alert("Success", "Incident report submitted successfully.");
   };
 
   const viewIncidentDetails = (incident: IncidentReport) => {
@@ -192,9 +239,12 @@ export default function IncidentReportingScreen() {
 
   const getTrendIcon = (trend: string) => {
     switch (trend) {
-      case 'up': return '📈';
-      case 'down': return '📉';
-      default: return '➡️';
+      case "up":
+        return "📈";
+      case "down":
+        return "📉";
+      default:
+        return "➡️";
     }
   };
 
@@ -221,7 +271,9 @@ export default function IncidentReportingScreen() {
               <View key={index} style={styles.metricCard}>
                 <View style={styles.metricHeader}>
                   <Text style={styles.metricLabel}>{metric.label}</Text>
-                  <Text style={styles.trendIcon}>{getTrendIcon(metric.trend)}</Text>
+                  <Text style={styles.trendIcon}>
+                    {getTrendIcon(metric.trend)}
+                  </Text>
                 </View>
                 <Text style={[styles.metricValue, { color: metric.color }]}>
                   {metric.value} {metric.unit}
@@ -234,11 +286,11 @@ export default function IncidentReportingScreen() {
         {/* Recent Incidents */}
         <View style={styles.incidentsContainer}>
           <Text style={styles.sectionTitle}>Recent Incidents</Text>
-          
+
           {incidents.map((incident) => {
             const TypeIcon = getTypeIcon(incident.type);
             const StatusIcon = getStatusIcon(incident.status);
-            
+
             return (
               <TouchableOpacity
                 key={incident.id}
@@ -247,26 +299,38 @@ export default function IncidentReportingScreen() {
               >
                 <View style={styles.incidentHeader}>
                   <View style={styles.incidentInfo}>
-                    <TypeIcon size={20} color={getSeverityColor(incident.severity)} />
+                    <TypeIcon
+                      size={20}
+                      color={getSeverityColor(incident.severity)}
+                    />
                     <View style={styles.incidentDetails}>
                       <Text style={styles.incidentTitle}>{incident.title}</Text>
                       <Text style={styles.incidentType}>
-                        {incident.type.toUpperCase()} • {incident.severity.toUpperCase()}
+                        {incident.type.toUpperCase()} •{" "}
+                        {incident.severity.toUpperCase()}
                       </Text>
                     </View>
                   </View>
                   <View style={styles.incidentStatus}>
-                    <StatusIcon size={16} color={getStatusColor(incident.status)} />
-                    <Text style={[styles.statusText, { color: getStatusColor(incident.status) }]}>
+                    <StatusIcon
+                      size={16}
+                      color={getStatusColor(incident.status)}
+                    />
+                    <Text
+                      style={[
+                        styles.statusText,
+                        { color: getStatusColor(incident.status) },
+                      ]}
+                    >
                       {incident.status.toUpperCase()}
                     </Text>
                   </View>
                 </View>
-                
+
                 <Text style={styles.incidentDescription} numberOfLines={2}>
                   {incident.description}
                 </Text>
-                
+
                 <View style={styles.incidentFooter}>
                   <View style={styles.locationInfo}>
                     <MapPin size={12} color="#666" />
@@ -274,7 +338,7 @@ export default function IncidentReportingScreen() {
                   </View>
                   <Text style={styles.timestamp}>{incident.timestamp}</Text>
                 </View>
-                
+
                 {incident.followUpRequired && (
                   <View style={styles.followUpBadge}>
                     <Text style={styles.followUpText}>Follow-up Required</Text>
@@ -305,19 +369,23 @@ export default function IncidentReportingScreen() {
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Incident Type</Text>
               <View style={styles.typeSelector}>
-                {(['accident', 'theft', 'damage', 'safety', 'other'] as const).map((type) => (
+                {(
+                  ["accident", "theft", "damage", "safety", "other"] as const
+                ).map((type) => (
                   <TouchableOpacity
                     key={type}
                     style={[
                       styles.typeButton,
-                      newReport.type === type && styles.typeButtonActive
+                      newReport.type === type && styles.typeButtonActive,
                     ]}
                     onPress={() => setNewReport({ ...newReport, type })}
                   >
-                    <Text style={[
-                      styles.typeButtonText,
-                      newReport.type === type && styles.typeButtonTextActive
-                    ]}>
+                    <Text
+                      style={[
+                        styles.typeButtonText,
+                        newReport.type === type && styles.typeButtonTextActive,
+                      ]}
+                    >
                       {type.charAt(0).toUpperCase() + type.slice(1)}
                     </Text>
                   </TouchableOpacity>
@@ -329,24 +397,35 @@ export default function IncidentReportingScreen() {
             <View style={styles.formSection}>
               <Text style={styles.formLabel}>Severity</Text>
               <View style={styles.severitySelector}>
-                {(['low', 'medium', 'high', 'critical'] as const).map((severity) => (
-                  <TouchableOpacity
-                    key={severity}
-                    style={[
-                      styles.severityButton,
-                      { borderColor: getSeverityColor(severity) },
-                      newReport.severity === severity && { backgroundColor: getSeverityColor(severity) }
-                    ]}
-                    onPress={() => setNewReport({ ...newReport, severity })}
-                  >
-                    <Text style={[
-                      styles.severityButtonText,
-                      { color: newReport.severity === severity ? '#fff' : getSeverityColor(severity) }
-                    ]}>
-                      {severity.toUpperCase()}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+                {(["low", "medium", "high", "critical"] as const).map(
+                  (severity) => (
+                    <TouchableOpacity
+                      key={severity}
+                      style={[
+                        styles.severityButton,
+                        { borderColor: getSeverityColor(severity) },
+                        newReport.severity === severity && {
+                          backgroundColor: getSeverityColor(severity),
+                        },
+                      ]}
+                      onPress={() => setNewReport({ ...newReport, severity })}
+                    >
+                      <Text
+                        style={[
+                          styles.severityButtonText,
+                          {
+                            color:
+                              newReport.severity === severity
+                                ? "#fff"
+                                : getSeverityColor(severity),
+                          },
+                        ]}
+                      >
+                        {severity.toUpperCase()}
+                      </Text>
+                    </TouchableOpacity>
+                  ),
+                )}
               </View>
             </View>
 
@@ -357,7 +436,9 @@ export default function IncidentReportingScreen() {
                 style={styles.textInput}
                 placeholder="Brief description of the incident"
                 value={newReport.title}
-                onChangeText={(text) => setNewReport({ ...newReport, title: text })}
+                onChangeText={(text) =>
+                  setNewReport({ ...newReport, title: text })
+                }
               />
             </View>
 
@@ -368,7 +449,9 @@ export default function IncidentReportingScreen() {
                 style={[styles.textInput, styles.textArea]}
                 placeholder="Detailed description of what happened"
                 value={newReport.description}
-                onChangeText={(text) => setNewReport({ ...newReport, description: text })}
+                onChangeText={(text) =>
+                  setNewReport({ ...newReport, description: text })
+                }
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
@@ -382,7 +465,9 @@ export default function IncidentReportingScreen() {
                 style={styles.textInput}
                 placeholder="Where did this incident occur?"
                 value={newReport.location}
-                onChangeText={(text) => setNewReport({ ...newReport, location: text })}
+                onChangeText={(text) =>
+                  setNewReport({ ...newReport, location: text })
+                }
               />
             </View>
 
@@ -402,9 +487,15 @@ export default function IncidentReportingScreen() {
 
           <View style={styles.modalActions}>
             <TouchableOpacity
-              style={[styles.submitButton, (!newReport.title.trim() || !newReport.description.trim()) && styles.submitButtonDisabled]}
+              style={[
+                styles.submitButton,
+                (!newReport.title.trim() || !newReport.description.trim()) &&
+                  styles.submitButtonDisabled,
+              ]}
               onPress={submitReport}
-              disabled={!newReport.title.trim() || !newReport.description.trim()}
+              disabled={
+                !newReport.title.trim() || !newReport.description.trim()
+              }
             >
               <Text style={styles.submitButtonText}>Submit Report</Text>
             </TouchableOpacity>
@@ -431,33 +522,63 @@ export default function IncidentReportingScreen() {
               <View style={styles.detailSection}>
                 <Text style={styles.detailTitle}>{selectedIncident.title}</Text>
                 <View style={styles.detailTags}>
-                  <View style={[styles.tag, { backgroundColor: getSeverityColor(selectedIncident.severity) }]}>
-                    <Text style={styles.tagText}>{selectedIncident.severity.toUpperCase()}</Text>
+                  <View
+                    style={[
+                      styles.tag,
+                      {
+                        backgroundColor: getSeverityColor(
+                          selectedIncident.severity,
+                        ),
+                      },
+                    ]}
+                  >
+                    <Text style={styles.tagText}>
+                      {selectedIncident.severity.toUpperCase()}
+                    </Text>
                   </View>
-                  <View style={[styles.tag, { backgroundColor: getStatusColor(selectedIncident.status) }]}>
-                    <Text style={styles.tagText}>{selectedIncident.status.toUpperCase()}</Text>
+                  <View
+                    style={[
+                      styles.tag,
+                      {
+                        backgroundColor: getStatusColor(
+                          selectedIncident.status,
+                        ),
+                      },
+                    ]}
+                  >
+                    <Text style={styles.tagText}>
+                      {selectedIncident.status.toUpperCase()}
+                    </Text>
                   </View>
                 </View>
               </View>
 
               <View style={styles.detailSection}>
                 <Text style={styles.detailLabel}>Description</Text>
-                <Text style={styles.detailText}>{selectedIncident.description}</Text>
+                <Text style={styles.detailText}>
+                  {selectedIncident.description}
+                </Text>
               </View>
 
               <View style={styles.detailSection}>
                 <Text style={styles.detailLabel}>Details</Text>
                 <View style={styles.detailItem}>
                   <MapPin size={16} color="#666" />
-                  <Text style={styles.detailItemText}>{selectedIncident.location}</Text>
+                  <Text style={styles.detailItemText}>
+                    {selectedIncident.location}
+                  </Text>
                 </View>
                 <View style={styles.detailItem}>
                   <Calendar size={16} color="#666" />
-                  <Text style={styles.detailItemText}>{selectedIncident.timestamp}</Text>
+                  <Text style={styles.detailItemText}>
+                    {selectedIncident.timestamp}
+                  </Text>
                 </View>
                 <View style={styles.detailItem}>
                   <User size={16} color="#666" />
-                  <Text style={styles.detailItemText}>Reported by {selectedIncident.reportedBy}</Text>
+                  <Text style={styles.detailItemText}>
+                    Reported by {selectedIncident.reportedBy}
+                  </Text>
                 </View>
               </View>
 
@@ -481,41 +602,41 @@ export default function IncidentReportingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#003F87',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#003F87",
     paddingHorizontal: 20,
     paddingVertical: 16,
   },
   title: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontWeight: "bold",
+    color: "#fff",
   },
   reportButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F44336',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#F44336",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
     gap: 6,
   },
   reportButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   metricsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     margin: 20,
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -523,31 +644,31 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 16,
   },
   metricsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
   },
   metricCard: {
     flex: 1,
-    minWidth: '45%',
-    backgroundColor: '#f5f5f5',
+    minWidth: "45%",
+    backgroundColor: "#f5f5f5",
     borderRadius: 8,
     padding: 16,
   },
   metricHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   metricLabel: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
     flex: 1,
   },
   trendIcon: {
@@ -555,35 +676,35 @@ const styles = StyleSheet.create({
   },
   metricValue: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   incidentsContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     marginHorizontal: 20,
     marginBottom: 20,
     borderRadius: 12,
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   incidentItem: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
     borderRadius: 8,
     padding: 16,
     marginBottom: 12,
   },
   incidentHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 8,
   },
   incidentInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
     flex: 1,
   },
@@ -592,78 +713,78 @@ const styles = StyleSheet.create({
   },
   incidentTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 2,
   },
   incidentType: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   incidentStatus: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
   },
   statusText: {
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   incidentDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
     marginBottom: 12,
   },
   incidentFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   locationInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
     flex: 1,
   },
   locationText: {
     fontSize: 12,
-    color: '#666',
+    color: "#666",
   },
   timestamp: {
     fontSize: 12,
-    color: '#999',
+    color: "#999",
   },
   followUpBadge: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: "#FFF3E0",
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
     marginTop: 8,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   followUpText: {
     fontSize: 10,
-    color: '#FF9800',
-    fontWeight: 'bold',
+    color: "#FF9800",
+    fontWeight: "bold",
   },
   modalContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
+    borderBottomColor: "#E0E0E0",
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   modalContent: {
     flex: 1,
@@ -674,36 +795,36 @@ const styles = StyleSheet.create({
   },
   formLabel: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 8,
   },
   typeSelector: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
   },
   typeButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: "#E0E0E0",
   },
   typeButtonActive: {
-    backgroundColor: '#003F87',
-    borderColor: '#003F87',
+    backgroundColor: "#003F87",
+    borderColor: "#003F87",
   },
   typeButtonText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   typeButtonTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   severitySelector: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
   },
   severityButton: {
@@ -711,15 +832,15 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 6,
     borderWidth: 2,
-    alignItems: 'center',
+    alignItems: "center",
   },
   severityButtonText: {
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   textInput: {
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: "#E0E0E0",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 12,
@@ -727,12 +848,12 @@ const styles = StyleSheet.create({
   },
   textArea: {
     minHeight: 100,
-    textAlignVertical: 'top',
+    textAlignVertical: "top",
   },
   optionButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f5f5f5",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 8,
@@ -741,38 +862,38 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   modalActions: {
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: '#E0E0E0',
+    borderTopColor: "#E0E0E0",
   },
   submitButton: {
-    backgroundColor: '#F44336',
+    backgroundColor: "#F44336",
     paddingVertical: 16,
     borderRadius: 8,
-    alignItems: 'center',
+    alignItems: "center",
   },
   submitButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: "#ccc",
   },
   submitButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   detailSection: {
     marginBottom: 24,
   },
   detailTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 8,
   },
   detailTags: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
   },
   tag: {
@@ -781,45 +902,45 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   tagText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   detailLabel: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
     marginBottom: 8,
   },
   detailText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     lineHeight: 20,
   },
   detailItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 8,
   },
   detailItemText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   followUpSection: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: "#FFF3E0",
     borderRadius: 8,
     padding: 16,
-    flexDirection: 'column',
+    flexDirection: "column",
     gap: 8,
   },
   followUpTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FF9800',
+    fontWeight: "bold",
+    color: "#FF9800",
   },
   followUpDescription: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
 });

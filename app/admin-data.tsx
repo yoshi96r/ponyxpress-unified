@@ -1,82 +1,89 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Database, HardDrive, Upload, Download, Archive, Trash2 } from 'lucide-react-native';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  Database,
+  HardDrive,
+  Upload,
+  Download,
+  Archive,
+  Trash2,
+} from "lucide-react-native";
 
 interface DataSource {
   id: string;
   name: string;
-  type: 'database' | 'file' | 'api';
+  type: "database" | "file" | "api";
   size: string;
   lastBackup: string;
-  status: 'active' | 'syncing' | 'error';
+  status: "active" | "syncing" | "error";
 }
 
 const mockDataSources: DataSource[] = [
   {
-    id: '1',
-    name: 'Route Database',
-    type: 'database',
-    size: '2.3GB',
-    lastBackup: '2 hours ago',
-    status: 'active'
+    id: "1",
+    name: "Route Database",
+    type: "database",
+    size: "2.3GB",
+    lastBackup: "2 hours ago",
+    status: "active",
   },
   {
-    id: '2',
-    name: 'Driver Records',
-    type: 'database',
-    size: '456MB',
-    lastBackup: '1 hour ago',
-    status: 'active'
+    id: "2",
+    name: "Driver Records",
+    type: "database",
+    size: "456MB",
+    lastBackup: "1 hour ago",
+    status: "active",
   },
   {
-    id: '3',
-    name: 'Package Tracking',
-    type: 'api',
-    size: '1.8GB',
-    lastBackup: '30 min ago',
-    status: 'syncing'
+    id: "3",
+    name: "Package Tracking",
+    type: "api",
+    size: "1.8GB",
+    lastBackup: "30 min ago",
+    status: "syncing",
   },
   {
-    id: '4',
-    name: 'System Logs',
-    type: 'file',
-    size: '892MB',
-    lastBackup: '4 hours ago',
-    status: 'error'
-  }
+    id: "4",
+    name: "System Logs",
+    type: "file",
+    size: "892MB",
+    lastBackup: "4 hours ago",
+    status: "error",
+  },
 ];
 
 export default function AdminDataScreen() {
   const insets = useSafeAreaInsets();
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
 
-  const getStatusColor = (status: DataSource['status']) => {
+  const getStatusColor = (status: DataSource["status"]) => {
     switch (status) {
-      case 'active':
-        return '#10B981';
-      case 'syncing':
-        return '#F59E0B';
-      case 'error':
-        return '#EF4444';
+      case "active":
+        return "#10B981";
+      case "syncing":
+        return "#F59E0B";
+      case "error":
+        return "#EF4444";
       default:
-        return '#6B7280';
+        return "#6B7280";
     }
   };
 
-  const getTypeIcon = (type: DataSource['type']) => {
+  const getTypeIcon = (type: DataSource["type"]) => {
     switch (type) {
-      case 'database':
+      case "database":
         return <Database size={20} color="#003F87" />;
-      case 'file':
+      case "file":
         return <HardDrive size={20} color="#8B5CF6" />;
-      case 'api':
+      case "api":
         return <Upload size={20} color="#10B981" />;
       default:
         return <Database size={20} color="#6B7280" />;
@@ -116,9 +123,13 @@ export default function AdminDataScreen() {
               key={source.id}
               style={[
                 styles.sourceCard,
-                selectedSource === source.id && styles.sourceCardSelected
+                selectedSource === source.id && styles.sourceCardSelected,
               ]}
-              onPress={() => setSelectedSource(selectedSource === source.id ? null : source.id)}
+              onPress={() =>
+                setSelectedSource(
+                  selectedSource === source.id ? null : source.id,
+                )
+              }
             >
               <View style={styles.sourceHeader}>
                 <View style={styles.sourceInfo}>
@@ -129,10 +140,12 @@ export default function AdminDataScreen() {
                   </View>
                 </View>
                 <View style={styles.sourceStatus}>
-                  <View style={[
-                    styles.statusIndicator,
-                    { backgroundColor: getStatusColor(source.status) }
-                  ]} />
+                  <View
+                    style={[
+                      styles.statusIndicator,
+                      { backgroundColor: getStatusColor(source.status) },
+                    ]}
+                  />
                   <Text style={styles.statusText}>{source.status}</Text>
                 </View>
               </View>
@@ -158,9 +171,13 @@ export default function AdminDataScreen() {
                     <Download size={16} color="#003F87" />
                     <Text style={styles.actionText}>Export</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={[styles.actionButton, styles.dangerButton]}>
+                  <TouchableOpacity
+                    style={[styles.actionButton, styles.dangerButton]}
+                  >
                     <Trash2 size={16} color="#EF4444" />
-                    <Text style={[styles.actionText, { color: '#EF4444' }]}>Delete</Text>
+                    <Text style={[styles.actionText, { color: "#EF4444" }]}>
+                      Delete
+                    </Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -175,7 +192,7 @@ export default function AdminDataScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
   },
   content: {
     flex: 1,
@@ -186,26 +203,26 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: "#6B7280",
   },
   statsGrid: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     marginBottom: 32,
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     padding: 16,
     borderRadius: 12,
-    alignItems: 'center',
-    shadowColor: '#000',
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -213,31 +230,31 @@ const styles = StyleSheet.create({
   },
   statValue: {
     fontSize: 20,
-    fontWeight: 'bold' as const,
-    color: '#1F2937',
+    fontWeight: "bold" as const,
+    color: "#1F2937",
     marginTop: 8,
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#6B7280',
-    textAlign: 'center' as const,
+    color: "#6B7280",
+    textAlign: "center" as const,
   },
   section: {
     marginBottom: 32,
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginBottom: 16,
   },
   sourceCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -245,17 +262,17 @@ const styles = StyleSheet.create({
   },
   sourceCardSelected: {
     borderWidth: 2,
-    borderColor: '#003F87',
+    borderColor: "#003F87",
   },
   sourceHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 12,
   },
   sourceInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
   },
   sourceDetails: {
@@ -263,18 +280,18 @@ const styles = StyleSheet.create({
   },
   sourceName: {
     fontSize: 16,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
     marginBottom: 2,
   },
   sourceType: {
     fontSize: 12,
-    color: '#6B7280',
-    textTransform: 'capitalize' as const,
+    color: "#6B7280",
+    textTransform: "capitalize" as const,
   },
   sourceStatus: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 6,
   },
   statusIndicator: {
@@ -284,49 +301,49 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 12,
-    color: '#6B7280',
-    textTransform: 'capitalize' as const,
+    color: "#6B7280",
+    textTransform: "capitalize" as const,
   },
   sourceMetrics: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginBottom: 12,
   },
   metric: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   metricLabel: {
     fontSize: 12,
-    color: '#6B7280',
+    color: "#6B7280",
     marginBottom: 4,
   },
   metricValue: {
     fontSize: 14,
-    fontWeight: '600' as const,
-    color: '#1F2937',
+    fontWeight: "600" as const,
+    color: "#1F2937",
   },
   sourceActions: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
+    borderTopColor: "#E5E7EB",
   },
   actionButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: "#F3F4F6",
     borderRadius: 8,
     gap: 6,
   },
   dangerButton: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: "#FEE2E2",
   },
   actionText: {
     fontSize: 12,
-    color: '#003F87',
-    fontWeight: '600' as const,
+    color: "#003F87",
+    fontWeight: "600" as const,
   },
 });
