@@ -1,0 +1,142 @@
+nohup: ignoring input
+✅ Loaded complete test credentials
+📊 USPS Roles: 17
+📊 FairFlow Roles: 20
+🎯 Fixed Backend Server Started
+📡 Serving on ports: 3000, 3002, 3003
+🔐 All 37 roles ready for authentication
+🌐 CORS enabled for all origins
+✅ All errors fixed - Ready for production use
+📋 Available endpoints:
+  - GET /api/health (Main server health)
+  - GET /api/usps/health (USPS server health)
+  - GET /api/fairflow/health (FairFlow server health)
+  - POST /api/usps/auth/login (USPS authentication)
+  - POST /api/fairflow/auth/login (FairFlow authentication)
+  - GET /api/roles (All available roles)
+🚀 Fixed Backend Server running on http://localhost:3000
+📊 USPS Roles: 17
+📊 FairFlow Roles: 20
+📊 Total Roles: 37
+⚠️ Port 3000 already in use, skipping...
+🚀 Fixed Backend Server running on http://localhost:3002
+📊 USPS Roles: 17
+📊 FairFlow Roles: 20
+📊 Total Roles: 37
+🚀 Fixed Backend Server running on http://localhost:3003
+📊 USPS Roles: 17
+📊 FairFlow Roles: 20
+📊 Total Roles: 37
+📡 GET /api/usps/health - Origin: none
+📡 GET /api/fairflow/health - Origin: none
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: SADMIN001
+✅ USPS Login success: SADMIN001 (super_admin)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: LOGMGR001
+✅ USPS Login success: LOGMGR001 (logistics_manager)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: OPMGR001
+✅ USPS Login success: OPMGR001 (operations_manager)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: RTSUP001
+✅ USPS Login success: RTSUP001 (route_supervisor)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: WHMGR001
+✅ USPS Login success: WHMGR001 (warehouse_manager)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: CS001
+✅ USPS Login success: CS001 (customer_service)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: FLMGR001
+✅ USPS Login success: FLMGR001 (fleet_manager)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: ANMGR001
+✅ USPS Login success: ANMGR001 (analytics_manager)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: QA001
+✅ USPS Login success: QA001 (quality_assurance)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: TRAIN001
+✅ USPS Login success: TRAIN001 (training_coordinator)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: MAINT001
+✅ USPS Login success: MAINT001 (maintenance_supervisor)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: SEC001
+✅ USPS Login success: SEC001 (security_officer)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: ADMIN001
+✅ USPS Login success: ADMIN001 (admin)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: DRV001
+✅ USPS Login success: DRV001 (driver)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: DISP001
+✅ USPS Login success: DISP001 (dispatcher)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: SUP001
+✅ USPS Login success: SUP001 (supervisor)
+📡 POST /api/usps/auth/login - Origin: none
+🔐 USPS Login attempt: WH001
+✅ USPS Login success: WH001 (warehouse)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: super.admin@fairflow.com
+✅ FairFlow Login success: super.admin@fairflow.com (super_admin)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: logistics.manager@fairflow.com
+✅ FairFlow Login success: logistics.manager@fairflow.com (logistics_manager)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: operations.manager@fairflow.com
+✅ FairFlow Login success: operations.manager@fairflow.com (operations_manager)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: route.supervisor@fairflow.com
+✅ FairFlow Login success: route.supervisor@fairflow.com (route_supervisor)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: warehouse.manager@fairflow.com
+✅ FairFlow Login success: warehouse.manager@fairflow.com (warehouse_manager)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: fleet.manager@fairflow.com
+✅ FairFlow Login success: fleet.manager@fairflow.com (fleet_manager)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: analytics.manager@fairflow.com
+✅ FairFlow Login success: analytics.manager@fairflow.com (analytics_manager)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: qa@fairflow.com
+✅ FairFlow Login success: qa@fairflow.com (quality_assurance)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: training@fairflow.com
+✅ FairFlow Login success: training@fairflow.com (training_coordinator)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: maintenance@fairflow.com
+✅ FairFlow Login success: maintenance@fairflow.com (maintenance_supervisor)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: security@fairflow.com
+✅ FairFlow Login success: security@fairflow.com (security_officer)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: master.admin@fairflow.com
+✅ FairFlow Login success: master.admin@fairflow.com (master_admin)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: admin@fairflow.com
+✅ FairFlow Login success: admin@fairflow.com (admin)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: customer@fairflow.com
+✅ FairFlow Login success: customer@fairflow.com (customer)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: driver@fairflow.com
+✅ FairFlow Login success: driver@fairflow.com (driver)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: dispatcher@fairflow.com
+✅ FairFlow Login success: dispatcher@fairflow.com (dispatcher)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: business@fairflow.com
+✅ FairFlow Login success: business@fairflow.com (business)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: support@fairflow.com
+✅ FairFlow Login success: support@fairflow.com (support)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: vendor@fairflow.com
+✅ FairFlow Login success: vendor@fairflow.com (vendor)
+📡 POST /api/fairflow/auth/login - Origin: none
+🔐 FairFlow Login attempt: rider@fairflow.com
+✅ FairFlow Login success: rider@fairflow.com (rider)
