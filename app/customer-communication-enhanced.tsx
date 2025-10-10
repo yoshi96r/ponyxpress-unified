@@ -335,7 +335,7 @@ export default function CustomerCommunicationScreen() {
                     key={index}
                     style={styles.templateButton}
                     onPress={() => {
-                      setMessage(template);
+                      setMessageContent(template);
                     }}
                   >
                     <Text style={styles.templateText}>

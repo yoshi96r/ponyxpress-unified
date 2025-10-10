@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "PonyXpress",
+    "name": "FairFlow Logistics",
     "slug": "ponyxpress-unified-logistics",
     "version": "2.0.0",
     "orientation": "portrait",
@@ -16,7 +16,7 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ponyxpress.unified",
+      "bundleIdentifier": "com.fairflow.logistics",
       "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "This app uses the camera to capture delivery proof photos and scan packages.",
@@ -32,7 +32,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1a365d"
       },
-      "package": "com.ponyxpress.unified",
+      "package": "com.fairflow.logistics",
       "versionCode": 2,
       "permissions": [
         "CAMERA",
@@ -51,18 +51,20 @@
       "favicon": "./assets/images/favicon.png",
       "bundler": "metro"
     },
+    "scheme": "fairflow",
     "plugins": [
       "expo-router",
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow PonyXpress to access your camera to capture delivery proof photos."
+          "cameraPermission": "Allow FairFlow Logistics to access your camera to capture delivery proof photos and scan packages."
         }
       ],
+
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow PonyXpress to use your location for accurate delivery tracking."
+          "locationAlwaysAndWhenInUsePermission": "Allow FairFlow Logistics to use your location for accurate delivery tracking and route optimization."
         }
       ]
     ],
@@ -70,9 +72,9 @@
       "router": {
         "origin": false
       },
-      "scheme": "ponyxpress",
+      "scheme": "fairflow",
       "environment": "production",
-      "apiUrl": "https://api.ponyxpress.com",
+      "apiUrl": "https://api.fairflow.com",
       "eas": {
         "projectId": "ce6ac63f-6d0b-4358-8b26-714e230d8532"
       }

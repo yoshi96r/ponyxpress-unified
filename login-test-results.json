@@ -5,11 +5,14 @@
       "user": {
         "id": "ADMIN001",
         "name": "USPS Admin",
-        "email": "admin@ponyxpress.com",
         "role": "admin",
-        "employeeId": "ADMIN001"
+        "server": "usps",
+        "permissions": [
+          "all"
+        ],
+        "email": "admin@ponyxpress.com"
       },
-      "token": "mock-jwt-token-admin-1759963873107",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkFETUlOMDAxIiwicm9sZSI6ImFkbWluIiwibmFtZSI6IlVTUFMgQWRtaW4iLCJzZXJ2ZXIiOiJ1c3BzIiwicGVybWlzc2lvbnMiOlsiYWxsIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtYWRtaW4=",
       "server": "usps",
       "credentials": {
         "employeeId": "ADMIN001",
@@ -23,11 +26,16 @@
       "user": {
         "id": "DRV001",
         "name": "Test Driver",
-        "email": "driver@ponyxpress.com",
         "role": "driver",
-        "employeeId": "DRV001"
+        "server": "usps",
+        "permissions": [
+          "packages",
+          "routes",
+          "deliveries"
+        ],
+        "email": "driver@ponyxpress.com"
       },
-      "token": "mock-jwt-token-driver-1759963873108",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkRSVjAwMSIsInJvbGUiOiJkcml2ZXIiLCJuYW1lIjoiVGVzdCBEcml2ZXIiLCJzZXJ2ZXIiOiJ1c3BzIiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJyb3V0ZXMiLCJkZWxpdmVyaWVzIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtZHJpdmVy",
       "server": "usps",
       "credentials": {
         "employeeId": "DRV001",
@@ -41,11 +49,16 @@
       "user": {
         "id": "DISP001",
         "name": "Test Dispatcher",
-        "email": "dispatcher@ponyxpress.com",
         "role": "dispatcher",
-        "employeeId": "DISP001"
+        "server": "usps",
+        "permissions": [
+          "packages",
+          "routes",
+          "analytics"
+        ],
+        "email": "dispatcher@ponyxpress.com"
       },
-      "token": "mock-jwt-token-dispatcher-1759963873110",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IkRJU1AwMDEiLCJyb2xlIjoiZGlzcGF0Y2hlciIsIm5hbWUiOiJUZXN0IERpc3BhdGNoZXIiLCJzZXJ2ZXIiOiJ1c3BzIiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJyb3V0ZXMiLCJhbmFseXRpY3MiXSwiaWF0IjoxNzU5OTgxMDQxLCJleHAiOjE3NjAwNjc0NDF9.bW9jay1zaWduYXR1cmUtZGlzcGF0Y2hlcg==",
       "server": "usps",
       "credentials": {
         "employeeId": "DISP001",
@@ -59,11 +72,17 @@
       "user": {
         "id": "SUP001",
         "name": "Test Supervisor",
-        "email": "supervisor@ponyxpress.com",
         "role": "supervisor",
-        "employeeId": "SUP001"
+        "server": "usps",
+        "permissions": [
+          "packages",
+          "routes",
+          "analytics",
+          "users"
+        ],
+        "email": "supervisor@ponyxpress.com"
       },
-      "token": "mock-jwt-token-supervisor-1759963873111",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IlNVUDAwMSIsInJvbGUiOiJzdXBlcnZpc29yIiwibmFtZSI6IlRlc3QgU3VwZXJ2aXNvciIsInNlcnZlciI6InVzcHMiLCJwZXJtaXNzaW9ucyI6WyJwYWNrYWdlcyIsInJvdXRlcyIsImFuYWx5dGljcyIsInVzZXJzIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtc3VwZXJ2aXNvcg==",
       "server": "usps",
       "credentials": {
         "employeeId": "SUP001",
@@ -77,11 +96,15 @@
       "user": {
         "id": "WH001",
         "name": "Warehouse Worker",
-        "email": "warehouse@ponyxpress.com",
         "role": "warehouse",
-        "employeeId": "WH001"
+        "server": "usps",
+        "permissions": [
+          "packages",
+          "inventory"
+        ],
+        "email": "warehouse@ponyxpress.com"
       },
-      "token": "mock-jwt-token-warehouse-1759963873112",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IldIMDAxIiwicm9sZSI6IndhcmVob3VzZSIsIm5hbWUiOiJXYXJlaG91c2UgV29ya2VyIiwic2VydmVyIjoidXNwcyIsInBlcm1pc3Npb25zIjpbInBhY2thZ2VzIiwiaW52ZW50b3J5Il0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtd2FyZWhvdXNl",
       "server": "usps",
       "credentials": {
         "employeeId": "WH001",
@@ -95,12 +118,16 @@
     {
       "success": true,
       "user": {
-        "id": "ADMIN001",
+        "id": "admin@fairflow.com",
         "name": "FairFlow Admin",
-        "email": "admin@fairflow.com",
-        "role": "admin"
+        "role": "admin",
+        "server": "fairflow",
+        "permissions": [
+          "all"
+        ],
+        "email": "admin@fairflow.com"
       },
-      "token": "mock-jwt-token-admin-1759963873114",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFkbWluQGZhaXJmbG93LmNvbSIsInJvbGUiOiJhZG1pbiIsIm5hbWUiOiJGYWlyRmxvdyBBZG1pbiIsInNlcnZlciI6ImZhaXJmbG93IiwicGVybWlzc2lvbnMiOlsiYWxsIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtYWRtaW4=",
       "server": "fairflow",
       "credentials": {
         "email": "admin@fairflow.com",
@@ -112,12 +139,17 @@
     {
       "success": true,
       "user": {
-        "id": "CUST001",
+        "id": "customer@fairflow.com",
         "name": "Test Customer",
-        "email": "customer@fairflow.com",
-        "role": "customer"
+        "role": "customer",
+        "server": "fairflow",
+        "permissions": [
+          "packages",
+          "tracking"
+        ],
+        "email": "customer@fairflow.com"
       },
-      "token": "mock-jwt-token-customer-1759963873115",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImN1c3RvbWVyQGZhaXJmbG93LmNvbSIsInJvbGUiOiJjdXN0b21lciIsIm5hbWUiOiJUZXN0IEN1c3RvbWVyIiwic2VydmVyIjoiZmFpcmZsb3ciLCJwZXJtaXNzaW9ucyI6WyJwYWNrYWdlcyIsInRyYWNraW5nIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtY3VzdG9tZXI=",
       "server": "fairflow",
       "credentials": {
         "email": "customer@fairflow.com",
@@ -129,12 +161,18 @@
     {
       "success": true,
       "user": {
-        "id": "DRV001",
+        "id": "driver@fairflow.com",
         "name": "FairFlow Driver",
-        "email": "driver@fairflow.com",
-        "role": "driver"
+        "role": "driver",
+        "server": "fairflow",
+        "permissions": [
+          "packages",
+          "routes",
+          "deliveries"
+        ],
+        "email": "driver@fairflow.com"
       },
-      "token": "mock-jwt-token-driver-1759963873116",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImRyaXZlckBmYWlyZmxvdy5jb20iLCJyb2xlIjoiZHJpdmVyIiwibmFtZSI6IkZhaXJGbG93IERyaXZlciIsInNlcnZlciI6ImZhaXJmbG93IiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJyb3V0ZXMiLCJkZWxpdmVyaWVzIl0sImlhdCI6MTc1OTk4MTA0MSwiZXhwIjoxNzYwMDY3NDQxfQ==.bW9jay1zaWduYXR1cmUtZHJpdmVy",
       "server": "fairflow",
       "credentials": {
         "email": "driver@fairflow.com",
@@ -146,12 +184,18 @@
     {
       "success": true,
       "user": {
-        "id": "DISP001",
+        "id": "dispatcher@fairflow.com",
         "name": "FairFlow Dispatcher",
-        "email": "dispatcher@fairflow.com",
-        "role": "dispatcher"
+        "role": "dispatcher",
+        "server": "fairflow",
+        "permissions": [
+          "packages",
+          "routes",
+          "analytics"
+        ],
+        "email": "dispatcher@fairflow.com"
       },
-      "token": "mock-jwt-token-dispatcher-1759963873117",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImRpc3BhdGNoZXJAZmFpcmZsb3cuY29tIiwicm9sZSI6ImRpc3BhdGNoZXIiLCJuYW1lIjoiRmFpckZsb3cgRGlzcGF0Y2hlciIsInNlcnZlciI6ImZhaXJmbG93IiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJyb3V0ZXMiLCJhbmFseXRpY3MiXSwiaWF0IjoxNzU5OTgxMDQxLCJleHAiOjE3NjAwNjc0NDF9.bW9jay1zaWduYXR1cmUtZGlzcGF0Y2hlcg==",
       "server": "fairflow",
       "credentials": {
         "email": "dispatcher@fairflow.com",
@@ -163,12 +207,19 @@
     {
       "success": true,
       "user": {
-        "id": "BIZ001",
+        "id": "business@fairflow.com",
         "name": "Business Customer",
-        "email": "business@fairflow.com",
-        "role": "business"
+        "role": "business",
+        "server": "fairflow",
+        "permissions": [
+          "packages",
+          "tracking",
+          "analytics",
+          "billing"
+        ],
+        "email": "business@fairflow.com"
       },
-      "token": "mock-jwt-token-business-1759963873118",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1c2luZXNzQGZhaXJmbG93LmNvbSIsInJvbGUiOiJidXNpbmVzcyIsIm5hbWUiOiJCdXNpbmVzcyBDdXN0b21lciIsInNlcnZlciI6ImZhaXJmbG93IiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJ0cmFja2luZyIsImFuYWx5dGljcyIsImJpbGxpbmciXSwiaWF0IjoxNzU5OTgxMDQxLCJleHAiOjE3NjAwNjc0NDF9.bW9jay1zaWduYXR1cmUtYnVzaW5lc3M=",
       "server": "fairflow",
       "credentials": {
         "email": "business@fairflow.com",
@@ -180,12 +231,18 @@
     {
       "success": true,
       "user": {
-        "id": "SUP001",
+        "id": "support@fairflow.com",
         "name": "Customer Support",
-        "email": "support@fairflow.com",
-        "role": "support"
+        "role": "support",
+        "server": "fairflow",
+        "permissions": [
+          "packages",
+          "tracking",
+          "customers"
+        ],
+        "email": "support@fairflow.com"
       },
-      "token": "mock-jwt-token-support-1759963873119",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InN1cHBvcnRAZmFpcmZsb3cuY29tIiwicm9sZSI6InN1cHBvcnQiLCJuYW1lIjoiQ3VzdG9tZXIgU3VwcG9ydCIsInNlcnZlciI6ImZhaXJmbG93IiwicGVybWlzc2lvbnMiOlsicGFja2FnZXMiLCJ0cmFja2luZyIsImN1c3RvbWVycyJdLCJpYXQiOjE3NTk5ODEwNDEsImV4cCI6MTc2MDA2NzQ0MX0=.bW9jay1zaWduYXR1cmUtc3VwcG9ydA==",
       "server": "fairflow",
       "credentials": {
         "email": "support@fairflow.com",

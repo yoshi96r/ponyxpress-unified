@@ -459,33 +459,38 @@ export default function OfflineSyncScreen() {
               </Text>
             </View>
           ) : (
-            syncItems.map((item) => (
-              <View key={item.id} style={styles.queueItem}>
-                <View style={styles.itemHeader}>
-                  <View style={styles.itemType}>
-                    {getTypeIcon(item.type)}
-                    <Text style={styles.itemTypeText}>
-                      {item.type.replace("_", " ").toUpperCase()}
-                    </Text>
-                  </View>
+            syncItems.map((item) => {
+              // Safety check for item properties
+              const itemType = item?.type || 'unknown';
+              const itemStatus = item?.status || 'unknown';
+
+              return (
+                <View key={item?.id || Math.random().toString()} style={styles.queueItem}>
+                  <View style={styles.itemHeader}>
+                    <View style={styles.itemType}>
+                      {getTypeIcon(itemType)}
+                      <Text style={styles.itemTypeText}>
+                        {itemType.replace("_", " ").toUpperCase()}
+                      </Text>
+                    </View>
                   <View style={styles.itemStatus}>
-                    {getStatusIcon(item.status)}
+                    {getStatusIcon(itemStatus)}
                     <Text
                       style={[
                         styles.itemStatusText,
                         {
                           color:
-                            item.status === "completed"
+                            itemStatus === "completed"
                               ? "#4CAF50"
-                              : item.status === "failed"
+                              : itemStatus === "failed"
                                 ? "#F44336"
-                                : item.status === "syncing"
+                                : itemStatus === "syncing"
                                   ? "#2196F3"
                                   : "#FF9800",
                         },
                       ]}
                     >
-                      {item.status.toUpperCase()}
+                      {itemStatus.toUpperCase()}
                     </Text>
                   </View>
                 </View>
@@ -504,7 +509,8 @@ export default function OfflineSyncScreen() {
                   )}
                 </View>
               </View>
-            ))
+            );
+            })
           )}
         </View>
       </ScrollView>

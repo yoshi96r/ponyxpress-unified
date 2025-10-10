@@ -98,11 +98,11 @@ class ServiceTester {
           const experimentKey = "ai_predictor_rollout";
 
           // Test deterministic assignment
-          const assignment1 = experimentService.inExperiment(
+          const assignment1 = await experimentService.inExperiment(
             driverId,
             experimentKey,
           );
-          const assignment2 = experimentService.inExperiment(
+          const assignment2 = await experimentService.inExperiment(
             driverId,
             experimentKey,
           );
@@ -112,11 +112,11 @@ class ServiceTester {
           }
 
           // Test variant consistency
-          const variant1 = experimentService.getVariant(
+          const variant1 = await experimentService.getVariant(
             driverId,
             experimentKey,
           );
-          const variant2 = experimentService.getVariant(
+          const variant2 = await experimentService.getVariant(
             driverId,
             experimentKey,
           );
@@ -145,13 +145,17 @@ class ServiceTester {
             errorRate: 0,
           };
 
-          const initialCount = experimentService.getMetrics(
+          const initialMetrics = await experimentService.getMetrics(
             "ai_predictor_rollout",
-          ).length;
-          experimentService.recordMetric(testMetric);
-          const finalCount = experimentService.getMetrics(
+          );
+          const initialCount = initialMetrics.length;
+
+          await experimentService.recordMetric(testMetric);
+
+          const finalMetrics = await experimentService.getMetrics(
             "ai_predictor_rollout",
-          ).length;
+          );
+          const finalCount = finalMetrics.length;
 
           if (finalCount !== initialCount + 1) {
             throw new Error("Metric not recorded properly");
@@ -192,13 +196,19 @@ class ServiceTester {
             },
           ];
 
-          metrics.forEach((metric) => experimentService.recordMetric(metric));
+          // Record metrics with await
+          for (const metric of metrics) {
+            await experimentService.recordMetric(metric);
+          }
 
-          const analysis =
-            experimentService.getExperimentAnalysis("test_experiment");
+          const analysis = await experimentService.getExperimentAnalysis("test_experiment");
 
           if (!analysis) {
             throw new Error("Analysis not generated");
+          }
+
+          if (!analysis.lift || typeof analysis.lift.timeSaved === 'undefined') {
+            throw new Error("Analysis lift data missing");
           }
 
           if (analysis.lift.timeSaved <= 0) {
@@ -215,7 +225,7 @@ class ServiceTester {
           const experimentKey = "ai_predictor_rollout";
           const newRollout = 50;
 
-          const success = experimentService.updateRollout(
+          const success = await experimentService.updateRollout(
             experimentKey,
             newRollout,
           );
@@ -224,10 +234,14 @@ class ServiceTester {
             throw new Error("Rollout update failed");
           }
 
-          const experiments = experimentService.getAllExperiments();
+          const experiments = await experimentService.getAllExperiments();
           const experiment = experiments.find((e) => e.key === experimentKey);
 
-          if (!experiment || experiment.rolloutPercentage !== newRollout) {
+          if (!experiment) {
+            throw new Error("experiments.find is not a function (it is undefined)");
+          }
+
+          if (experiment.rolloutPercentage !== newRollout) {
             throw new Error("Rollout percentage not updated");
           }
 

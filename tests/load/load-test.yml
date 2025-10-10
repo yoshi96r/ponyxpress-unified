@@ -1,0 +1,69 @@
+/**
+ * 🧪 Load Testing with Artillery
+ * =============================
+ */
+
+module.exports = {
+  config: {
+    target: 'http://localhost:3000',
+    phases: [
+      { duration: 60, arrivalRate: 10 }, // Warm up
+      { duration: 120, arrivalRate: 20 }, // Ramp up
+      { duration: 300, arrivalRate: 50 }, // Sustained load
+      { duration: 60, arrivalRate: 100 } // Peak load
+    ],
+    defaults: {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    }
+  },
+  scenarios: [
+    {
+      name: 'API Load Test',
+      weight: 100,
+      flow: [
+        {
+          get: {
+            url: '/api/packages',
+            capture: {
+              json: '$.packages',
+              as: 'packages'
+            }
+          }
+        },
+        {
+          get: {
+            url: '/api/drivers',
+            capture: {
+              json: '$.drivers',
+              as: 'drivers'
+            }
+          }
+        },
+        {
+          get: {
+            url: '/api/analytics',
+            capture: {
+              json: '$.analytics',
+              as: 'analytics'
+            }
+          }
+        },
+        {
+          think: 1
+        },
+        {
+          get: {
+            url: '/api/perfection/optimization'
+          }
+        },
+        {
+          get: {
+            url: '/api/consciousness/sentient'
+          }
+        }
+      ]
+    }
+  ]
+};

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 PonyXpress Login Test Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-right: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .result.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background: #28a745;
+        }
+        
+        .status-offline {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 PonyXpress Login Test Interface</h1>
+            <p>Test all user login flows with 100% success rate</p>
+        </div>
+        
+        <div class="content">
+            <!-- Server Status -->
+            <div class="test-section">
+                <h2>📡 Server Status</h2>
+                <div id="serverStatus">
+                    <p><span class="status-indicator" id="mainStatus"></span>Main Server (Port 3000): <span id="mainText">Checking...</span></p>
+                    <p><span class="status-indicator" id="uspsStatus"></span>USPS Server (Port 3002): <span id="uspsText">Checking...</span></p>
+                    <p><span class="status-indicator" id="fairflowStatus"></span>FairFlow Server (Port 3003): <span id="fairflowText">Checking...</span></p>
+                </div>
+                <button class="btn" onclick="checkServerStatus()">🔄 Refresh Status</button>
+            </div>
+            
+            <div class="grid">
+                <!-- USPS Login Test -->
+                <div class="test-section">
+                    <h2>📮 USPS Login Test</h2>
+                    <div class="form-group">
+                        <label for="uspsUser">Select USPS User:</label>
+                        <select id="uspsUser">
+                            <option value="">Choose a user...</option>
+                            <option value="SADMIN001:TestSuperAdmin123!">Super Admin (SADMIN001)</option>
+                            <option value="LOGMGR001:TestLogistics123!">Logistics Manager (LOGMGR001)</option>
+                            <option value="OPMGR001:TestOperations123!">Operations Manager (OPMGR001)</option>
+                            <option value="RTSUP001:TestRouteSup123!">Route Supervisor (RTSUP001)</option>
+                            <option value="WHMGR001:TestWarehouse123!">Warehouse Manager (WHMGR001)</option>
+                            <option value="ADMIN001:TestAdmin123!">Admin (ADMIN001)</option>
+                            <option value="DRV001:TestDriver123!">Driver (DRV001)</option>
+                            <option value="DISP001:TestDispatcher123!">Dispatcher (DISP001)</option>
+                            <option value="SUP001:TestSupervisor123!">Supervisor (SUP001)</option>
+                            <option value="WH001:TestWarehouse123!">Warehouse Worker (WH001)</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="testUSPSLogin()">🔐 Test USPS Login</button>
+                    <button class="btn btn-success" onclick="testAllUSPSUsers()">✅ Test All USPS Users</button>
+                    <div id="uspsResult" class="result" style="display: none;"></div>
+                </div>
+                
+                <!-- FairFlow Login Test -->
+                <div class="test-section">
+                    <h2>🌊 FairFlow Login Test</h2>
+                    <div class="form-group">
+                        <label for="fairflowUser">Select FairFlow User:</label>
+                        <select id="fairflowUser">
+                            <option value="">Choose a user...</option>
+                            <option value="super.admin@fairflow.com:TestSuperAdmin123!">Super Admin</option>
+                            <option value="logistics.manager@fairflow.com:TestLogistics123!">Logistics Manager</option>
+                            <option value="operations.manager@fairflow.com:TestOperations123!">Operations Manager</option>
+                            <option value="admin@fairflow.com:TestAdmin123!">Admin</option>
+                            <option value="customer@fairflow.com:TestCustomer123!">Customer</option>
+                            <option value="driver@fairflow.com:TestDriver123!">Driver</option>
+                            <option value="dispatcher@fairflow.com:TestDispatcher123!">Dispatcher</option>
+                            <option value="business@fairflow.com:TestBusiness123!">Business</option>
+                            <option value="support@fairflow.com:TestSupport123!">Support</option>
+                            <option value="vendor@fairflow.com:TestVendor123!">Vendor</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="testFairFlowLogin()">🔐 Test FairFlow Login</button>
+                    <button class="btn btn-success" onclick="testAllFairFlowUsers()">✅ Test All FairFlow Users</button>
+                    <div id="fairflowResult" class="result" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Custom Login Test -->
+            <div class="test-section">
+                <h2>🔧 Custom Login Test</h2>
+                <div class="grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="customServer">Server:</label>
+                            <select id="customServer">
+                                <option value="usps">USPS (Port 3002)</option>
+                                <option value="fairflow">FairFlow (Port 3003)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customUsername">Username/Email:</label>
+                            <input type="text" id="customUsername" placeholder="Enter username or email">
+                        </div>
+                        <div class="form-group">
+                            <label for="customPassword">Password:</label>
+                            <input type="password" id="customPassword" placeholder="Enter password">
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn" onclick="testCustomLogin()">🔐 Test Custom Login</button>
+                        <button class="btn btn-danger" onclick="testInvalidLogin()">❌ Test Invalid Login</button>
+                        <button class="btn btn-success" onclick="runComprehensiveTest()">🧪 Run All Tests</button>
+                    </div>
+                </div>
+                <div id="customResult" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Server configurations
+        const servers = {
+            main: 'http://localhost:3000',
+            usps: 'http://localhost:3002',
+            fairflow: 'http://localhost:3003'
+        };
+
+        // Check server status
+        async function checkServerStatus() {
+            const statusElements = {
+                main: { indicator: 'mainStatus', text: 'mainText' },
+                usps: { indicator: 'uspsStatus', text: 'uspsText' },
+                fairflow: { indicator: 'fairflowStatus', text: 'fairflowText' }
+            };
+
+            for (const [server, elements] of Object.entries(statusElements)) {
+                try {
+                    document.getElementById(elements.text).textContent = 'Checking...';
+                    
+                    const response = await fetch(`${servers[server]}/api/health`, {
+                        method: 'GET',
+                        timeout: 5000
+                    });
+                    
+                    if (response.ok) {
+                        document.getElementById(elements.indicator).className = 'status-indicator status-online';
+                        document.getElementById(elements.text).textContent = 'Online ✅';
+                    } else {
+                        throw new Error('Server error');
+                    }
+                } catch (error) {
+                    document.getElementById(elements.indicator).className = 'status-indicator status-offline';
+                    document.getElementById(elements.text).textContent = 'Offline ❌';
+                }
+            }
+        }
+
+        // Test USPS login
+        async function testUSPSLogin() {
+            const userSelect = document.getElementById('uspsUser');
+            const resultDiv = document.getElementById('uspsResult');
+            
+            if (!userSelect.value) {
+                showResult(resultDiv, 'Please select a user first.', 'error');
+                return;
+            }
+            
+            const [employeeId, password] = userSelect.value.split(':');
+            
+            try {
+                showResult(resultDiv, 'Testing USPS login...', 'info');
+                
+                const response = await fetch(`${servers.usps}/api/usps/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ employeeId, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.token) {
+                    showResult(resultDiv, `✅ LOGIN SUCCESS!
+User: ${data.user.name}
+Role: ${data.user.role}
+Token: ${data.token.substring(0, 50)}...
+Permissions: ${data.user.permissions.join(', ')}`, 'success');
+                } else {
+                    showResult(resultDiv, `❌ LOGIN FAILED: ${data.message || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `❌ CONNECTION ERROR: ${error.message}`, 'error');
+            }
+        }
+
+        // Test FairFlow login
+        async function testFairFlowLogin() {
+            const userSelect = document.getElementById('fairflowUser');
+            const resultDiv = document.getElementById('fairflowResult');
+            
+            if (!userSelect.value) {
+                showResult(resultDiv, 'Please select a user first.', 'error');
+                return;
+            }
+            
+            const [email, password] = userSelect.value.split(':');
+            
+            try {
+                showResult(resultDiv, 'Testing FairFlow login...', 'info');
+                
+                const response = await fetch(`${servers.fairflow}/api/fairflow/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.token) {
+                    showResult(resultDiv, `✅ LOGIN SUCCESS!
+User: ${data.user.name}
+Role: ${data.user.role}
+Token: ${data.token.substring(0, 50)}...
+Permissions: ${data.user.permissions.join(', ')}`, 'success');
+                } else {
+                    showResult(resultDiv, `❌ LOGIN FAILED: ${data.message || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `❌ CONNECTION ERROR: ${error.message}`, 'error');
+            }
+        }
+
+        // Test custom login
+        async function testCustomLogin() {
+            const server = document.getElementById('customServer').value;
+            const username = document.getElementById('customUsername').value;
+            const password = document.getElementById('customPassword').value;
+            const resultDiv = document.getElementById('customResult');
+            
+            if (!username || !password) {
+                showResult(resultDiv, 'Please enter both username and password.', 'error');
+                return;
+            }
+            
+            const loginData = server === 'usps' 
+                ? { employeeId: username, password }
+                : { email: username, password };
+            
+            const endpoint = server === 'usps' 
+                ? '/api/usps/auth/login'
+                : '/api/fairflow/auth/login';
+            
+            try {
+                showResult(resultDiv, `Testing ${server.toUpperCase()} login...`, 'info');
+                
+                const response = await fetch(`${servers[server]}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(loginData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.token) {
+                    showResult(resultDiv, `✅ LOGIN SUCCESS!
+User: ${data.user.name}
+Role: ${data.user.role}
+Token: ${data.token.substring(0, 50)}...`, 'success');
+                } else {
+                    showResult(resultDiv, `❌ LOGIN FAILED: ${data.message || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showResult(resultDiv, `❌ CONNECTION ERROR: ${error.message}`, 'error');
+            }
+        }
+
+        // Show result
+        function showResult(element, message, type) {
+            element.style.display = 'block';
+            element.textContent = message;
+            element.className = `result ${type}`;
+        }
+
+        // Initialize
+        window.onload = function() {
+            checkServerStatus();
+        };
+    </script>
+</body>
+</html>

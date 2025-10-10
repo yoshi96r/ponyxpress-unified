@@ -203,8 +203,8 @@ export default function AdminSettingsScreen() {
       name: "GPS Provider",
       description: "Primary GPS service provider",
       type: "select",
-      value: "Google Maps",
-      options: ["Google Maps", "Apple Maps", "OpenStreetMap"],
+      value: "OpenStreetMap",
+      options: ["OpenStreetMap", "Nominatim", "OSRM"],
       category: "integration",
     },
     {

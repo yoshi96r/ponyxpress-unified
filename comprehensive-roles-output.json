@@ -1,0 +1,4830 @@
+
+"fairflow_roles": {
+  "ceo": {
+    "employeeId": "FAIRFLOW001",
+    "email": "ceo@fairflow.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "FairFlow Chief Executive Officer",
+    "server": "fairflow",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "FAIRFLOW002",
+    "email": "cto@fairflow.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "FairFlow Chief Technology Officer",
+    "server": "fairflow",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "FAIRFLOW003",
+    "email": "coo@fairflow.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "FairFlow Chief Operations Officer",
+    "server": "fairflow",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "FAIRFLOW004",
+    "email": "super.admin@fairflow.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "FairFlow Super Admin",
+    "server": "fairflow",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "FAIRFLOW005",
+    "email": "logistics.manager@fairflow.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "FairFlow Logistics Manager",
+    "server": "fairflow",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "FAIRFLOW006",
+    "email": "operations.manager@fairflow.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "FairFlow Operations Manager",
+    "server": "fairflow",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "FAIRFLOW007",
+    "email": "warehouse.manager@fairflow.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "FairFlow Warehouse Manager",
+    "server": "fairflow",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "FAIRFLOW008",
+    "email": "fleet.manager@fairflow.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "FairFlow Fleet Manager",
+    "server": "fairflow",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "FAIRFLOW009",
+    "email": "analytics.manager@fairflow.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "FairFlow Analytics Manager",
+    "server": "fairflow",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "FAIRFLOW010",
+    "email": "cs.manager@fairflow.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "FairFlow Customer Service Manager",
+    "server": "fairflow",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "FAIRFLOW011",
+    "email": "quality.manager@fairflow.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "FairFlow Quality Manager",
+    "server": "fairflow",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "FAIRFLOW012",
+    "email": "hr.manager@fairflow.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "FairFlow HR Manager",
+    "server": "fairflow",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "FAIRFLOW013",
+    "email": "security.manager@fairflow.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "FairFlow Security Manager",
+    "server": "fairflow",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "FAIRFLOW014",
+    "email": "finance.manager@fairflow.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "FairFlow Finance Manager",
+    "server": "fairflow",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "FAIRFLOW015",
+    "email": "it.manager@fairflow.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "FairFlow IT Manager",
+    "server": "fairflow",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "FAIRFLOW016",
+    "email": "inventory.manager@fairflow.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "FairFlow Inventory Manager",
+    "server": "fairflow",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "FAIRFLOW017",
+    "email": "route.supervisor@fairflow.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "FairFlow Route Supervisor",
+    "server": "fairflow",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "FAIRFLOW018",
+    "email": "warehouse.supervisor@fairflow.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "FairFlow Warehouse Supervisor",
+    "server": "fairflow",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "FAIRFLOW019",
+    "email": "fleet.supervisor@fairflow.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "FairFlow Fleet Supervisor",
+    "server": "fairflow",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "FAIRFLOW020",
+    "email": "maintenance.supervisor@fairflow.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "FairFlow Maintenance Supervisor",
+    "server": "fairflow",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "FAIRFLOW021",
+    "email": "data.scientist@fairflow.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "FairFlow Data Scientist",
+    "server": "fairflow",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "FAIRFLOW022",
+    "email": "business.analyst@fairflow.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "FairFlow Business Analyst",
+    "server": "fairflow",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "FAIRFLOW023",
+    "email": "hr.specialist@fairflow.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "FairFlow HR Specialist",
+    "server": "fairflow",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "FAIRFLOW024",
+    "email": "cs.rep@fairflow.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "FairFlow Customer Service Representative",
+    "server": "fairflow",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "FAIRFLOW025",
+    "email": "it.support@fairflow.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "FairFlow IT Support Specialist",
+    "server": "fairflow",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "FAIRFLOW026",
+    "email": "developer@fairflow.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "FairFlow Software Developer",
+    "server": "fairflow",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "FAIRFLOW027",
+    "email": "accountant@fairflow.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "FairFlow Accountant",
+    "server": "fairflow",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "FAIRFLOW028",
+    "email": "mechanic@fairflow.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "FairFlow Fleet Mechanic",
+    "server": "fairflow",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "FAIRFLOW029",
+    "email": "warehouse.worker@fairflow.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "FairFlow Warehouse Worker",
+    "server": "fairflow",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "FAIRFLOW030",
+    "email": "senior.driver@fairflow.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "FairFlow Senior Driver",
+    "server": "fairflow",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "FAIRFLOW031",
+    "email": "driver.trainer@fairflow.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "FairFlow Driver Trainer",
+    "server": "fairflow",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "FAIRFLOW032",
+    "email": "training@fairflow.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "FairFlow Training Coordinator",
+    "server": "fairflow",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "FAIRFLOW033",
+    "email": "security@fairflow.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "FairFlow Security Officer",
+    "server": "fairflow",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "FAIRFLOW034",
+    "email": "compliance@fairflow.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "FairFlow Compliance Officer",
+    "server": "fairflow",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "FAIRFLOW035",
+    "email": "qa@fairflow.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "FairFlow Quality Assurance",
+    "server": "fairflow",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "FAIRFLOW036",
+    "email": "customer.service@fairflow.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "FairFlow Customer Service",
+    "server": "fairflow",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "FAIRFLOW037",
+    "email": "admin@fairflow.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "FairFlow Admin",
+    "server": "fairflow",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "FAIRFLOW038",
+    "email": "driver@fairflow.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "FairFlow Driver",
+    "server": "fairflow",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "FAIRFLOW039",
+    "email": "dispatcher@fairflow.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "FairFlow Dispatcher",
+    "server": "fairflow",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "FAIRFLOW040",
+    "email": "supervisor@fairflow.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "FairFlow Supervisor",
+    "server": "fairflow",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"fedex_roles": {
+  "ceo": {
+    "employeeId": "FEDEX001",
+    "email": "ceo@fedex.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "FedEx Chief Executive Officer",
+    "server": "fedex",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "FEDEX002",
+    "email": "cto@fedex.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "FedEx Chief Technology Officer",
+    "server": "fedex",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "FEDEX003",
+    "email": "coo@fedex.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "FedEx Chief Operations Officer",
+    "server": "fedex",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "FEDEX004",
+    "email": "super.admin@fedex.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "FedEx Super Admin",
+    "server": "fedex",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "FEDEX005",
+    "email": "logistics.manager@fedex.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "FedEx Logistics Manager",
+    "server": "fedex",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "FEDEX006",
+    "email": "operations.manager@fedex.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "FedEx Operations Manager",
+    "server": "fedex",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "FEDEX007",
+    "email": "warehouse.manager@fedex.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "FedEx Warehouse Manager",
+    "server": "fedex",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "FEDEX008",
+    "email": "fleet.manager@fedex.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "FedEx Fleet Manager",
+    "server": "fedex",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "FEDEX009",
+    "email": "analytics.manager@fedex.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "FedEx Analytics Manager",
+    "server": "fedex",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "FEDEX010",
+    "email": "cs.manager@fedex.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "FedEx Customer Service Manager",
+    "server": "fedex",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "FEDEX011",
+    "email": "quality.manager@fedex.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "FedEx Quality Manager",
+    "server": "fedex",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "FEDEX012",
+    "email": "hr.manager@fedex.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "FedEx HR Manager",
+    "server": "fedex",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "FEDEX013",
+    "email": "security.manager@fedex.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "FedEx Security Manager",
+    "server": "fedex",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "FEDEX014",
+    "email": "finance.manager@fedex.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "FedEx Finance Manager",
+    "server": "fedex",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "FEDEX015",
+    "email": "it.manager@fedex.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "FedEx IT Manager",
+    "server": "fedex",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "FEDEX016",
+    "email": "inventory.manager@fedex.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "FedEx Inventory Manager",
+    "server": "fedex",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "FEDEX017",
+    "email": "route.supervisor@fedex.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "FedEx Route Supervisor",
+    "server": "fedex",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "FEDEX018",
+    "email": "warehouse.supervisor@fedex.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "FedEx Warehouse Supervisor",
+    "server": "fedex",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "FEDEX019",
+    "email": "fleet.supervisor@fedex.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "FedEx Fleet Supervisor",
+    "server": "fedex",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "FEDEX020",
+    "email": "maintenance.supervisor@fedex.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "FedEx Maintenance Supervisor",
+    "server": "fedex",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "FEDEX021",
+    "email": "data.scientist@fedex.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "FedEx Data Scientist",
+    "server": "fedex",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "FEDEX022",
+    "email": "business.analyst@fedex.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "FedEx Business Analyst",
+    "server": "fedex",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "FEDEX023",
+    "email": "hr.specialist@fedex.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "FedEx HR Specialist",
+    "server": "fedex",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "FEDEX024",
+    "email": "cs.rep@fedex.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "FedEx Customer Service Representative",
+    "server": "fedex",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "FEDEX025",
+    "email": "it.support@fedex.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "FedEx IT Support Specialist",
+    "server": "fedex",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "FEDEX026",
+    "email": "developer@fedex.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "FedEx Software Developer",
+    "server": "fedex",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "FEDEX027",
+    "email": "accountant@fedex.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "FedEx Accountant",
+    "server": "fedex",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "FEDEX028",
+    "email": "mechanic@fedex.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "FedEx Fleet Mechanic",
+    "server": "fedex",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "FEDEX029",
+    "email": "warehouse.worker@fedex.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "FedEx Warehouse Worker",
+    "server": "fedex",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "FEDEX030",
+    "email": "senior.driver@fedex.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "FedEx Senior Driver",
+    "server": "fedex",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "FEDEX031",
+    "email": "driver.trainer@fedex.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "FedEx Driver Trainer",
+    "server": "fedex",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "FEDEX032",
+    "email": "training@fedex.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "FedEx Training Coordinator",
+    "server": "fedex",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "FEDEX033",
+    "email": "security@fedex.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "FedEx Security Officer",
+    "server": "fedex",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "FEDEX034",
+    "email": "compliance@fedex.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "FedEx Compliance Officer",
+    "server": "fedex",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "FEDEX035",
+    "email": "qa@fedex.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "FedEx Quality Assurance",
+    "server": "fedex",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "FEDEX036",
+    "email": "customer.service@fedex.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "FedEx Customer Service",
+    "server": "fedex",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "FEDEX037",
+    "email": "admin@fedex.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "FedEx Admin",
+    "server": "fedex",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "FEDEX038",
+    "email": "driver@fedex.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "FedEx Driver",
+    "server": "fedex",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "FEDEX039",
+    "email": "dispatcher@fedex.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "FedEx Dispatcher",
+    "server": "fedex",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "FEDEX040",
+    "email": "supervisor@fedex.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "FedEx Supervisor",
+    "server": "fedex",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"ups_roles": {
+  "ceo": {
+    "employeeId": "UPS001",
+    "email": "ceo@ups.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "UPS Chief Executive Officer",
+    "server": "ups",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "UPS002",
+    "email": "cto@ups.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "UPS Chief Technology Officer",
+    "server": "ups",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "UPS003",
+    "email": "coo@ups.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "UPS Chief Operations Officer",
+    "server": "ups",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "UPS004",
+    "email": "super.admin@ups.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "UPS Super Admin",
+    "server": "ups",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "UPS005",
+    "email": "logistics.manager@ups.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "UPS Logistics Manager",
+    "server": "ups",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "UPS006",
+    "email": "operations.manager@ups.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "UPS Operations Manager",
+    "server": "ups",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "UPS007",
+    "email": "warehouse.manager@ups.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "UPS Warehouse Manager",
+    "server": "ups",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "UPS008",
+    "email": "fleet.manager@ups.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "UPS Fleet Manager",
+    "server": "ups",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "UPS009",
+    "email": "analytics.manager@ups.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "UPS Analytics Manager",
+    "server": "ups",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "UPS010",
+    "email": "cs.manager@ups.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "UPS Customer Service Manager",
+    "server": "ups",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "UPS011",
+    "email": "quality.manager@ups.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "UPS Quality Manager",
+    "server": "ups",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "UPS012",
+    "email": "hr.manager@ups.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "UPS HR Manager",
+    "server": "ups",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "UPS013",
+    "email": "security.manager@ups.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "UPS Security Manager",
+    "server": "ups",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "UPS014",
+    "email": "finance.manager@ups.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "UPS Finance Manager",
+    "server": "ups",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "UPS015",
+    "email": "it.manager@ups.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "UPS IT Manager",
+    "server": "ups",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "UPS016",
+    "email": "inventory.manager@ups.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "UPS Inventory Manager",
+    "server": "ups",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "UPS017",
+    "email": "route.supervisor@ups.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "UPS Route Supervisor",
+    "server": "ups",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "UPS018",
+    "email": "warehouse.supervisor@ups.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "UPS Warehouse Supervisor",
+    "server": "ups",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "UPS019",
+    "email": "fleet.supervisor@ups.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "UPS Fleet Supervisor",
+    "server": "ups",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "UPS020",
+    "email": "maintenance.supervisor@ups.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "UPS Maintenance Supervisor",
+    "server": "ups",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "UPS021",
+    "email": "data.scientist@ups.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "UPS Data Scientist",
+    "server": "ups",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "UPS022",
+    "email": "business.analyst@ups.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "UPS Business Analyst",
+    "server": "ups",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "UPS023",
+    "email": "hr.specialist@ups.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "UPS HR Specialist",
+    "server": "ups",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "UPS024",
+    "email": "cs.rep@ups.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "UPS Customer Service Representative",
+    "server": "ups",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "UPS025",
+    "email": "it.support@ups.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "UPS IT Support Specialist",
+    "server": "ups",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "UPS026",
+    "email": "developer@ups.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "UPS Software Developer",
+    "server": "ups",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "UPS027",
+    "email": "accountant@ups.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "UPS Accountant",
+    "server": "ups",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "UPS028",
+    "email": "mechanic@ups.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "UPS Fleet Mechanic",
+    "server": "ups",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "UPS029",
+    "email": "warehouse.worker@ups.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "UPS Warehouse Worker",
+    "server": "ups",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "UPS030",
+    "email": "senior.driver@ups.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "UPS Senior Driver",
+    "server": "ups",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "UPS031",
+    "email": "driver.trainer@ups.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "UPS Driver Trainer",
+    "server": "ups",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "UPS032",
+    "email": "training@ups.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "UPS Training Coordinator",
+    "server": "ups",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "UPS033",
+    "email": "security@ups.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "UPS Security Officer",
+    "server": "ups",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "UPS034",
+    "email": "compliance@ups.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "UPS Compliance Officer",
+    "server": "ups",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "UPS035",
+    "email": "qa@ups.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "UPS Quality Assurance",
+    "server": "ups",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "UPS036",
+    "email": "customer.service@ups.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "UPS Customer Service",
+    "server": "ups",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "UPS037",
+    "email": "admin@ups.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "UPS Admin",
+    "server": "ups",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "UPS038",
+    "email": "driver@ups.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "UPS Driver",
+    "server": "ups",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "UPS039",
+    "email": "dispatcher@ups.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "UPS Dispatcher",
+    "server": "ups",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "UPS040",
+    "email": "supervisor@ups.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "UPS Supervisor",
+    "server": "ups",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"dhl_roles": {
+  "ceo": {
+    "employeeId": "DHL001",
+    "email": "ceo@dhl.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "DHL Chief Executive Officer",
+    "server": "dhl",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "DHL002",
+    "email": "cto@dhl.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "DHL Chief Technology Officer",
+    "server": "dhl",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "DHL003",
+    "email": "coo@dhl.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "DHL Chief Operations Officer",
+    "server": "dhl",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "DHL004",
+    "email": "super.admin@dhl.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "DHL Super Admin",
+    "server": "dhl",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "DHL005",
+    "email": "logistics.manager@dhl.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "DHL Logistics Manager",
+    "server": "dhl",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "DHL006",
+    "email": "operations.manager@dhl.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "DHL Operations Manager",
+    "server": "dhl",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "DHL007",
+    "email": "warehouse.manager@dhl.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "DHL Warehouse Manager",
+    "server": "dhl",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "DHL008",
+    "email": "fleet.manager@dhl.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "DHL Fleet Manager",
+    "server": "dhl",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "DHL009",
+    "email": "analytics.manager@dhl.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "DHL Analytics Manager",
+    "server": "dhl",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "DHL010",
+    "email": "cs.manager@dhl.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "DHL Customer Service Manager",
+    "server": "dhl",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "DHL011",
+    "email": "quality.manager@dhl.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "DHL Quality Manager",
+    "server": "dhl",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "DHL012",
+    "email": "hr.manager@dhl.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "DHL HR Manager",
+    "server": "dhl",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "DHL013",
+    "email": "security.manager@dhl.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "DHL Security Manager",
+    "server": "dhl",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "DHL014",
+    "email": "finance.manager@dhl.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "DHL Finance Manager",
+    "server": "dhl",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "DHL015",
+    "email": "it.manager@dhl.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "DHL IT Manager",
+    "server": "dhl",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "DHL016",
+    "email": "inventory.manager@dhl.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "DHL Inventory Manager",
+    "server": "dhl",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "DHL017",
+    "email": "route.supervisor@dhl.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "DHL Route Supervisor",
+    "server": "dhl",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "DHL018",
+    "email": "warehouse.supervisor@dhl.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "DHL Warehouse Supervisor",
+    "server": "dhl",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "DHL019",
+    "email": "fleet.supervisor@dhl.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "DHL Fleet Supervisor",
+    "server": "dhl",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "DHL020",
+    "email": "maintenance.supervisor@dhl.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "DHL Maintenance Supervisor",
+    "server": "dhl",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "DHL021",
+    "email": "data.scientist@dhl.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "DHL Data Scientist",
+    "server": "dhl",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "DHL022",
+    "email": "business.analyst@dhl.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "DHL Business Analyst",
+    "server": "dhl",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "DHL023",
+    "email": "hr.specialist@dhl.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "DHL HR Specialist",
+    "server": "dhl",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "DHL024",
+    "email": "cs.rep@dhl.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "DHL Customer Service Representative",
+    "server": "dhl",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "DHL025",
+    "email": "it.support@dhl.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "DHL IT Support Specialist",
+    "server": "dhl",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "DHL026",
+    "email": "developer@dhl.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "DHL Software Developer",
+    "server": "dhl",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "DHL027",
+    "email": "accountant@dhl.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "DHL Accountant",
+    "server": "dhl",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "DHL028",
+    "email": "mechanic@dhl.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "DHL Fleet Mechanic",
+    "server": "dhl",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "DHL029",
+    "email": "warehouse.worker@dhl.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "DHL Warehouse Worker",
+    "server": "dhl",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "DHL030",
+    "email": "senior.driver@dhl.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "DHL Senior Driver",
+    "server": "dhl",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "DHL031",
+    "email": "driver.trainer@dhl.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "DHL Driver Trainer",
+    "server": "dhl",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "DHL032",
+    "email": "training@dhl.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "DHL Training Coordinator",
+    "server": "dhl",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "DHL033",
+    "email": "security@dhl.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "DHL Security Officer",
+    "server": "dhl",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "DHL034",
+    "email": "compliance@dhl.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "DHL Compliance Officer",
+    "server": "dhl",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "DHL035",
+    "email": "qa@dhl.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "DHL Quality Assurance",
+    "server": "dhl",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "DHL036",
+    "email": "customer.service@dhl.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "DHL Customer Service",
+    "server": "dhl",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "DHL037",
+    "email": "admin@dhl.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "DHL Admin",
+    "server": "dhl",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "DHL038",
+    "email": "driver@dhl.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "DHL Driver",
+    "server": "dhl",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "DHL039",
+    "email": "dispatcher@dhl.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "DHL Dispatcher",
+    "server": "dhl",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "DHL040",
+    "email": "supervisor@dhl.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "DHL Supervisor",
+    "server": "dhl",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"amazon_roles": {
+  "ceo": {
+    "employeeId": "AMAZON001",
+    "email": "ceo@amazon.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "Amazon Chief Executive Officer",
+    "server": "amazon",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "AMAZON002",
+    "email": "cto@amazon.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "Amazon Chief Technology Officer",
+    "server": "amazon",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "AMAZON003",
+    "email": "coo@amazon.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "Amazon Chief Operations Officer",
+    "server": "amazon",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "AMAZON004",
+    "email": "super.admin@amazon.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "Amazon Super Admin",
+    "server": "amazon",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "AMAZON005",
+    "email": "logistics.manager@amazon.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "Amazon Logistics Manager",
+    "server": "amazon",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "AMAZON006",
+    "email": "operations.manager@amazon.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "Amazon Operations Manager",
+    "server": "amazon",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "AMAZON007",
+    "email": "warehouse.manager@amazon.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "Amazon Warehouse Manager",
+    "server": "amazon",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "AMAZON008",
+    "email": "fleet.manager@amazon.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "Amazon Fleet Manager",
+    "server": "amazon",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "AMAZON009",
+    "email": "analytics.manager@amazon.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "Amazon Analytics Manager",
+    "server": "amazon",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "AMAZON010",
+    "email": "cs.manager@amazon.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "Amazon Customer Service Manager",
+    "server": "amazon",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "AMAZON011",
+    "email": "quality.manager@amazon.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "Amazon Quality Manager",
+    "server": "amazon",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "AMAZON012",
+    "email": "hr.manager@amazon.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "Amazon HR Manager",
+    "server": "amazon",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "AMAZON013",
+    "email": "security.manager@amazon.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "Amazon Security Manager",
+    "server": "amazon",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "AMAZON014",
+    "email": "finance.manager@amazon.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "Amazon Finance Manager",
+    "server": "amazon",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "AMAZON015",
+    "email": "it.manager@amazon.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "Amazon IT Manager",
+    "server": "amazon",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "AMAZON016",
+    "email": "inventory.manager@amazon.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "Amazon Inventory Manager",
+    "server": "amazon",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "AMAZON017",
+    "email": "route.supervisor@amazon.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "Amazon Route Supervisor",
+    "server": "amazon",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "AMAZON018",
+    "email": "warehouse.supervisor@amazon.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "Amazon Warehouse Supervisor",
+    "server": "amazon",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "AMAZON019",
+    "email": "fleet.supervisor@amazon.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "Amazon Fleet Supervisor",
+    "server": "amazon",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "AMAZON020",
+    "email": "maintenance.supervisor@amazon.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "Amazon Maintenance Supervisor",
+    "server": "amazon",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "AMAZON021",
+    "email": "data.scientist@amazon.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "Amazon Data Scientist",
+    "server": "amazon",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "AMAZON022",
+    "email": "business.analyst@amazon.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "Amazon Business Analyst",
+    "server": "amazon",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "AMAZON023",
+    "email": "hr.specialist@amazon.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "Amazon HR Specialist",
+    "server": "amazon",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "AMAZON024",
+    "email": "cs.rep@amazon.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "Amazon Customer Service Representative",
+    "server": "amazon",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "AMAZON025",
+    "email": "it.support@amazon.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "Amazon IT Support Specialist",
+    "server": "amazon",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "AMAZON026",
+    "email": "developer@amazon.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "Amazon Software Developer",
+    "server": "amazon",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "AMAZON027",
+    "email": "accountant@amazon.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "Amazon Accountant",
+    "server": "amazon",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "AMAZON028",
+    "email": "mechanic@amazon.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "Amazon Fleet Mechanic",
+    "server": "amazon",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "AMAZON029",
+    "email": "warehouse.worker@amazon.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "Amazon Warehouse Worker",
+    "server": "amazon",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "AMAZON030",
+    "email": "senior.driver@amazon.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "Amazon Senior Driver",
+    "server": "amazon",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "AMAZON031",
+    "email": "driver.trainer@amazon.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "Amazon Driver Trainer",
+    "server": "amazon",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "AMAZON032",
+    "email": "training@amazon.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "Amazon Training Coordinator",
+    "server": "amazon",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "AMAZON033",
+    "email": "security@amazon.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "Amazon Security Officer",
+    "server": "amazon",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "AMAZON034",
+    "email": "compliance@amazon.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "Amazon Compliance Officer",
+    "server": "amazon",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "AMAZON035",
+    "email": "qa@amazon.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "Amazon Quality Assurance",
+    "server": "amazon",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "AMAZON036",
+    "email": "customer.service@amazon.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "Amazon Customer Service",
+    "server": "amazon",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "AMAZON037",
+    "email": "admin@amazon.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "Amazon Admin",
+    "server": "amazon",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "AMAZON038",
+    "email": "driver@amazon.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "Amazon Driver",
+    "server": "amazon",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "AMAZON039",
+    "email": "dispatcher@amazon.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "Amazon Dispatcher",
+    "server": "amazon",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "AMAZON040",
+    "email": "supervisor@amazon.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "Amazon Supervisor",
+    "server": "amazon",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"doordash_roles": {
+  "ceo": {
+    "employeeId": "DOORDASH001",
+    "email": "ceo@doordash.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "DoorDash Chief Executive Officer",
+    "server": "doordash",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "DOORDASH002",
+    "email": "cto@doordash.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "DoorDash Chief Technology Officer",
+    "server": "doordash",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "DOORDASH003",
+    "email": "coo@doordash.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "DoorDash Chief Operations Officer",
+    "server": "doordash",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "DOORDASH004",
+    "email": "super.admin@doordash.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "DoorDash Super Admin",
+    "server": "doordash",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "DOORDASH005",
+    "email": "logistics.manager@doordash.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "DoorDash Logistics Manager",
+    "server": "doordash",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "DOORDASH006",
+    "email": "operations.manager@doordash.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "DoorDash Operations Manager",
+    "server": "doordash",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "DOORDASH007",
+    "email": "warehouse.manager@doordash.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "DoorDash Warehouse Manager",
+    "server": "doordash",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "DOORDASH008",
+    "email": "fleet.manager@doordash.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "DoorDash Fleet Manager",
+    "server": "doordash",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "DOORDASH009",
+    "email": "analytics.manager@doordash.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "DoorDash Analytics Manager",
+    "server": "doordash",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "DOORDASH010",
+    "email": "cs.manager@doordash.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "DoorDash Customer Service Manager",
+    "server": "doordash",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "DOORDASH011",
+    "email": "quality.manager@doordash.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "DoorDash Quality Manager",
+    "server": "doordash",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "DOORDASH012",
+    "email": "hr.manager@doordash.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "DoorDash HR Manager",
+    "server": "doordash",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "DOORDASH013",
+    "email": "security.manager@doordash.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "DoorDash Security Manager",
+    "server": "doordash",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "DOORDASH014",
+    "email": "finance.manager@doordash.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "DoorDash Finance Manager",
+    "server": "doordash",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "DOORDASH015",
+    "email": "it.manager@doordash.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "DoorDash IT Manager",
+    "server": "doordash",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "DOORDASH016",
+    "email": "inventory.manager@doordash.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "DoorDash Inventory Manager",
+    "server": "doordash",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "DOORDASH017",
+    "email": "route.supervisor@doordash.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "DoorDash Route Supervisor",
+    "server": "doordash",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "DOORDASH018",
+    "email": "warehouse.supervisor@doordash.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "DoorDash Warehouse Supervisor",
+    "server": "doordash",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "DOORDASH019",
+    "email": "fleet.supervisor@doordash.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "DoorDash Fleet Supervisor",
+    "server": "doordash",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "DOORDASH020",
+    "email": "maintenance.supervisor@doordash.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "DoorDash Maintenance Supervisor",
+    "server": "doordash",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "DOORDASH021",
+    "email": "data.scientist@doordash.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "DoorDash Data Scientist",
+    "server": "doordash",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "DOORDASH022",
+    "email": "business.analyst@doordash.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "DoorDash Business Analyst",
+    "server": "doordash",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "DOORDASH023",
+    "email": "hr.specialist@doordash.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "DoorDash HR Specialist",
+    "server": "doordash",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "DOORDASH024",
+    "email": "cs.rep@doordash.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "DoorDash Customer Service Representative",
+    "server": "doordash",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "DOORDASH025",
+    "email": "it.support@doordash.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "DoorDash IT Support Specialist",
+    "server": "doordash",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "DOORDASH026",
+    "email": "developer@doordash.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "DoorDash Software Developer",
+    "server": "doordash",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "DOORDASH027",
+    "email": "accountant@doordash.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "DoorDash Accountant",
+    "server": "doordash",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "DOORDASH028",
+    "email": "mechanic@doordash.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "DoorDash Fleet Mechanic",
+    "server": "doordash",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "DOORDASH029",
+    "email": "warehouse.worker@doordash.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "DoorDash Warehouse Worker",
+    "server": "doordash",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "DOORDASH030",
+    "email": "senior.driver@doordash.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "DoorDash Senior Driver",
+    "server": "doordash",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "DOORDASH031",
+    "email": "driver.trainer@doordash.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "DoorDash Driver Trainer",
+    "server": "doordash",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "DOORDASH032",
+    "email": "training@doordash.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "DoorDash Training Coordinator",
+    "server": "doordash",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "DOORDASH033",
+    "email": "security@doordash.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "DoorDash Security Officer",
+    "server": "doordash",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "DOORDASH034",
+    "email": "compliance@doordash.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "DoorDash Compliance Officer",
+    "server": "doordash",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "DOORDASH035",
+    "email": "qa@doordash.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "DoorDash Quality Assurance",
+    "server": "doordash",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "DOORDASH036",
+    "email": "customer.service@doordash.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "DoorDash Customer Service",
+    "server": "doordash",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "DOORDASH037",
+    "email": "admin@doordash.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "DoorDash Admin",
+    "server": "doordash",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "DOORDASH038",
+    "email": "driver@doordash.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "DoorDash Driver",
+    "server": "doordash",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "DOORDASH039",
+    "email": "dispatcher@doordash.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "DoorDash Dispatcher",
+    "server": "doordash",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "DOORDASH040",
+    "email": "supervisor@doordash.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "DoorDash Supervisor",
+    "server": "doordash",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},
+
+"uber_roles": {
+  "ceo": {
+    "employeeId": "UBER001",
+    "email": "ceo@uber.com",
+    "password": "TestCEO123!",
+    "role": "ceo",
+    "name": "Uber Chief Executive Officer",
+    "server": "uber",
+    "permissions": [
+      "all",
+      "executive_dashboard",
+      "financial_reports",
+      "strategic_planning",
+      "board_reports",
+      "company_metrics",
+      "investor_relations"
+    ]
+  },
+  "cto": {
+    "employeeId": "UBER002",
+    "email": "cto@uber.com",
+    "password": "TestCTO123!",
+    "role": "cto",
+    "name": "Uber Chief Technology Officer",
+    "server": "uber",
+    "permissions": [
+      "all",
+      "technology_strategy",
+      "system_architecture",
+      "development_teams",
+      "infrastructure",
+      "security_oversight",
+      "innovation_labs"
+    ]
+  },
+  "coo": {
+    "employeeId": "UBER003",
+    "email": "coo@uber.com",
+    "password": "TestCOO123!",
+    "role": "coo",
+    "name": "Uber Chief Operations Officer",
+    "server": "uber",
+    "permissions": [
+      "all",
+      "operations_oversight",
+      "process_optimization",
+      "performance_metrics",
+      "operational_strategy",
+      "resource_allocation"
+    ]
+  },
+  "super_admin": {
+    "employeeId": "UBER004",
+    "email": "super.admin@uber.com",
+    "password": "TestSuperAdmin123!",
+    "role": "super_admin",
+    "name": "Uber Super Admin",
+    "server": "uber",
+    "permissions": [
+      "all",
+      "system_config",
+      "user_management",
+      "security",
+      "database_access",
+      "api_keys",
+      "server_management",
+      "audit_logs",
+      "compliance",
+      "emergency_access"
+    ]
+  },
+  "logistics_manager": {
+    "employeeId": "UBER005",
+    "email": "logistics.manager@uber.com",
+    "password": "TestLogistics123!",
+    "role": "logistics_manager",
+    "name": "Uber Logistics Manager",
+    "server": "uber",
+    "permissions": [
+      "logistics",
+      "routes",
+      "analytics",
+      "team_management",
+      "route_optimization",
+      "delivery_scheduling",
+      "capacity_planning",
+      "vendor_management",
+      "supply_chain"
+    ]
+  },
+  "operations_manager": {
+    "employeeId": "UBER006",
+    "email": "operations.manager@uber.com",
+    "password": "TestOperations123!",
+    "role": "operations_manager",
+    "name": "Uber Operations Manager",
+    "server": "uber",
+    "permissions": [
+      "operations",
+      "analytics",
+      "team_management",
+      "reports",
+      "process_improvement",
+      "quality_control",
+      "performance_monitoring",
+      "resource_planning"
+    ]
+  },
+  "warehouse_manager": {
+    "employeeId": "UBER007",
+    "email": "warehouse.manager@uber.com",
+    "password": "TestWarehouse123!",
+    "role": "warehouse_manager",
+    "name": "Uber Warehouse Manager",
+    "server": "uber",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff",
+      "receiving",
+      "shipping",
+      "storage_optimization",
+      "equipment_management",
+      "safety_protocols"
+    ]
+  },
+  "fleet_manager": {
+    "employeeId": "UBER008",
+    "email": "fleet.manager@uber.com",
+    "password": "TestFleet123!",
+    "role": "fleet_manager",
+    "name": "Uber Fleet Manager",
+    "server": "uber",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance",
+      "drivers",
+      "fuel_management",
+      "route_optimization",
+      "vehicle_tracking",
+      "compliance",
+      "insurance"
+    ]
+  },
+  "analytics_manager": {
+    "employeeId": "UBER009",
+    "email": "analytics.manager@uber.com",
+    "password": "TestAnalytics123!",
+    "role": "analytics_manager",
+    "name": "Uber Analytics Manager",
+    "server": "uber",
+    "permissions": [
+      "analytics",
+      "reports",
+      "data_export",
+      "insights",
+      "business_intelligence",
+      "predictive_analytics",
+      "performance_metrics",
+      "dashboard_creation",
+      "data_visualization"
+    ]
+  },
+  "customer_service_manager": {
+    "employeeId": "UBER010",
+    "email": "cs.manager@uber.com",
+    "password": "TestCSManager123!",
+    "role": "customer_service_manager",
+    "name": "Uber Customer Service Manager",
+    "server": "uber",
+    "permissions": [
+      "customer_support",
+      "team_management",
+      "escalations",
+      "performance_metrics",
+      "training",
+      "quality_assurance",
+      "customer_satisfaction"
+    ]
+  },
+  "quality_manager": {
+    "employeeId": "UBER011",
+    "email": "quality.manager@uber.com",
+    "password": "TestQualityMgr123!",
+    "role": "quality_manager",
+    "name": "Uber Quality Manager",
+    "server": "uber",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "team_management",
+      "quality_strategy",
+      "continuous_improvement",
+      "certification_management"
+    ]
+  },
+  "hr_manager": {
+    "employeeId": "UBER012",
+    "email": "hr.manager@uber.com",
+    "password": "TestHRManager123!",
+    "role": "hr_manager",
+    "name": "Uber HR Manager",
+    "server": "uber",
+    "permissions": [
+      "human_resources",
+      "employee_management",
+      "recruitment",
+      "performance_reviews",
+      "benefits",
+      "payroll",
+      "compliance",
+      "training_oversight"
+    ]
+  },
+  "security_manager": {
+    "employeeId": "UBER013",
+    "email": "security.manager@uber.com",
+    "password": "TestSecurityMgr123!",
+    "role": "security_manager",
+    "name": "Uber Security Manager",
+    "server": "uber",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "security_strategy",
+      "team_management",
+      "risk_assessment",
+      "policy_development"
+    ]
+  },
+  "finance_manager": {
+    "employeeId": "UBER014",
+    "email": "finance.manager@uber.com",
+    "password": "TestFinanceManager123!",
+    "role": "finance_manager",
+    "name": "Uber Finance Manager",
+    "server": "uber",
+    "permissions": [
+      "finance",
+      "budgeting",
+      "cost_analysis",
+      "financial_reporting",
+      "revenue_tracking",
+      "expense_management",
+      "forecasting",
+      "audit_support"
+    ]
+  },
+  "it_manager": {
+    "employeeId": "UBER015",
+    "email": "it.manager@uber.com",
+    "password": "TestITManager123!",
+    "role": "it_manager",
+    "name": "Uber IT Manager",
+    "server": "uber",
+    "permissions": [
+      "it_systems",
+      "infrastructure",
+      "security",
+      "team_management",
+      "project_management",
+      "vendor_relations",
+      "budget_planning",
+      "strategic_planning"
+    ]
+  },
+  "inventory_manager": {
+    "employeeId": "UBER016",
+    "email": "inventory.manager@uber.com",
+    "password": "TestInventory123!",
+    "role": "inventory_manager",
+    "name": "Uber Inventory Manager",
+    "server": "uber",
+    "permissions": [
+      "inventory",
+      "stock_management",
+      "procurement",
+      "vendor_relations",
+      "cost_optimization",
+      "demand_forecasting",
+      "supply_planning"
+    ]
+  },
+  "route_supervisor": {
+    "employeeId": "UBER017",
+    "email": "route.supervisor@uber.com",
+    "password": "TestRouteSup123!",
+    "role": "route_supervisor",
+    "name": "Uber Route Supervisor",
+    "server": "uber",
+    "permissions": [
+      "routes",
+      "drivers",
+      "analytics",
+      "optimization",
+      "route_planning",
+      "driver_scheduling",
+      "performance_tracking",
+      "territory_management"
+    ]
+  },
+  "warehouse_supervisor": {
+    "employeeId": "UBER018",
+    "email": "warehouse.supervisor@uber.com",
+    "password": "TestWarehouseSup123!",
+    "role": "warehouse_supervisor",
+    "name": "Uber Warehouse Supervisor",
+    "server": "uber",
+    "permissions": [
+      "warehouse",
+      "inventory",
+      "packages",
+      "staff_scheduling",
+      "quality_control",
+      "safety_compliance",
+      "equipment_maintenance"
+    ]
+  },
+  "fleet_supervisor": {
+    "employeeId": "UBER019",
+    "email": "fleet.supervisor@uber.com",
+    "password": "TestFleetSup123!",
+    "role": "fleet_supervisor",
+    "name": "Uber Fleet Supervisor",
+    "server": "uber",
+    "permissions": [
+      "fleet",
+      "vehicles",
+      "maintenance_scheduling",
+      "driver_assignments",
+      "vehicle_inspections",
+      "safety_compliance"
+    ]
+  },
+  "maintenance_supervisor": {
+    "employeeId": "UBER020",
+    "email": "maintenance.supervisor@uber.com",
+    "password": "TestMaintenance123!",
+    "role": "maintenance_supervisor",
+    "name": "Uber Maintenance Supervisor",
+    "server": "uber",
+    "permissions": [
+      "maintenance",
+      "vehicles",
+      "repairs",
+      "scheduling",
+      "preventive_maintenance",
+      "work_orders",
+      "parts_management",
+      "contractor_oversight"
+    ]
+  },
+  "data_scientist": {
+    "employeeId": "UBER021",
+    "email": "data.scientist@uber.com",
+    "password": "TestDataScientist123!",
+    "role": "data_scientist",
+    "name": "Uber Data Scientist",
+    "server": "uber",
+    "permissions": [
+      "analytics",
+      "machine_learning",
+      "predictive_modeling",
+      "data_mining",
+      "statistical_analysis",
+      "algorithm_development",
+      "research"
+    ]
+  },
+  "business_analyst": {
+    "employeeId": "UBER022",
+    "email": "business.analyst@uber.com",
+    "password": "TestBusinessAnalyst123!",
+    "role": "business_analyst",
+    "name": "Uber Business Analyst",
+    "server": "uber",
+    "permissions": [
+      "analytics",
+      "business_requirements",
+      "process_analysis",
+      "reporting",
+      "stakeholder_management",
+      "project_coordination"
+    ]
+  },
+  "hr_specialist": {
+    "employeeId": "UBER023",
+    "email": "hr.specialist@uber.com",
+    "password": "TestHRSpecialist123!",
+    "role": "hr_specialist",
+    "name": "Uber HR Specialist",
+    "server": "uber",
+    "permissions": [
+      "human_resources",
+      "employee_records",
+      "benefits_administration",
+      "recruitment_support",
+      "onboarding",
+      "documentation"
+    ]
+  },
+  "customer_service_rep": {
+    "employeeId": "UBER024",
+    "email": "cs.rep@uber.com",
+    "password": "TestCSRep123!",
+    "role": "customer_service_rep",
+    "name": "Uber Customer Service Representative",
+    "server": "uber",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "basic_complaints",
+      "order_status",
+      "delivery_updates"
+    ]
+  },
+  "it_support": {
+    "employeeId": "UBER025",
+    "email": "it.support@uber.com",
+    "password": "TestITSupport123!",
+    "role": "it_support",
+    "name": "Uber IT Support Specialist",
+    "server": "uber",
+    "permissions": [
+      "it_support",
+      "troubleshooting",
+      "user_assistance",
+      "hardware_maintenance",
+      "software_installation",
+      "network_support"
+    ]
+  },
+  "developer": {
+    "employeeId": "UBER026",
+    "email": "developer@uber.com",
+    "password": "TestDeveloper123!",
+    "role": "developer",
+    "name": "Uber Software Developer",
+    "server": "uber",
+    "permissions": [
+      "development",
+      "code_deployment",
+      "testing",
+      "debugging",
+      "api_access",
+      "database_access",
+      "version_control",
+      "documentation"
+    ]
+  },
+  "accountant": {
+    "employeeId": "UBER027",
+    "email": "accountant@uber.com",
+    "password": "TestAccountant123!",
+    "role": "accountant",
+    "name": "Uber Accountant",
+    "server": "uber",
+    "permissions": [
+      "finance",
+      "bookkeeping",
+      "invoice_processing",
+      "expense_tracking",
+      "tax_preparation",
+      "financial_records",
+      "reconciliation"
+    ]
+  },
+  "mechanic": {
+    "employeeId": "UBER028",
+    "email": "mechanic@uber.com",
+    "password": "TestMechanic123!",
+    "role": "mechanic",
+    "name": "Uber Fleet Mechanic",
+    "server": "uber",
+    "permissions": [
+      "vehicle_maintenance",
+      "repairs",
+      "inspections",
+      "parts_inventory",
+      "diagnostic_tools",
+      "safety_checks"
+    ]
+  },
+  "warehouse_worker": {
+    "employeeId": "UBER029",
+    "email": "warehouse.worker@uber.com",
+    "password": "TestWarehouseWorker123!",
+    "role": "warehouse_worker",
+    "name": "Uber Warehouse Worker",
+    "server": "uber",
+    "permissions": [
+      "package_handling",
+      "inventory_scanning",
+      "loading_unloading",
+      "equipment_operation"
+    ]
+  },
+  "senior_driver": {
+    "employeeId": "UBER030",
+    "email": "senior.driver@uber.com",
+    "password": "TestSeniorDriver123!",
+    "role": "senior_driver",
+    "name": "Uber Senior Driver",
+    "server": "uber",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "driver_training",
+      "route_optimization",
+      "mentoring",
+      "special_deliveries",
+      "customer_relations"
+    ]
+  },
+  "driver_trainer": {
+    "employeeId": "UBER031",
+    "email": "driver.trainer@uber.com",
+    "password": "TestDriverTrainer123!",
+    "role": "driver_trainer",
+    "name": "Uber Driver Trainer",
+    "server": "uber",
+    "permissions": [
+      "driver_training",
+      "certification",
+      "safety_training",
+      "performance_evaluation",
+      "curriculum_development",
+      "training_records"
+    ]
+  },
+  "training_coordinator": {
+    "employeeId": "UBER032",
+    "email": "training@uber.com",
+    "password": "TestTraining123!",
+    "role": "training_coordinator",
+    "name": "Uber Training Coordinator",
+    "server": "uber",
+    "permissions": [
+      "training",
+      "staff",
+      "certification",
+      "development",
+      "curriculum_design",
+      "training_materials",
+      "skills_assessment",
+      "compliance_training"
+    ]
+  },
+  "security_officer": {
+    "employeeId": "UBER033",
+    "email": "security@uber.com",
+    "password": "TestSecurity123!",
+    "role": "security_officer",
+    "name": "Uber Security Officer",
+    "server": "uber",
+    "permissions": [
+      "security",
+      "access_control",
+      "monitoring",
+      "incidents",
+      "surveillance",
+      "emergency_response",
+      "threat_assessment",
+      "compliance"
+    ]
+  },
+  "compliance_officer": {
+    "employeeId": "UBER034",
+    "email": "compliance@uber.com",
+    "password": "TestCompliance123!",
+    "role": "compliance_officer",
+    "name": "Uber Compliance Officer",
+    "server": "uber",
+    "permissions": [
+      "compliance",
+      "audits",
+      "regulations",
+      "documentation",
+      "policy_enforcement",
+      "risk_management",
+      "regulatory_reporting",
+      "training_compliance"
+    ]
+  },
+  "quality_assurance": {
+    "employeeId": "UBER035",
+    "email": "qa@uber.com",
+    "password": "TestQuality123!",
+    "role": "quality_assurance",
+    "name": "Uber Quality Assurance",
+    "server": "uber",
+    "permissions": [
+      "quality",
+      "audits",
+      "compliance",
+      "testing",
+      "process_improvement",
+      "standards_enforcement",
+      "documentation",
+      "training"
+    ]
+  },
+  "customer_service": {
+    "employeeId": "UBER036",
+    "email": "customer.service@uber.com",
+    "password": "TestCustomerService123!",
+    "role": "customer_service",
+    "name": "Uber Customer Service",
+    "server": "uber",
+    "permissions": [
+      "customer_support",
+      "tracking",
+      "complaints",
+      "communication",
+      "refunds",
+      "escalations",
+      "chat_support",
+      "phone_support",
+      "email_support"
+    ]
+  },
+  "admin": {
+    "employeeId": "UBER037",
+    "email": "admin@uber.com",
+    "password": "TestAdmin123!",
+    "role": "admin",
+    "name": "Uber Admin",
+    "server": "uber",
+    "permissions": [
+      "admin",
+      "user_management",
+      "system_config",
+      "reports",
+      "permissions_management",
+      "audit_logs",
+      "system_monitoring"
+    ]
+  },
+  "driver": {
+    "employeeId": "UBER038",
+    "email": "driver@uber.com",
+    "password": "TestDriver123!",
+    "role": "driver",
+    "name": "Uber Driver",
+    "server": "uber",
+    "permissions": [
+      "packages",
+      "routes",
+      "deliveries",
+      "gps_tracking",
+      "delivery_confirmation",
+      "customer_communication",
+      "vehicle_inspection"
+    ]
+  },
+  "dispatcher": {
+    "employeeId": "UBER039",
+    "email": "dispatcher@uber.com",
+    "password": "TestDispatcher123!",
+    "role": "dispatcher",
+    "name": "Uber Dispatcher",
+    "server": "uber",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics"
+    ]
+  },
+  "supervisor": {
+    "employeeId": "UBER040",
+    "email": "supervisor@uber.com",
+    "password": "TestSupervisor123!",
+    "role": "supervisor",
+    "name": "Uber Supervisor",
+    "server": "uber",
+    "permissions": [
+      "packages",
+      "routes",
+      "analytics",
+      "users"
+    ]
+  }
+},

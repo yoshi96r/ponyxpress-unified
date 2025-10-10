@@ -103,10 +103,13 @@ export default function MapScreen() {
       {/* Map Placeholder */}
       <View style={styles.mapContainer}>
         <View style={styles.mapPlaceholder}>
-          <MapPin size={48} color="#003F87" />
-          <Text style={styles.mapPlaceholderText}>Map View</Text>
+          <MapPin size={48} color="#4CAF50" />
+          <Text style={styles.mapPlaceholderText}>OpenStreetMap Integration</Text>
           <Text style={styles.mapNote}>
-            Integration with Mapbox/Google Maps required
+            Using open-source OpenStreetMap with Nominatim geocoding
+          </Text>
+          <Text style={styles.mapSubNote}>
+            Free, open-source mapping solution - no API keys required
           </Text>
         </View>
       </View>
@@ -308,8 +311,17 @@ const styles = StyleSheet.create({
   },
   mapNote: {
     fontSize: 14,
-    color: "#666",
+    color: "#4CAF50",
     marginTop: 8,
+    textAlign: "center",
+    fontWeight: '600',
+  },
+  mapSubNote: {
+    fontSize: 12,
+    color: "#666",
+    textAlign: "center",
+    marginTop: 4,
+    fontStyle: 'italic',
   },
   bottomSheet: {
     position: "absolute",

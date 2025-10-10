@@ -65,6 +65,84 @@ class ApiService {
     } = options;
 
     const url = API_BASE_URL + endpoint;
+
+    // 🎭 SIMULATOR MODE: Check if we should use mock data
+    try {
+      const SimulatorModeService = require('./SimulatorModeService').default;
+      const simulator = SimulatorModeService.getInstance();
+      const state = simulator.getState();
+
+      if (state.isActive && state.config.SIMULATOR_MODE) {
+        console.log(`🤖 [MOCK-API] Intercepting ${method} ${url}`);
+
+        // Handle notification registration in simulator mode
+        if (endpoint.includes('/notifications/register-token')) {
+          console.log('🔔 [MOCK-API] Mock notification registration successful');
+          return {
+            success: true,
+            message: 'Push notification token registered successfully (mock)',
+            tokenId: 'mock-token-' + Date.now(),
+            deviceId: data?.deviceId || 'mock-device-001',
+          } as any;
+        }
+
+        // Handle notification history in simulator mode
+        if (endpoint.includes('/notifications') && method === 'GET') {
+          console.log('🔔 [MOCK-API] Mock notification history loaded');
+          return {
+            success: true,
+            notifications: [
+              {
+                id: 'mock-notif-001',
+                title: 'Package Delivered',
+                message: 'Package #12345 delivered successfully',
+                timestamp: Date.now() - 3600000,
+                type: 'delivery_complete',
+                read: false,
+              },
+              {
+                id: 'mock-notif-002',
+                title: 'Route Updated',
+                message: 'Your delivery route has been optimized',
+                timestamp: Date.now() - 7200000,
+                type: 'route_update',
+                read: true,
+              },
+              {
+                id: 'mock-notif-003',
+                title: 'New Package Assigned',
+                message: '3 new packages added to your route',
+                timestamp: Date.now() - 10800000,
+                type: 'package_assignment',
+                read: true,
+              },
+            ],
+            total: 3,
+            unread: 1,
+          } as any;
+        }
+
+        // Handle other API calls with mock responses
+        if (endpoint.includes('/auth/login')) {
+          console.log('🔐 [MOCK-API] Mock login successful');
+          return {
+            success: true,
+            user: {
+              id: 'mock-user-001',
+              name: 'Mock Driver',
+              email: data?.email || 'mock@example.com',
+              role: 'driver',
+              permissions: ['packages', 'routes', 'deliveries'],
+            },
+            token: 'mock-jwt-token-' + Date.now(),
+          } as any;
+        }
+      }
+    } catch (error) {
+      // If simulator check fails, continue with real API call
+      console.log('⚠️ [API] Simulator check failed, using real API');
+    }
+
     logApiCall(method, url, data);
 
     const requestHeaders = {
@@ -170,6 +248,17 @@ class ApiService {
         if (attempt < retries) {
           await this.delay(RETRY_CONFIG.retryDelay * (attempt + 1));
           continue;
+        }
+
+        // Check if this is a notification-related error and we should suppress it
+        if (endpoint.includes('/notifications')) {
+          console.log('🔔 [MOCK-NOTIFICATION] Suppressing notification error - likely in simulator mode');
+          throw new ApiError(
+            ApiErrorType.NETWORK_ERROR,
+            "Network error (suppressed for notifications)",
+            undefined,
+            error,
+          );
         }
 
         throw new ApiError(

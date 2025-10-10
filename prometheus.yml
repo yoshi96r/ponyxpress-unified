@@ -1,0 +1,58 @@
+# Prometheus Configuration for PonyXpress Cosmic Platform
+# ========================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # PonyXpress Main Application
+  - job_name: 'ponyxpress-main'
+    static_configs:
+      - targets: ['ponyxpress-app:3000']
+    metrics_path: '/api/v1/monitoring/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # USPS Server
+  - job_name: 'ponyxpress-usps'
+    static_configs:
+      - targets: ['ponyxpress-app:3002']
+    metrics_path: '/api/usps/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # FairFlow Server
+  - job_name: 'ponyxpress-fairflow'
+    static_configs:
+      - targets: ['ponyxpress-app:3003']
+    metrics_path: '/api/fairflow/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # PostgreSQL Database
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+    scrape_interval: 30s
+
+  # Redis Cache
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    scrape_interval: 30s
+
+  # Node Exporter (if available)
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+    scrape_interval: 15s
+
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

@@ -2,7 +2,6 @@ import React from "react";
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   ScrollView,
   Switch,
@@ -27,20 +26,27 @@ import {
   HelpCircle,
   MapPin,
   Smartphone,
+  Settings,
+  Building,
+  Grid,
+  FileText,
+  GitBranch,
 } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/providers/AuthProvider";
 import { useStorage } from "@/providers/StorageProvider";
 import { HealthCheck } from "@/components/HealthCheck";
+import { useTheme, useThemedStyles } from "@/providers/ThemeProvider";
 
 export default function SettingsScreen() {
   const { user, setUser } = useAuth();
   const { removeItem } = useStorage();
+  const { theme, isDark, toggleTheme } = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   const [soundEffects, setSoundEffects] = React.useState(true);
   const [autoSync, setAutoSync] = React.useState(true);
   const [batterySaver, setBatterySaver] = React.useState(false);
-  const [darkMode, setDarkMode] = React.useState(false);
 
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
@@ -86,14 +92,22 @@ export default function SettingsScreen() {
           icon: User,
           label: "Profile",
           value: user?.name || "John Driver",
-          onPress: () => Alert.alert("Profile", "Profile editing coming soon"),
+          onPress: () => {
+            console.log("🔍 Profile button pressed - navigating to /profile");
+            try {
+              router.push("/profile");
+              console.log("✅ Profile navigation successful");
+            } catch (error) {
+              console.error("❌ Profile navigation failed:", error);
+              Alert.alert("Navigation Error", "Failed to open profile screen");
+            }
+          },
         },
         {
           icon: Shield,
           label: "Security",
           value: "Password & PIN",
-          onPress: () =>
-            Alert.alert("Security", "Security settings coming soon"),
+          onPress: () => router.push("/security"),
         },
       ],
     },
@@ -144,10 +158,9 @@ export default function SettingsScreen() {
         },
         {
           icon: Moon,
-          label: "Dark Mode",
-          toggle: true,
-          value: darkMode,
-          onValueChange: setDarkMode,
+          label: "Theme Settings",
+          value: isDark ? "Dark Mode" : "Light Mode",
+          onPress: () => router.push("/theme-settings"),
         },
       ],
     },
@@ -185,6 +198,53 @@ export default function SettingsScreen() {
           toggle: true,
           value: batterySaver,
           onValueChange: setBatterySaver,
+        },
+      ],
+    },
+    {
+      title: "Business Management",
+      items: [
+        {
+          icon: Settings,
+          label: "Admin CRUD",
+          value: "Manage entities",
+          onPress: () => router.push("/admin-crud"),
+        },
+        {
+          icon: Building,
+          label: "Business Config",
+          value: "Configure businesses",
+          onPress: () => router.push("/business-config"),
+        },
+        {
+          icon: Grid,
+          label: "Department Features",
+          value: "Role-based features",
+          onPress: () => router.push("/department-features"),
+        },
+        {
+          icon: FileText,
+          label: "Business Registration",
+          value: "Register new business",
+          onPress: () => router.push("/business-registration"),
+        },
+        {
+          icon: GitBranch,
+          label: "Flow Builder",
+          value: "Custom workflows",
+          onPress: () => router.push("/flow-builder"),
+        },
+        {
+          icon: MapPin,
+          label: "Service Zones",
+          value: "Coverage areas",
+          onPress: () => router.push("/service-zones"),
+        },
+        {
+          icon: GitBranch,
+          label: "Logistics Lifecycle",
+          value: "Complete feature overview",
+          onPress: () => router.push("/logistics-lifecycle"),
         },
       ],
     },
@@ -232,7 +292,7 @@ export default function SettingsScreen() {
                   >
                     <View style={styles.settingLeft}>
                       <View style={styles.iconContainer}>
-                        <Icon size={20} color="#003F87" />
+                        <Icon size={20} color={theme.colors.primary[500]} />
                       </View>
                       <Text style={styles.settingLabel}>{item.label}</Text>
                     </View>
@@ -241,13 +301,16 @@ export default function SettingsScreen() {
                       <Switch
                         value={item.value}
                         onValueChange={item.onValueChange}
-                        trackColor={{ false: "#ddd", true: "#003F87" }}
-                        thumbColor="#fff"
+                        trackColor={{
+                          false: theme.colors.gray[300],
+                          true: theme.colors.primary[200]
+                        }}
+                        thumbColor={item.value ? theme.colors.primary[500] : theme.colors.gray[50]}
                       />
                     ) : (
                       <View style={styles.settingRight}>
                         <Text style={styles.settingValue}>{item.value}</Text>
-                        <ChevronRight size={20} color="#999" />
+                        <ChevronRight size={20} color={theme.colors.text.tertiary} />
                       </View>
                     )}
                   </TouchableOpacity>
@@ -258,7 +321,7 @@ export default function SettingsScreen() {
         ))}
 
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-          <LogOut size={20} color="#FF3B30" />
+          <LogOut size={20} color={theme.colors.status.error} />
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
 
@@ -271,10 +334,10 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => ({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: theme.colors.background.primary,
   },
   scrollContent: {
     paddingBottom: 20,
@@ -285,16 +348,21 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#666",
+    color: theme.colors.text.secondary,
     textTransform: "uppercase",
     marginLeft: 20,
     marginBottom: 8,
   },
   sectionContent: {
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.background.card,
     marginHorizontal: 20,
     borderRadius: 12,
     overflow: "hidden",
+    shadowColor: theme.colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   settingItem: {
     flexDirection: "row",
@@ -304,7 +372,7 @@ const styles = StyleSheet.create({
   },
   settingItemBorder: {
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: theme.colors.border.secondary,
   },
   settingLeft: {
     flexDirection: "row",
@@ -315,14 +383,14 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: "#E8F1FF",
+    backgroundColor: theme.colors.primary[100],
     justifyContent: "center",
     alignItems: "center",
     marginRight: 12,
   },
   settingLabel: {
     fontSize: 16,
-    color: "#333",
+    color: theme.colors.text.primary,
   },
   settingRight: {
     flexDirection: "row",
@@ -331,25 +399,30 @@ const styles = StyleSheet.create({
   },
   settingValue: {
     fontSize: 14,
-    color: "#999",
+    color: theme.colors.text.secondary,
   },
   logoutButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.background.card,
     marginHorizontal: 20,
     marginTop: 30,
     padding: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#FF3B30",
+    borderColor: theme.colors.status.error,
+    shadowColor: theme.colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   logoutText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#FF3B30",
+    color: theme.colors.status.error,
   },
   footer: {
     alignItems: "center",
@@ -358,12 +431,12 @@ const styles = StyleSheet.create({
   },
   version: {
     fontSize: 12,
-    color: "#999",
+    color: theme.colors.text.secondary,
     marginBottom: 4,
   },
   copyright: {
     fontSize: 12,
-    color: "#999",
+    color: theme.colors.text.secondary,
   },
   healthSection: {
     marginHorizontal: 20,

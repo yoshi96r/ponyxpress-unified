@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  ponyxpress-app:
+    build: 
+      context: .
+      target: production
+    ports:
+      - "3000:3000"
+      - "3002:3002"
+      - "3003:3003"
+      - "8000:8000"
+      - "8002:8002"
+      - "8003:8003"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:cosmicpassword@postgres:5432/ponyxpress_cosmic
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=cosmic-transcendence-jwt-secret-ultimate-security
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/v1/monitoring/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    networks:
+      - ponyxpress-cosmic
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=ponyxpress_cosmic
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=cosmicpassword
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+    volumes:
+      - postgres_cosmic_data:/var/lib/postgresql/data
+      - ./init-cosmic.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ponyxpress_cosmic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ponyxpress-cosmic
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_cosmic_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ponyxpress-cosmic
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx-cosmic.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - ponyxpress-app
+    restart: unless-stopped
+    networks:
+      - ponyxpress-cosmic
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+    networks:
+      - ponyxpress-cosmic
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=cosmic-admin-password
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - ponyxpress-cosmic
+
+volumes:
+  postgres_cosmic_data:
+  redis_cosmic_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  ponyxpress-cosmic:
+    driver: bridge

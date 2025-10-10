@@ -39,6 +39,7 @@ import {
 import { useAuth } from "@/providers/AuthProvider";
 import { useRoute } from "@/providers/RouteProvider";
 import { SafeAreaView } from "react-native-safe-area-context";
+import SimulatorToggle from "@/components/SimulatorToggle";
 
 export default function DashboardScreen() {
   const { user } = useAuth();
@@ -75,17 +76,31 @@ export default function DashboardScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
+        {/* Simulator Toggle */}
+        <SimulatorToggle />
+
         <View style={styles.header}>
           <View>
             <Text style={styles.greeting}>Good Morning,</Text>
             <Text style={styles.userName}>{user?.name || "Driver"}</Text>
           </View>
-          <TouchableOpacity
-            style={styles.settingsButton}
-            onPress={() => router.push("/settings")}
-          >
-            <Settings size={24} color="#003F87" />
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <TouchableOpacity
+              style={styles.settingsButton}
+              onPress={() => {
+                console.log("🔍 Testing profile navigation...");
+                router.push("/profile");
+              }}
+            >
+              <Settings size={24} color="#007AFF" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.settingsButton}
+              onPress={() => router.push("/settings")}
+            >
+              <Settings size={24} color="#003F87" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.routeCard}>

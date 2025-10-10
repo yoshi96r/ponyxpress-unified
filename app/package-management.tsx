@@ -56,6 +56,7 @@ export default function PackageManagementScreen() {
   const [showFilters, setShowFilters] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
   const [showPackageDetails, setShowPackageDetails] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     loadPackages();

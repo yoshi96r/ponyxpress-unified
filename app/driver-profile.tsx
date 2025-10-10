@@ -11,8 +11,8 @@ import {
   Switch,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useAuth } from "@/providers/AuthProvider";
-import { useStorage } from "@/providers/StorageProvider";
+import { permissionService } from '../services/PermissionService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   User,
   Settings,
@@ -25,16 +25,16 @@ import {
 } from "lucide-react-native";
 
 export default function DriverProfileScreen() {
-  const { user, setUser } = useAuth();
-  const { setItem } = useStorage();
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [profileData, setProfileData] = useState({
-    name: user?.name || "",
-    email: user?.email || "",
-    phone: user?.phone || "",
-    employeeId: user?.employeeId || "",
-    route: user?.route || "",
-    vehicle: user?.vehicle || "",
+    name: "",
+    email: "",
+    phone: "",
+    employeeId: "",
+    route: "",
+    vehicle: "",
   });
   const [preferences, setPreferences] = useState({
     notifications: true,
@@ -43,15 +43,60 @@ export default function DriverProfileScreen() {
     darkMode: false,
   });
 
-  const handleSaveProfile = async () => {
+  React.useEffect(() => {
+    loadProfile();
+  }, []);
+
+  const loadProfile = async () => {
     try {
-      const updatedUser = { ...user, ...profileData };
-      setUser(updatedUser);
-      await setItem("user_data", JSON.stringify(updatedUser));
-      setIsEditing(false);
-      Alert.alert("Success", "Profile updated successfully");
+      const currentUser = await permissionService.getCurrentUser();
+      if (currentUser) {
+        setUser(currentUser);
+
+        // Load additional profile data from storage
+        const savedProfile = await AsyncStorage.getItem(`driver_profile_${currentUser.id}`);
+        const profileInfo = savedProfile ? JSON.parse(savedProfile) : {};
+
+        setProfileData({
+          name: currentUser.name || "",
+          email: currentUser.email || "",
+          phone: profileInfo.phone || "",
+          employeeId: currentUser.id || "",
+          route: profileInfo.route || "",
+          vehicle: profileInfo.vehicle || "",
+        });
+
+        setPreferences({
+          notifications: profileInfo.preferences?.notifications ?? true,
+          locationTracking: profileInfo.preferences?.locationTracking ?? true,
+          voiceCommands: profileInfo.preferences?.voiceCommands ?? false,
+          darkMode: profileInfo.preferences?.darkMode ?? false,
+        });
+      }
     } catch (error) {
-      Alert.alert("Error", "Failed to update profile");
+      console.error('Error loading driver profile:', error);
+      Alert.alert('Error', 'Failed to load profile data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSaveProfile = async () => {
+    if (!user) return;
+
+    try {
+      const profileInfo = {
+        ...profileData,
+        preferences,
+        updatedAt: new Date().toISOString()
+      };
+
+      await AsyncStorage.setItem(`driver_profile_${user.id}`, JSON.stringify(profileInfo));
+      setIsEditing(false);
+      Alert.alert("Success", "Profile updated successfully!");
+    } catch (error) {
+      console.error('Error saving driver profile:', error);
+      Alert.alert("Error", "Failed to save profile. Please try again.");
     }
   };
 
@@ -425,5 +470,33 @@ const styles = StyleSheet.create({
   preferenceLabel: {
     fontSize: 16,
     color: "#333",
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  loadingText: {
+    fontSize: 16,
+    color: "#666",
+    marginTop: 16,
+  },
+  errorText: {
+    fontSize: 16,
+    color: "#f44336",
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  retryButton: {
+    backgroundColor: "#2196F3",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  retryButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
   },
 });

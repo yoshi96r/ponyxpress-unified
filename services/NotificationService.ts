@@ -62,11 +62,30 @@ class NotificationService {
   ) => void)[] = [];
 
   constructor() {
-    this.initializeNotifications();
+    // Delay initialization to allow simulator mode to be set up first
+    setTimeout(() => {
+      this.initializeNotifications();
+    }, 1000);
   }
 
   private async initializeNotifications() {
     try {
+      // 🎭 SIMULATOR MODE: Check if we should skip notification initialization
+      try {
+        const SimulatorModeService = require('./SimulatorModeService').default;
+        const simulator = SimulatorModeService.getInstance();
+        const state = simulator.getState();
+
+        if (state.isActive && state.config.SIMULATOR_MODE) {
+          console.log('🔔 [MOCK-NOTIFICATION] Skipping notification initialization - simulator mode active');
+          console.log('✅ [MOCK-NOTIFICATION] Mock notification service initialized');
+          return;
+        }
+      } catch (simulatorError) {
+        // If simulator check fails, continue with real initialization
+        console.log('⚠️ [NOTIFICATION] Simulator check failed, initializing real notifications');
+      }
+
       // Register for push notifications
       await this.registerForPushNotifications();
 
@@ -131,13 +150,48 @@ class NotificationService {
 
   private async registerTokenWithBackend(token: string) {
     try {
+      // 🎭 SIMULATOR MODE: Check if we should skip real API call
+      try {
+        const SimulatorModeService = require('./SimulatorModeService').default;
+        const simulator = SimulatorModeService.getInstance();
+        const state = simulator.getState();
+
+        if (state.isActive && state.config.SIMULATOR_MODE) {
+          console.log('🔔 [MOCK-NOTIFICATION] Skipping real notification registration - simulator mode active');
+          console.log('✅ [MOCK-NOTIFICATION] Mock notification token registered successfully');
+          return;
+        }
+      } catch (simulatorError) {
+        // If simulator check fails, continue with real API call
+        console.log('⚠️ [NOTIFICATION] Simulator check failed, using real API');
+      }
+
       await apiService.request("POST", "/notifications/register-token", {
         token,
         platform: Platform.OS,
         deviceId: Constants.deviceId,
       });
     } catch (error) {
-      console.error("Error registering token with backend:", error);
+      // Check if we're in simulator mode and suppress the error
+      try {
+        const SimulatorModeService = require('./SimulatorModeService').default;
+        const simulator = SimulatorModeService.getInstance();
+        const state = simulator.getState();
+
+        if (state.isActive && state.config.SIMULATOR_MODE) {
+          console.log('🔔 [MOCK-NOTIFICATION] Suppressing notification registration error in simulator mode');
+          return;
+        }
+      } catch (simulatorError) {
+        // If simulator check fails, log the original error
+      }
+
+      // Only log error if it's not a network error (which is expected when backend is down)
+      if (!error.message?.includes('Network error')) {
+        console.error("Error registering token with backend:", error);
+      } else {
+        console.log('🔔 [NOTIFICATION] Network error during token registration (expected when backend is down)');
+      }
     }
   }
 

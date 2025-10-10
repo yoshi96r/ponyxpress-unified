@@ -1,0 +1,46 @@
+{
+  "cli": {
+    "version": ">= 3.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "bundleIdentifier": "com.fairflow.logistics.preview"
+      }
+    },
+    "production": {
+      "ios": {
+        "bundleIdentifier": "com.fairflow.logistics",
+        "buildNumber": "2"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "production-apk": {
+      "extends": "production",
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal"
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "joshrotgersyoshi@icloud.com",
+        "ascAppId": "placeholder-will-be-generated",
+        "appleTeamId": "76B8ZM8NH9"
+      }
+    }
+  }
+}

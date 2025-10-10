@@ -81,6 +81,20 @@ class LocationService {
 
       return true;
     } catch (error) {
+      // Check if we're in simulator mode and suppress the error
+      try {
+        const SimulatorModeService = require('./SimulatorModeService').default;
+        const simulator = SimulatorModeService.getInstance();
+        const state = simulator.getState();
+
+        if (state.isActive && state.config.SIMULATOR_MODE) {
+          console.log('📍 [MOCK-LOCATION] Suppressing location permission error - simulator mode active');
+          return true; // Return true to allow mock location
+        }
+      } catch (simulatorError) {
+        // If simulator check fails, log the original error
+      }
+
       console.error("Error requesting location permissions:", error);
       return false;
     }
@@ -129,6 +143,33 @@ class LocationService {
 
       const hasPermission = await this.requestPermissions();
       if (!hasPermission) {
+        // Check if we're in simulator mode and use mock location
+        try {
+          const SimulatorModeService = require('./SimulatorModeService').default;
+          const simulator = SimulatorModeService.getInstance();
+          const state = simulator.getState();
+
+          if (state.isActive && state.config.SIMULATOR_MODE) {
+            console.log('📍 [MOCK-LOCATION] Using mock location tracking - simulator mode active');
+            this.isTracking = true;
+            this.notifyListeners({
+              coords: {
+                latitude: 37.7749,
+                longitude: -122.4194,
+                altitude: 0,
+                accuracy: 5,
+                altitudeAccuracy: 5,
+                heading: 0,
+                speed: 0,
+              },
+              timestamp: Date.now(),
+            });
+            return;
+          }
+        } catch (simulatorError) {
+          // If simulator check fails, throw the original error
+        }
+
         throw new Error("Location permission required for tracking");
       }
 

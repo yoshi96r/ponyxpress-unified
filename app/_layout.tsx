@@ -3,7 +3,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { StyleSheet } from "react-native";
+import { StyleSheet, StatusBar } from "react-native";
 import { AuthProvider } from "@/providers/AuthProvider";
 import { RouteProvider } from "@/providers/RouteProvider";
 import { SyncProvider } from "@/providers/SyncProvider";
@@ -11,7 +11,7 @@ import { AnalyticsProvider } from "@/providers/AnalyticsProvider";
 import { RouteOptimizationProvider } from "@/providers/RouteOptimizationProvider";
 import { StorageProvider } from "@/providers/StorageProvider";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import ThemeProvider from "@/providers/ThemeProvider";
+import ThemeProvider, { useTheme, useStatusBarStyle } from "@/providers/ThemeProvider";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -28,24 +28,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  headerStyle: {
-    backgroundColor: "#003F87",
-  },
-  headerTitleStyle: {
-    fontWeight: "bold" as const,
-  },
 });
 
-function RootLayoutNav() {
+function ThemedRootLayoutNav() {
+  const { theme, isDark } = useTheme();
+  const statusBarStyle = useStatusBarStyle();
+
   return (
-    <Stack
-      screenOptions={{
-        headerBackTitle: "Back",
-        headerStyle: styles.headerStyle,
-        headerTintColor: "#fff",
-        headerTitleStyle: styles.headerTitleStyle,
-      }}
-    >
+    <>
+      <StatusBar barStyle={statusBarStyle} backgroundColor={theme.colors.background.primary} />
+      <Stack
+        screenOptions={{
+          headerBackTitle: "Back",
+          headerStyle: {
+            backgroundColor: theme.colors.primary[500],
+          },
+          headerTintColor: "#fff",
+          headerTitleStyle: {
+            fontWeight: "bold" as const,
+            color: "#fff",
+          },
+          headerShadowVisible: true,
+        }}
+      >
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="login" options={{ headerShown: false }} />
       <Stack.Screen name="dashboard" options={{ title: "Today's Route" }} />
@@ -57,8 +62,8 @@ function RootLayoutNav() {
       />
       <Stack.Screen name="signature" options={{ title: "Capture Signature" }} />
       <Stack.Screen
-        name="performance"
-        options={{ title: "Performance Analytics" }}
+        name="basic-performance"
+        options={{ title: "Basic Performance Analytics" }}
       />
       <Stack.Screen
         name="route-insights"
@@ -119,8 +124,8 @@ function RootLayoutNav() {
         options={{ title: "Driver Training" }}
       />
       <Stack.Screen
-        name="compliance-tracking"
-        options={{ title: "Compliance Tracking" }}
+        name="basic-compliance-tracking"
+        options={{ title: "Basic Compliance Tracking" }}
       />
       <Stack.Screen
         name="fleet-communication"
@@ -135,8 +140,8 @@ function RootLayoutNav() {
         options={{ title: "Real-time Tracking" }}
       />
       <Stack.Screen
-        name="route-optimization"
-        options={{ title: "Route Optimization" }}
+        name="basic-route-optimization"
+        options={{ title: "Basic Route Optimization" }}
       />
       <Stack.Screen
         name="advanced-package-tracking"
@@ -196,6 +201,12 @@ function RootLayoutNav() {
       <Stack.Screen name="admin-access" options={{ title: "Access Control" }} />
       <Stack.Screen name="settings" options={{ title: "Settings" }} />
       <Stack.Screen name="service-tests" options={{ title: "Service Tests" }} />
+      <Stack.Screen name="executive-dashboard" options={{ title: "Executive Dashboard" }} />
+      <Stack.Screen name="management-dashboard" options={{ title: "Management Dashboard" }} />
+      <Stack.Screen name="driver-dashboard" options={{ title: "Driver Dashboard" }} />
+      <Stack.Screen name="profile" options={{ title: "Profile" }} />
+      <Stack.Screen name="security" options={{ title: "Security" }} />
+      <Stack.Screen name="theme-settings" options={{ title: "Theme Settings" }} />
       <Stack.Screen
         name="fairflow-features"
         options={{ title: "FairFlow Features" }}
@@ -262,8 +273,8 @@ function RootLayoutNav() {
         options={{ title: "Package Management" }}
       />
       <Stack.Screen
-        name="performance-metrics"
-        options={{ title: "Performance Metrics" }}
+        name="driver-performance-metrics"
+        options={{ title: "Driver Performance Metrics" }}
       />
       <Stack.Screen
         name="driver-communication"
@@ -311,7 +322,59 @@ function RootLayoutNav() {
         options={{ title: "Break Management" }}
       />
       <Stack.Screen name="load-planning" options={{ title: "Load Planning" }} />
+
+      {/* Admin & Configuration Screens */}
+      <Stack.Screen name="admin-crud" options={{ title: "Admin CRUD Management" }} />
+      <Stack.Screen name="business-config" options={{ title: "Business Configuration" }} />
+      <Stack.Screen name="department-features" options={{ title: "Department Features" }} />
+      <Stack.Screen name="logistics-lifecycle" options={{ title: "Logistics Lifecycle" }} />
+
+      {/* Business Setup & Customization */}
+      <Stack.Screen name="business-registration" options={{ title: "Business Registration" }} />
+      <Stack.Screen name="employee-registration" options={{ title: "Employee Registration" }} />
+      <Stack.Screen name="flow-builder" options={{ title: "Business Flow Builder" }} />
+      <Stack.Screen name="service-zones" options={{ title: "Service Zones" }} />
+      <Stack.Screen name="fleet-setup" options={{ title: "Fleet Management Setup" }} />
+      <Stack.Screen name="rate-config" options={{ title: "Rate Configuration" }} />
+      <Stack.Screen name="custom-branding" options={{ title: "Custom Branding" }} />
+
+      {/* Order & Dispatch Lifecycle */}
+      <Stack.Screen name="order-creation" options={{ title: "Order Creation" }} />
+      <Stack.Screen name="order-validation" options={{ title: "Order Validation" }} />
+      <Stack.Screen name="smart-dispatch" options={{ title: "Smart Dispatch" }} />
+      <Stack.Screen name="driver-notifications" options={{ title: "Driver Notifications" }} />
+      <Stack.Screen name="live-tracking" options={{ title: "Live Tracking" }} />
+
+      {/* Pickup & Delivery Operations */}
+      <Stack.Screen name="driver-mobile" options={{ title: "Driver Mobile App" }} />
+      <Stack.Screen name="package-scanning" options={{ title: "Package Scanning" }} />
+      <Stack.Screen name="proof-of-delivery" options={{ title: "Proof of Delivery" }} />
+      <Stack.Screen name="exception-handling" options={{ title: "Exception Handling" }} />
+
+      {/* Payments & Billing */}
+      <Stack.Screen name="customer-billing" options={{ title: "Customer Billing" }} />
+      <Stack.Screen name="driver-payouts" options={{ title: "Driver Payouts" }} />
+      <Stack.Screen name="cost-analytics" options={{ title: "Cost Analytics" }} />
+      <Stack.Screen name="payment-gateway" options={{ title: "Payment Gateway" }} />
+
+      {/* Analytics & Insights */}
+      <Stack.Screen name="performance-analytics" options={{ title: "Performance Analytics" }} />
+      <Stack.Screen name="predictive-insights" options={{ title: "Predictive Insights" }} />
+      <Stack.Screen name="sla-tracking" options={{ title: "SLA Tracking" }} />
+
+      {/* Integration & Extensibility */}
+      <Stack.Screen name="api-webhooks" options={{ title: "API & Webhooks" }} />
+      <Stack.Screen name="plugin-marketplace" options={{ title: "Plugin Marketplace" }} />
+      <Stack.Screen name="workflow-editor" options={{ title: "Workflow Editor" }} />
+      <Stack.Screen name="custom-reports" options={{ title: "Custom Reports" }} />
+
+      {/* Security & Compliance */}
+      <Stack.Screen name="access-control" options={{ title: "Access Control" }} />
+      <Stack.Screen name="audit-logs" options={{ title: "Audit Logs" }} />
+      <Stack.Screen name="compliance-tracking" options={{ title: "Compliance Tracking" }} />
+      <Stack.Screen name="disaster-recovery" options={{ title: "Disaster Recovery" }} />
     </Stack>
+    </>
   );
 }
 
@@ -331,7 +394,7 @@ export default function RootLayout() {
                   <RouteOptimizationProvider>
                     <RouteProvider>
                       <SyncProvider>
-                        <RootLayoutNav />
+                        <ThemedRootLayoutNav />
                       </SyncProvider>
                     </RouteProvider>
                   </RouteOptimizationProvider>

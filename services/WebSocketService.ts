@@ -135,6 +135,20 @@ class WebSocketService {
       this.reconnectAttempts++;
 
       if (this.reconnectAttempts >= this.maxReconnectAttempts) {
+        // Check if we're in simulator mode and suppress the error
+        try {
+          const SimulatorModeService = require('./SimulatorModeService').default;
+          const simulator = SimulatorModeService.getInstance();
+          const state = simulator.getState();
+
+          if (state.isActive && state.config.SIMULATOR_MODE) {
+            console.log('🔌 [MOCK-WEBSOCKET] Suppressing WebSocket reconnection error - simulator mode active');
+            return;
+          }
+        } catch (simulatorError) {
+          // If simulator check fails, log the original error
+        }
+
         console.error("Max reconnection attempts reached");
       }
     });
